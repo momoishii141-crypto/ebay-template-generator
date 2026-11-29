@@ -1,32 +1,3 @@
-ご指摘ありがとうございます！その通り、余計な定型文は削り、タイトルの `From Japan` も外し、日本語で書いた状態メモもしっかり英語に変換されるように直しました。
-
-### 修正した3つのポイント
-
-1. **配送案内（SHIPPING FROM JAPAN）をスッキリ簡潔化**
-* 余計な長文や関税案内を省き、「追跡番号なし」「発送準備に通常3〜4営業日かかる」だけのシンプルな英文にしました。
-
-
-```text
-SHIPPING FROM JAPAN
-Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.
-
-```
-
-
-2. **タイトルから `From Japan` を削除**
-* eBayの検索枠やItem locationと被りやすい `From Japan` を入れず、商品本体・型番・状態・付属品などの検索ワードに文字数を使えるようにしました。
-
-
-3. **日本語で書いた状態メモの英語翻訳を強化**
-* 「追加の外観メモ」や「その他の付属品」に日本語を入力したとき、辞書にない単語（例：「角スレ」「箱に破れ」「電池液漏れ跡」「傷あり」「汚れ」「動作未確認」など）も**単語単位で英語に分解・翻訳して残す**ようにしました（日本語がそのまま残らないように改善）。さらにAPIキーを入れれば文章ごと自然な英語に翻訳します。
-
-
-
----
-
-### 更新用HTMLコード（GitHubの `index.html` に上書きしてください）
-
-```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -972,5 +943,3 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
   </script>
 </body>
 </html>
-
-```
