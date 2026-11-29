@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -289,74 +288,82 @@
     <!-- ========================================================= -->
     <div id="panelKimono" class="hidden lg:col-span-5 space-y-5">
 
-      <!-- 1. Category & Type (Independent Toggle Chips) -->
+      <!-- 1. Category & Type (Independent Toggle Chips with Bilingual Descriptions) -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between border-b border-gray-200 pb-2">
           <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm md:text-base">
             <span>👘</span> 1. カテゴリ ＆ 種類（押すたびオン/オフ）
           </h2>
-          <span class="text-[10px] text-gray-500">初期選択なし・複数可</span>
+          <span class="text-[10px] text-gray-500">英語の説明文も自動付与</span>
         </div>
 
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1.5">カテゴリ (Category)</label>
           <div class="flex flex-wrap gap-1.5" id="kimonoCategoryButtons">
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Kimono" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">着物 (Kimono)</button>
+              data-en="Kimono" data-desc="Kimono (Traditional Japanese full-length robe)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">着物 (Kimono)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Haori" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">羽織 (Haori)</button>
+              data-en="Haori" data-desc="Haori (Traditional Japanese kimono jacket / coat)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">羽織 (Haori)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Nagajuban" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">長襦袢 (Nagajuban)</button>
+              data-en="Nagajuban" data-desc="Nagajuban (Traditional Japanese kimono under-robe)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">長襦袢 (Nagajuban)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Yukata" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">浴衣 (Yukata)</button>
+              data-en="Yukata" data-desc="Yukata (Casual Japanese summer cotton kimono)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">浴衣 (Yukata)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Obi" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">帯 (Obi)</button>
+              data-en="Obi" data-desc="Obi (Traditional Japanese kimono sash)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">帯 (Obi)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Set" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">セット (Set)</button>
+              data-en="Set" data-desc="Kimono / Accessories Set" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">セット (Set)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tanmono (Bolt of Cloth)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">反物 (Tanmono)</button>
+              data-en="Tanmono" data-desc="Tanmono (Unsewn traditional Japanese fabric bolt)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">反物 (Tanmono)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Shawl" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">ショール (Shawl)</button>
+              data-en="Shawl" data-desc="Shawl / Stole for Japanese Kimono" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">ショール (Shawl)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Zori / Geta (Footwear)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">下駄・草履</button>
+              data-en="Zori / Geta" data-desc="Zori / Geta (Traditional Japanese sandals / footwear)" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">下駄・草履</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Japanese Bag" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">和装バッグ</button>
+              data-en="Japanese Bag" data-desc="Traditional Japanese Kimono Handbag" onclick="toggleKimonoChip(this); onKimonoCategoryChange();">和装バッグ</button>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1.5">種類・和装小物 (Type / Style)</label>
+          <label class="block text-xs font-bold text-gray-600 mb-1.5">種類・織り・和装小物 (Type / Style)</label>
           <div class="flex flex-wrap gap-1.5 mb-2" id="kimonoTypeButtons">
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Komon" onclick="toggleKimonoChip(this)">小紋 (Komon)</button>
+              data-en="Komon" data-desc="Komon (Casual kimono with fine repeating patterns)" onclick="toggleKimonoChip(this)">小紋 (Komon)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tomesode" onclick="toggleKimonoChip(this)">留袖 (Tomesode)</button>
+              data-en="Homongi" data-desc="Homongi (Semi-formal kimono with continuous patterns across seams)" onclick="toggleKimonoChip(this)">訪問着 (Homongi)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Homongi" onclick="toggleKimonoChip(this)">訪問着 (Homongi)</button>
+              data-en="Tomesode" data-desc="Tomesode (Formal kimono with family crest and hem design)" onclick="toggleKimonoChip(this)">留袖 (Tomesode)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tsukesage" onclick="toggleKimonoChip(this)">付下げ (Tsukesage)</button>
+              data-en="Tsukesage" data-desc="Tsukesage (Semi-formal kimono with upward-facing patterns)" onclick="toggleKimonoChip(this)">付下げ (Tsukesage)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tsumugi" onclick="toggleKimonoChip(this)">紬 (Tsumugi)</button>
+              data-en="Iromuji" data-desc="Iromuji (Solid-colored kimono without patterns)" onclick="toggleKimonoChip(this)">色無地 (Iromuji)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Furisode" onclick="toggleKimonoChip(this)">振袖 (Furisode)</button>
+              data-en="Furisode" data-desc="Furisode (Formal long-sleeved kimono)" onclick="toggleKimonoChip(this)">振袖 (Furisode)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Fukuro Obi" onclick="toggleKimonoChip(this)">袋帯</button>
+              data-en="Tsumugi" data-desc="Tsumugi (Traditional pongee weave kimono, casual & textured)" onclick="toggleKimonoChip(this)">紬 (Tsumugi)</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Nagoya Obi" onclick="toggleKimonoChip(this)">名古屋帯</button>
+              data-en="Oshima Tsumugi" data-desc="Oshima Tsumugi (Renowned hand-woven pongee silk from Amami Oshima)" onclick="toggleKimonoChip(this)">大島紬</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Hanhaba Obi" onclick="toggleKimonoChip(this)">半幅帯</button>
+              data-en="Yuki Tsumugi" data-desc="Yuki Tsumugi (Traditional hand-spun silk pongee)" onclick="toggleKimonoChip(this)">結城紬</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Heko Obi" onclick="toggleKimonoChip(this)">兵児帯</button>
+              data-en="Edo Komon" data-desc="Edo Komon (Fine micro-patterned traditional kimono)" onclick="toggleKimonoChip(this)">江戸小紋</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Obiage" onclick="toggleKimonoChip(this)">帯揚げ</button>
+              data-en="Fukuro Obi" data-desc="Fukuro Obi (Formal double-woven kimono sash)" onclick="toggleKimonoChip(this)">袋帯</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Obijime" onclick="toggleKimonoChip(this)">帯締め</button>
+              data-en="Nagoya Obi" data-desc="Nagoya Obi (Everyday / semi-formal kimono sash)" onclick="toggleKimonoChip(this)">名古屋帯</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Haneri" onclick="toggleKimonoChip(this)">半衿</button>
+              data-en="Hanhaba Obi" data-desc="Hanhaba Obi (Half-width casual sash for Kimono / Yukata)" onclick="toggleKimonoChip(this)">半幅帯</button>
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Usotsuki Juban" onclick="toggleKimonoChip(this)">うそつき襦袢</button>
+              data-en="Heko Obi" data-desc="Heko Obi (Soft casual sash for Yukata / Kimono)" onclick="toggleKimonoChip(this)">兵児帯</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Obiage" data-desc="Obiage (Silk sash bustle scarf)" onclick="toggleKimonoChip(this)">帯揚げ</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Obijime" data-desc="Obijime (Braided decorative sash cord)" onclick="toggleKimonoChip(this)">帯締め</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Haneri" data-desc="Haneri (Decorative replaceable collar cover)" onclick="toggleKimonoChip(this)">半衿</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Usotsuki Juban" data-desc="Usotsuki Juban (Easy-wear half-juban under-kimono)" onclick="toggleKimonoChip(this)">うそつき襦袢</button>
           </div>
-          <input type="text" id="kimonoCustomType" oninput="autoBuildKimonoTitle()"
+          <input type="text" id="kimonoCustomType" oninput="autoBuildKimonoTitle(); updatePreview();"
             placeholder="追加の種類・柄・カラー（日本語OK：例 亀甲文様 / 辻が花 / ネイビー花柄 / 昭和レトロ）"
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
@@ -369,7 +376,7 @@
           </div>
           <div class="flex gap-2">
             <input type="text" id="kimonoTitle" oninput="updateKimonoTitleStats(); updatePreview();"
-              placeholder="Japanese Vintage Kimono Komon Silk Floral..."
+              placeholder="Japanese Vintage Kimono Tsumugi Silk..."
               class="flex-1 px-2.5 py-1.5 bg-white border border-amber-400 rounded text-xs font-bold">
             <button type="button" onclick="copyById('kimonoTitle', '着物英語タイトル')"
               class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-2.5 py-1 rounded font-bold shrink-0">
@@ -406,7 +413,7 @@
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
               data-en="Silk Blend" onclick="toggleKimonoChip(this)">正絹混 (Silk Blend)</button>
           </div>
-          <input type="text" id="kimonoCustomMaterial" oninput="autoBuildKimonoTitle()"
+          <input type="text" id="kimonoCustomMaterial" oninput="autoBuildKimonoTitle(); updatePreview();"
             placeholder="素材補足（任意：例 100% Pure Silk / 袷 Awase / 単衣 Hitoe）"
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
@@ -597,7 +604,7 @@
   </main>
 
   <script>
-    let currentMode = 'retro'; // 'retro' or 'kimono'
+    let currentMode = 'retro';
     let currentTheme = 'amber';
 
     const THEMES = {
@@ -730,7 +737,6 @@
       autoBuildRetro();
     }
 
-    // Independent toggle (can be turned ON or OFF freely, no forced selection)
     function toggleKimonoChip(btn) {
       btn.classList.toggle('active');
       autoBuildKimonoTitle();
@@ -744,7 +750,7 @@
       const obiFields = document.getElementById('obiTextFields');
       const badge = document.getElementById('kimonoMeasureModeBadge');
 
-      const isOnlyObiOrAcc = activeCats.length > 0 && activeCats.every(c => c === 'Obi' || c === 'Japanese Bag' || c === 'Zori / Geta (Footwear)' || c === 'Shawl');
+      const isOnlyObiOrAcc = activeCats.length > 0 && activeCats.every(c => c === 'Obi' || c === 'Japanese Bag' || c === 'Zori / Geta' || c === 'Shawl');
       if (isOnlyObiOrAcc) {
         sixFields.classList.add('hidden');
         obiFields.classList.remove('hidden');
@@ -796,6 +802,7 @@
         [/訪問着/g, 'Homongi'],
         [/留袖/g, 'Tomesode'],
         [/付下げ/g, 'Tsukesage'],
+        [/色無地/g, 'Iromuji'],
         [/大島紬/g, 'Oshima Tsumugi'],
         [/結城紬/g, 'Yuki Tsumugi'],
         [/紬/g, 'Tsumugi'],
@@ -1093,7 +1100,6 @@
       else badge.className = 'text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900';
     }
 
-    // Clean, original line-art diagram (distinct from reference screenshots)
     function getOriginalLineDiagram(isHaori, accentColor) {
       const hemY = isHaori ? 142 : 178;
       const labelTitle = isHaori ? 'HAORI MEASUREMENT POINTS' : 'GARMENT MEASUREMENT POINTS';
@@ -1101,32 +1107,25 @@
       <div style="text-align: center; margin-bottom: 14px;">
         <div style="font-size: 11px; font-weight: bold; color: #5c4d3c; letter-spacing: 0.08em; margin-bottom: 6px;">${labelTitle}</div>
         <svg width="220" height="196" viewBox="0 0 220 196" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto; background: #ffffff; border: 1px solid #dcd4c6; border-radius: 6px; padding: 6px;">
-          <!-- Garment silhouette -->
           <path d="M90,22 L130,22 L130,32 L196,32 L196,104 L154,104 L154,${hemY} L66,${hemY} L66,104 L24,104 L24,32 L90,32 Z" fill="none" stroke="#374151" stroke-width="1.8"/>
           <line x1="110" y1="22" x2="110" y2="${hemY}" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
           <line x1="66" y1="32" x2="66" y2="104" stroke="#6b7280" stroke-width="1.2"/>
           <line x1="154" y1="32" x2="154" y2="104" stroke="#6b7280" stroke-width="1.2"/>
 
-          <!-- Dimension markers in theme accent -->
-          <!-- Dress Length (left) -->
           <line x1="14" y1="32" x2="14" y2="${hemY}" stroke="${accentColor}" stroke-width="2"/>
           <circle cx="14" cy="32" r="2.5" fill="${accentColor}"/>
           <circle cx="14" cy="${hemY}" r="2.5" fill="${accentColor}"/>
 
-          <!-- Center to end of sleeve (top right) -->
           <line x1="110" y1="13" x2="196" y2="13" stroke="${accentColor}" stroke-width="2"/>
           <circle cx="110" cy="13" r="2.5" fill="${accentColor}"/>
           <circle cx="196" cy="13" r="2.5" fill="${accentColor}"/>
 
-          <!-- Sleeve width (left top) -->
           <line x1="24" y1="23" x2="66" y2="23" stroke="${accentColor}" stroke-width="1.8" stroke-dasharray="2,2"/>
 
-          <!-- Sleeve length (right) -->
           <line x1="206" y1="32" x2="206" y2="104" stroke="${accentColor}" stroke-width="2"/>
           <circle cx="206" cy="32" r="2.5" fill="${accentColor}"/>
           <circle cx="206" cy="104" r="2.5" fill="${accentColor}"/>
 
-          <!-- Front & Back panel widths (bottom) -->
           <line x1="66" y1="${hemY + 10}" x2="107" y2="${hemY + 10}" stroke="${accentColor}" stroke-width="1.8"/>
           <line x1="113" y1="${hemY + 10}" x2="154" y2="${hemY + 10}" stroke="${accentColor}" stroke-width="1.8"/>
         </svg>
@@ -1135,20 +1134,28 @@
 
     function buildKimonoHtml() {
       const t = THEMES[currentTheme];
-      const cats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
-      const types = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
+
+      // Categories with English explanation
+      const catBtns = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'));
+      const cats = catBtns.map(b => b.getAttribute('data-en'));
+      const catDescs = catBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
+
+      // Types with English explanation
+      const typeBtns = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active'));
+      const types = typeBtns.map(b => b.getAttribute('data-en'));
+      const typeDescs = typeBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
+
       const customTypeEn = translateJaToEn(document.getElementById('kimonoCustomType').value.trim());
 
-      const finalCategory = cats.length > 0 ? cats.join(' / ') : 'Kimono';
-      const finalType = [...types, customTypeEn].filter(Boolean).join(' / ');
+      const finalCategoryDisplay = catDescs.length > 0 ? catDescs.join(' / ') : 'Kimono (Traditional Japanese full-length robe)';
+      const finalTypeDisplay = [...typeDescs, customTypeEn].filter(Boolean).join(' / ');
+      const shortTypeForTitle = [...types, customTypeEn].filter(Boolean).join(' ') || (cats[0] || 'Kimono');
 
       const title = document.getElementById('kimonoTitle').value.trim() ||
-        `Japanese Vintage ${finalType || finalCategory}`;
+        `Japanese Vintage ${shortTypeForTitle}`;
 
       const singleNotice = document.getElementById('kimonoSingleNotice').checked;
-      const singleLabel = cats.length > 0 ? cats[0].toLowerCase() : 'item';
+      const singleLabel = cats.length > 0 ? cats[0].toLowerCase() : 'kimono';
       const singleNoticeHtml = singleNotice ? `
         <p style="margin: 10px 0 0; font-size: 13px; font-style: italic; color: #4b5563;">
           *Please note: This listing is for the ${escapeHtml(singleLabel)} only. Obis (sashes) and other accessories shown in the photos are for coordination examples and are not included.*
@@ -1163,9 +1170,9 @@
       const stainNoteEn = translateJaToEn(document.getElementById('kimonoStainNote').value.trim());
       const sellerCommentEn = translateJaToEn(document.getElementById('kimonoSellerComment').value.trim());
 
-      // Measurements (Original clean table + optional simple diagram)
+      // Measurements
       let measurementHtml = '';
-      const isOnlyObiOrAcc = cats.length > 0 && cats.every(c => c === 'Obi' || c === 'Japanese Bag' || c === 'Zori / Geta (Footwear)' || c === 'Shawl');
+      const isOnlyObiOrAcc = cats.length > 0 && cats.every(c => c === 'Obi' || c === 'Japanese Bag' || c === 'Zori / Geta' || c === 'Shawl');
 
       if (isOnlyObiOrAcc) {
         const lenCm = document.getElementById('obi_length').value.trim();
@@ -1241,8 +1248,8 @@
         [Category]
       </div>
       <ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #222222;">
-        <li>${escapeHtml(finalCategory)}</li>
-        ${finalType ? `<li>Type: ${escapeHtml(finalType)}</li>` : ''}
+        <li>${escapeHtml(finalCategoryDisplay)}</li>
+        ${finalTypeDisplay ? `<li>Type: ${escapeHtml(finalTypeDisplay)}</li>` : ''}
       </ul>${singleNoticeHtml}
     </div>
 
@@ -1417,5 +1424,3 @@
   </script>
 </body>
 </html>
-
-```
