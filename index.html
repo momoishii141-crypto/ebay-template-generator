@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -116,7 +117,7 @@
       <!-- 2. Condition Grade -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>💎</span> 2. コンディション（eBayには英語グレードのみ出力）
+          <span>💎</span> 2. コンディション（eBayには英語グレード＋早見表を出力）
         </h2>
 
         <div>
@@ -137,6 +138,11 @@
             <option value="Junk">【Junk】 ジャンク品（動作不可・要修理）</option>
           </select>
         </div>
+
+        <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-1">
+          <input type="checkbox" id="includeGradeGuide" checked onchange="updatePreview()" class="rounded text-amber-600">
+          <span>海外バイヤー向けの「Condition Grade 早見表」をHTMLに含める</span>
+        </label>
       </section>
 
       <!-- 3. Appearance & Functional (Button Chips) -->
@@ -203,7 +209,7 @@
       <!-- 4. Included Items (Button Chips -> Bullet List) -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>🎁</span> 4. 付属品（箇条書きで出力されます）
+          <span>🎁</span> 4. 付属品（英語の箇条書きで出力されます）
         </h2>
 
         <div class="flex flex-wrap gap-2" id="includedButtons">
@@ -239,7 +245,7 @@
         </div>
       </section>
 
-      <!-- 5. AI Auto-Generation Panel (Title + Description Intro) -->
+      <!-- 5. AI Auto-Generation Panel -->
       <section class="bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] border-2 border-[#d97706] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-[#92400e] flex items-center gap-1.5 text-sm md:text-base">
@@ -303,8 +309,9 @@
           </div>
         </div>
         <div class="bg-gray-800/90 border border-gray-600 rounded-lg p-2.5 text-[11px] text-gray-200 leading-relaxed">
-          💡 <strong>eBayのDescription欄に貼るときの注意：</strong><br>
-          eBayの入力欄の右上にある <strong>「HTML（または Show HTML code）」スイッチをON</strong> にしてから貼り付けてください。
+          💡 <strong>使い方：</strong><br>
+          ・<strong>Description用 HTML</strong>：出品画面のDescription欄で <strong>「HTML（Show HTML code）」</strong> に切り替えて貼り付け。<br>
+          ・<strong>Condition欄用 テキスト</strong>：Conditionで「Used」を選んだときに出る <strong>Condition description（最大1,000文字）</strong> 欄に貼り付け。
         </div>
       </div>
 
@@ -343,6 +350,14 @@
   <script>
     let sizeEnabled = false;
 
+    const GRADE_GUIDE_ITEMS = [
+      { grade: 'Mint / Top Mint', desc: 'Extremely clean condition with almost no noticeable wear.' },
+      { grade: 'Near Mint', desc: 'Very close to Mint with only slight, minor signs of use or age.' },
+      { grade: 'Excellent+++++ / +++', desc: 'Noticeable scuffs, scratches, or wear from age, yet well-kept for vintage use.' },
+      { grade: 'Excellent / Very Good', desc: 'Clear signs of age/use such as scratches, wear, or discoloration. Please check photos.' },
+      { grade: 'AS IS / For parts / Junk', desc: 'Untested, defective, or sold for parts/repair. Please check details before buying.' }
+    ];
+
     function toggleChip(btn) {
       const isDanger = btn.getAttribute('data-danger') === 'true';
       if (isDanger) {
@@ -369,7 +384,6 @@
       updatePreview();
     }
 
-    // Japanese to English translator (phrases + word-level fallback so Japanese doesn't leak)
     function translateJaToEn(text) {
       if (!text) return '';
       const phraseDict = [
@@ -431,7 +445,9 @@
         [/未使用|新品/g, 'Unused New'],
         [/本体/g, 'Console Unit'],
         [/ソフト/g, 'Game Software'],
+        [/ソフト2本/g, '2 Game Cartridges'],
         [/イヤホン/g, 'Earphones'],
+        [/バッテリーケース/g, 'Battery Case'],
         [/バッテリー/g, 'Battery'],
         [/ケーブル/g, 'Cable'],
         [/ビンテージ|ヴィンテージ/g, 'Vintage'],
@@ -494,7 +510,6 @@
         result = result.split(ja).join(` ${en} `);
       });
 
-      // Remove any remaining untranslated Japanese characters so eBay text stays pure English
       result = result.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
       return result;
     }
@@ -517,7 +532,6 @@
 
       const cleanEnglishItem = translateJaToEn(memo);
 
-      // 1. Build Title (max 80 chars, NO "From Japan")
       if (memo || model) {
         const parts = [];
         if (grade) parts.push(`[${grade}]`);
@@ -544,7 +558,6 @@
         document.getElementById('ebayTitle').value = '';
       }
 
-      // 2. Build English Description Overview
       if (cleanEnglishItem || model) {
         const itemLabel = [cleanEnglishItem, model ? `(${model})` : ''].filter(Boolean).join(' ');
         const colorText = color ? ` in ${color}` : '';
@@ -583,7 +596,7 @@
       if (!apiKey) {
         autoBuildAll();
         updatePreview();
-        showToast('✨ 英語タイトル・紹介文・状態メモを英語化しました！');
+        showToast('✨ 英語タイトル・紹介文・付属品を英語化しました！');
         return;
       }
 
@@ -667,12 +680,47 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
         .replace(/'/g, '&#39;');
     }
 
+    function getIncludedItemsList() {
+      const list = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active, #includedButtons .chip-btn.active-danger'))
+        .map(btn => btn.getAttribute('data-en'))
+        .filter(Boolean);
+      const customIncRaw = document.getElementById('customIncluded').value.trim();
+      if (customIncRaw) {
+        customIncRaw.split(/[,、・/／]/).forEach(part => {
+          const cleaned = translateJaToEn(part.trim());
+          if (cleaned) list.push(cleaned);
+        });
+      }
+      return list;
+    }
+
+    function getAppearanceItemsList() {
+      const list = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
+        .map(btn => btn.getAttribute('data-en'))
+        .filter(Boolean);
+      const customAppRaw = document.getElementById('customAppearance').value.trim();
+      if (customAppRaw) {
+        customAppRaw.split(/[,、/／]/).forEach(part => {
+          const enText = translateJaToEn(part.trim());
+          if (enText) list.push(enText);
+        });
+      }
+      return list;
+    }
+
+    function getFunctionalItemsList() {
+      return Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
+        .map(btn => btn.getAttribute('data-en'))
+        .filter(Boolean);
+    }
+
     function buildEbayHtml() {
       const model = document.getElementById('modelNumber').value.trim();
       const color = document.getElementById('color').value.trim();
       const grade = document.getElementById('conditionGrade').value;
       const ebayTitle = document.getElementById('ebayTitle').value.trim();
       const overview = document.getElementById('englishOverview').value.trim();
+      const showGuide = document.getElementById('includeGradeGuide').checked;
 
       const specs = [];
       if (ebayTitle) specs.push({ label: 'Item', value: ebayTitle });
@@ -734,17 +782,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
           ${escapeHtml(overview)}
         </div>` : '';
 
-      // Appearance Bullet List (auto-translated from Japanese)
-      const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
-        .map(btn => btn.getAttribute('data-en'));
-      const customAppRaw = document.getElementById('customAppearance').value.trim();
-      if (customAppRaw) {
-        customAppRaw.split(/[,、/／]/).forEach(part => {
-          const enText = translateJaToEn(part.trim());
-          if (enText) appList.push(enText);
-        });
-      }
-
+      const appList = getAppearanceItemsList();
       const appHtml = appList.length > 0 ? `
         <div style="margin-bottom: 18px;">
           <h3 style="margin: 0 0 8px; font-size: 14px; color: #92400e; border-bottom: 1px dashed #d6cbb8; padding-bottom: 4px;">APPEARANCE</h3>
@@ -753,10 +791,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
           </ul>
         </div>` : '';
 
-      // Functional Bullet List
-      const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
-        .map(btn => btn.getAttribute('data-en'));
-
+      const funcList = getFunctionalItemsList();
       const funcHtml = funcList.length > 0 ? `
         <div style="margin-bottom: 18px;">
           <h3 style="margin: 0 0 8px; font-size: 14px; color: #92400e; border-bottom: 1px dashed #d6cbb8; padding-bottom: 4px;">FUNCTIONAL</h3>
@@ -765,17 +800,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
           </ul>
         </div>` : '';
 
-      // Included Items Bullet List
-      const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
-        .map(btn => btn.getAttribute('data-en'));
-      const customIncRaw = document.getElementById('customIncluded').value.trim();
-      if (customIncRaw) {
-        customIncRaw.split(/[,、・/／]/).forEach(part => {
-          const cleaned = translateJaToEn(part.trim());
-          if (cleaned) incList.push(cleaned);
-        });
-      }
-
+      const incList = getIncludedItemsList();
       const incHtml = incList.length > 0 ? `
         <div style="margin-bottom: 6px;">
           <h3 style="margin: 0 0 8px; font-size: 14px; color: #92400e; border-bottom: 1px dashed #d6cbb8; padding-bottom: 4px;">INCLUDED ITEMS</h3>
@@ -783,6 +808,24 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
             ${incList.map(item => `<li style="margin-bottom: 4px;">${escapeHtml(item)}</li>`).join('\n            ')}
           </ul>
         </div>` : '';
+
+      const guideRows = GRADE_GUIDE_ITEMS.map((item, idx) => `
+          <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : '#faf7f2'};">
+            <td style="padding: 7px 10px; border-bottom: 1px solid #e5dec9; font-weight: bold; color: #1f2937; font-size: 12px; width: 34%;">${escapeHtml(item.grade)}</td>
+            <td style="padding: 7px 10px; border-bottom: 1px solid #e5dec9; color: #3d3630; font-size: 12px;">${escapeHtml(item.desc)}</td>
+          </tr>`).join('');
+
+      const gradeGuideHtml = showGuide ? `
+    <div style="margin-bottom: 22px;">
+      <div style="background-color: #2b3a4a; color: #ffffff; padding: 7px 14px; font-size: 13px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid #d97706;">
+        CONDITION GRADE GUIDE (FOR REFERENCE)
+      </div>
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5dec9; border-top: none;">
+        <tbody>${guideRows}
+        </tbody>
+      </table>
+      <p style="margin: 5px 0 0; font-size: 11px; color: #666666;">* Grading criteria can vary slightly by seller. Please inspect all photos carefully.</p>
+    </div>` : '';
 
       return `<div style="max-width: 820px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif; color: #2b2623; background-color: #fdfbf7; border: 2px solid #2b3a4a; border-radius: 6px; overflow: hidden;">
   <div style="background-color: #1f2937; color: #fdfbf7; padding: 20px 24px; border-bottom: 4px solid #d97706;">
@@ -804,7 +847,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
       </div>
       <div style="padding: 0 6px;">${overviewHtml}${appHtml}${funcHtml}${incHtml}
       </div>
-    </div>
+    </div>${gradeGuideHtml}
     <div style="background-color: #f4f1ea; border: 1px solid #dcd4c6; border-radius: 4px; padding: 14px 18px; font-size: 13px; line-height: 1.65; color: #3d3630;">
       <strong style="color: #1f2937; font-size: 13px; letter-spacing: 0.04em;">SHIPPING FROM JAPAN</strong><br>
       Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.
@@ -816,29 +859,9 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
     function buildPlainText() {
       const grade = document.getElementById('conditionGrade').value;
       const overview = document.getElementById('englishOverview').value.trim();
-
-      const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
-        .map(btn => `• ${btn.getAttribute('data-en')}`);
-      const customAppRaw = document.getElementById('customAppearance').value.trim();
-      if (customAppRaw) {
-        customAppRaw.split(/[,、/／]/).forEach(part => {
-          const enText = translateJaToEn(part.trim());
-          if (enText) appList.push(`• ${enText}`);
-        });
-      }
-
-      const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
-        .map(btn => `• ${btn.getAttribute('data-en')}`);
-
-      const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
-        .map(btn => `• ${btn.getAttribute('data-en')}`);
-      const customIncRaw = document.getElementById('customIncluded').value.trim();
-      if (customIncRaw) {
-        customIncRaw.split(/[,、・/／]/).forEach(part => {
-          const cleaned = translateJaToEn(part.trim());
-          if (cleaned) incList.push(`• ${cleaned}`);
-        });
-      }
+      const appList = getAppearanceItemsList().map(item => `• ${item}`);
+      const funcList = getFunctionalItemsList().map(item => `• ${item}`);
+      const incList = getIncludedItemsList().map(item => `• ${item}`);
 
       let lines = [`[Condition: ${grade}]`, ''];
       if (overview) lines.push(overview, '');
@@ -917,6 +940,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
       document.getElementById('sizeWidth').value = '';
       document.getElementById('sizeOther').value = '';
       document.getElementById('conditionGrade').value = 'Near Mint';
+      document.getElementById('includeGradeGuide').checked = true;
       document.getElementById('customAppearance').value = '';
       document.getElementById('customIncluded').value = '';
 
@@ -943,3 +967,5 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
   </script>
 </body>
 </html>
+
+```
