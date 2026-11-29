@@ -43,7 +43,7 @@
         <span class="text-2xl">🧭</span>
         <div>
           <h1 class="retro-font text-xl md:text-2xl tracking-wider text-[#fbbf24]">JAPAN RETRO TREASURE</h1>
-          <p class="text-xs text-gray-300">eBay出品HTML＆英語タイトル自動生成ツール（全項目任意・ボタン選択式）</p>
+          <p class="text-xs text-gray-300">eBay出品HTML＆英語タイトル・紹介文 自動生成ツール</p>
         </div>
       </div>
       <button type="button" onclick="resetForm()" class="text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-3 py-1.5 rounded border border-gray-500 transition">
@@ -58,88 +58,30 @@
     <!-- Left Column: Input Controls -->
     <div class="lg:col-span-5 space-y-5">
 
-      <!-- 0. AI / Auto Translation SEO Title Generator -->
-      <section class="bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] border-2 border-[#d97706] rounded-xl p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-1.5">
-          <h2 class="font-bold text-[#92400e] flex items-center gap-1.5 text-sm md:text-base">
-            <span>✨</span> 日本語メモ → 英語SEOタイトル自動変換
-          </h2>
-          <span class="text-[11px] bg-[#d97706] text-white px-2 py-0.5 rounded-full font-bold">最大80文字</span>
-        </div>
-        <p class="text-xs text-[#78350f] mb-3">
-          日本語で商品名や特徴を入れると、自動で英語に翻訳し、下で選んだ「品番・状態・付属品」も合体させます。
-        </p>
-
-        <div class="space-y-2.5">
-          <div>
-            <label class="block text-xs font-bold text-[#78350f] mb-1">商品メモ（日本語でOK）</label>
-            <input type="text" id="rawTitleMemo" oninput="autoTranslateMemo()" placeholder="例：ソニー ウォークマン カセットプレーヤー 箱付き"
-              class="w-full px-3 py-2 bg-white border border-[#f59e0b] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]">
-          </div>
-
-          <details class="text-xs text-[#78350f]">
-            <summary class="cursor-pointer hover:underline font-medium">⚙️ Gemini APIキー設定（より高度なAI翻訳を使う場合・任意）</summary>
-            <div class="mt-1.5 p-2 bg-white/80 rounded border border-amber-300">
-              <input type="password" id="geminiApiKey" placeholder="AIzaSy...（Google AI Studioのキー）"
-                class="w-full px-2 py-1 border border-gray-300 rounded text-xs">
-              <p class="text-[10px] text-gray-500 mt-1">※空欄でも内蔵の日本語→英語辞書で自動翻訳されます。</p>
-            </div>
-          </details>
-
-          <button type="button" id="generateTitleBtn" onclick="generateEnglishTitle()"
-            class="w-full py-2.5 px-4 bg-[#d97706] hover:bg-[#b45309] text-white font-bold rounded-lg shadow transition flex items-center justify-center gap-2 text-sm">
-            <span>🪄</span> 英語タイトルを生成・更新する
-          </button>
-
-          <div class="pt-1">
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-bold text-[#78350f]">生成されたeBay英語タイトル</label>
-              <span id="charCount" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">0 / 80文字</span>
-            </div>
-            <textarea id="ebayTitle" rows="2" oninput="updateTitleStats(); updatePreview();"
-              placeholder="ボタンを押すとここに英語タイトルが出力されます..."
-              class="w-full px-3 py-2 bg-white border border-amber-400 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#d97706]"></textarea>
-            <div class="flex items-center justify-between mt-1.5">
-              <label class="flex items-center gap-1.5 text-xs text-[#78350f] cursor-pointer">
-                <input type="checkbox" id="syncTitleToHtml" checked onchange="updatePreview()" class="rounded text-[#d97706]">
-                HTML内の商品名にも反映する
-              </label>
-              <button type="button" onclick="copyById('ebayTitle', '英語タイトル')" class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-3 py-1 rounded font-bold transition">
-                📋 タイトルコピー
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 1. Basic Product Info -->
+      <!-- 1. Unified Product Info (No duplicate inputs!) -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>📦</span> 1. 商品スペック（空欄はHTMLから自動除外）
+          <span>📦</span> 1. 商品情報（日本語入力OK・空欄は自動除外）
         </h2>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">ブランド / メーカー</label>
-            <input type="text" id="brand" oninput="updatePreview()" placeholder="例: SONY / Nintendo / SHIMANO"
-              class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">品番 / 型番 (Model / MPN)</label>
-            <input type="text" id="modelNumber" oninput="updatePreview()" placeholder="例: WM-2 / HVC-001 / 2500S"
-              class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm">
-          </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">
+            商品メモ（ブランド・商品名・特徴をまとめて日本語で入力）
+          </label>
+          <input type="text" id="productMemo" oninput="autoBuildAll()"
+            placeholder="例：ソニー ウォークマン カセットプレーヤー 箱付き 1980年代"
+            class="w-full px-3 py-2 bg-amber-50/40 border border-amber-400 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">商品名（個別指定したい場合）</label>
-            <input type="text" id="productName" oninput="updatePreview()" placeholder="例: Walkman Cassette Player"
+            <label class="block text-xs font-bold text-gray-600 mb-1">品番 / 型番 (Model / MPN)</label>
+            <input type="text" id="modelNumber" oninput="autoBuildAll()" placeholder="例: WM-2 / HVC-001 / 2500S"
               class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm">
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-600 mb-1">カラー (Color)</label>
-            <input type="text" id="color" oninput="updatePreview()" placeholder="例: Silver / Black"
+            <input type="text" id="color" oninput="autoBuildAll()" placeholder="例: Silver / Black"
               class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm">
           </div>
         </div>
@@ -178,7 +120,7 @@
         </h2>
 
         <div>
-          <select id="conditionGrade" onchange="updatePreview()"
+          <select id="conditionGrade" onchange="autoBuildAll()"
             class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-amber-50/60 font-bold text-gray-800">
             <option value="New">【New】 新品（未使用・未開封）</option>
             <option value="New other">【New other】 新品同様（開封済・検品のみ等）</option>
@@ -197,7 +139,7 @@
         </div>
       </section>
 
-      <!-- 3. Appearance & Functional (Button Chips!) -->
+      <!-- 3. Appearance & Functional (Button Chips) -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-4">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
           <span>🔍</span> 3. 外観・動作（ボタンを押して選択）
@@ -297,6 +239,49 @@
         </div>
       </section>
 
+      <!-- 5. AI Auto-Generation Panel (Title + Description Intro) -->
+      <section class="bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] border-2 border-[#d97706] rounded-xl p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-[#92400e] flex items-center gap-1.5 text-sm md:text-base">
+            <span>✨</span> 5. AI 英語タイトル＆商品説明 自動生成
+          </h2>
+          <span id="charCount" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">0 / 80文字</span>
+        </div>
+
+        <details class="text-xs text-[#78350f]">
+          <summary class="cursor-pointer hover:underline font-medium">⚙️ Gemini APIキー設定（AIで自然な紹介文を作る場合・任意）</summary>
+          <div class="mt-1.5 p-2 bg-white/80 rounded border border-amber-300">
+            <input type="password" id="geminiApiKey" placeholder="AIzaSy...（Google AI Studioのキー）"
+              class="w-full px-2 py-1 border border-gray-300 rounded text-xs">
+            <p class="text-[10px] text-gray-500 mt-1">※空欄でも内蔵辞書から英語タイトル＆紹介文を自動生成します。</p>
+          </div>
+        </details>
+
+        <button type="button" id="generateAiBtn" onclick="generateWithAi()"
+          class="w-full py-2.5 px-4 bg-[#d97706] hover:bg-[#b45309] text-white font-bold rounded-lg shadow transition flex items-center justify-center gap-2 text-sm">
+          <span>🪄</span> 英語タイトル ＆ 商品紹介文をAI生成する
+        </button>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-[#78350f]">eBay出品タイトル（80文字以内・直接編集OK）</label>
+            <button type="button" onclick="copyById('ebayTitle', '英語タイトル')" class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-2.5 py-0.5 rounded font-bold transition">
+              📋 タイトルコピー
+            </button>
+          </div>
+          <textarea id="ebayTitle" rows="2" oninput="updateTitleStats(); updatePreview();"
+            placeholder="上に商品メモを入れると自動で英語タイトルが入ります..."
+            class="w-full px-3 py-2 bg-white border border-amber-400 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#d97706]"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#78350f] mb-1">商品説明（OVERVIEW・HTMLの冒頭に自動挿入）</label>
+          <textarea id="englishOverview" rows="3" oninput="updatePreview()"
+            placeholder="バイヤー向けの英語紹介文が自動で入ります（直接編集もOK）..."
+            class="w-full px-3 py-2 bg-white border border-amber-400 rounded-lg text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#d97706]"></textarea>
+        </div>
+      </section>
+
     </div>
 
     <!-- Right Column: Live Preview & Copy Actions -->
@@ -319,7 +304,7 @@
         </div>
         <div class="bg-gray-800/90 border border-gray-600 rounded-lg p-2.5 text-[11px] text-gray-200 leading-relaxed">
           💡 <strong>eBayのDescription欄に貼るときの注意：</strong><br>
-          eBayの入力欄の右上にある <strong>「HTML（または Show HTML code）」スイッチをON</strong> にしてから貼り付けてください（通常のテキストモードのまま貼るとコードが文字として表示されます）。
+          eBayの入力欄の右上にある <strong>「HTML（または Show HTML code）」スイッチをON</strong> にしてから貼り付けてください。
         </div>
       </div>
 
@@ -358,7 +343,6 @@
   <script>
     let sizeEnabled = false;
 
-    // Toggle chip button active state
     function toggleChip(btn) {
       const isDanger = btn.getAttribute('data-danger') === 'true';
       if (isDanger) {
@@ -366,10 +350,9 @@
       } else {
         btn.classList.toggle('active');
       }
-      updatePreview();
+      autoBuildAll();
     }
 
-    // Toggle size section
     function toggleSizeSection() {
       sizeEnabled = !sizeEnabled;
       const fields = document.getElementById('sizeFields');
@@ -386,7 +369,7 @@
       updatePreview();
     }
 
-    // Japanese to English dictionary for instant offline translation
+    // Japanese to English dictionary for instant translation
     function translateJaToEn(text) {
       if (!text) return '';
       const dict = [
@@ -424,6 +407,9 @@
         [/リール/g, 'Fishing Reel'],
         [/釣竿|ロッド/g, 'Fishing Rod'],
         [/ルアー/g, 'Fishing Lure'],
+        [/1970年代|70年代/g, '1970s'],
+        [/1980年代|80年代/g, '1980s'],
+        [/1990年代|90年代/g, '1990s'],
         [/箱付き|元箱付き|箱あり/g, 'w/ Box'],
         [/説明書付き|取説付き/g, 'w/ Instructions'],
         [/ケース付き/g, 'w/ Case'],
@@ -453,115 +439,145 @@
       return result.replace(/\s+/g, ' ').trim();
     }
 
-    // Auto-update English title live when typing Japanese memo (without API)
-    function autoTranslateMemo() {
+    // Build offline Title + Description Overview automatically while typing
+    function autoBuildAll() {
       const apiKey = document.getElementById('geminiApiKey').value.trim();
-      if (!apiKey) {
-        generateEnglishTitle(true);
+      if (apiKey) {
+        updatePreview();
+        return;
       }
-    }
 
-    // Generate SEO Title (Gemini API if key exists, otherwise instant dictionary builder)
-    async function generateEnglishTitle(silent = false) {
-      const memo = document.getElementById('rawTitleMemo').value.trim();
-      const brand = document.getElementById('brand').value.trim();
+      const memo = document.getElementById('productMemo').value.trim();
       const model = document.getElementById('modelNumber').value.trim();
       const color = document.getElementById('color').value.trim();
       const grade = document.getElementById('conditionGrade').value;
-      const apiKey = document.getElementById('geminiApiKey').value.trim();
 
       const selectedInc = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
         .map(btn => btn.getAttribute('data-en'))
         .filter(v => v !== 'Everything shown in the photos');
 
-      if (!silent && !memo && !brand && !model) {
-        showToast('⚠️ 商品メモ、ブランド、または品番を入力してください');
-        return;
-      }
-
-      const btn = document.getElementById('generateTitleBtn');
-      const originalHtml = btn.innerHTML;
-
-      if (apiKey && !silent) {
-        btn.disabled = true;
-        btn.innerHTML = '<span>⏳</span> AIが英語タイトルを最適化中...';
-        try {
-          const prompt = `You are an expert eBay seller from Japan specializing in vintage retro items (games, Walkman, fishing gear, CDs/records).
-Translate the Japanese memo and combine it with the product specs into ONE high-converting eBay product title in English.
-Rules:
-- Strictly 70 to 80 characters long (never exceed 80 characters).
-- Title Case (capitalize first letter of major words).
-- No emojis or special symbols like ! or *. Use "w/" for included items.
-- Include "Vintage" and "Japan" naturally if space allows.
-- Output ONLY the final English title string.
-
-Inputs:
-- Memo: ${memo}
-- Brand: ${brand}
-- Model/Part Number: ${model}
-- Color: ${color}
-- Condition: ${grade}
-- Included Items: ${selectedInc.join(', ')}`;
-
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
-
-          if (!res.ok) throw new Error('API Error');
-          const data = await res.json();
-          let generated = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
-          generated = generated.replace(/^["']|["']$/g, '').slice(0, 80);
-          document.getElementById('ebayTitle').value = generated;
-          updateTitleStats();
-          updatePreview();
-          showToast('✨ AIが英語SEOタイトルを生成しました！');
-        } catch (e) {
-          showToast('❌ AI生成に失敗しました（APIキーを確認してください）');
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = originalHtml;
-        }
-        return;
-      }
-
-      // Offline instant English title builder
       let translated = translateJaToEn(memo);
-      // Strip any leftover untranslated Japanese characters for clean English eBay title
-      translated = translated.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+      let cleanEnglishItem = translated.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
 
-      const parts = [];
-      if (grade) parts.push(`[${grade}]`);
-      parts.push('Vintage');
-      if (brand && !translated.toLowerCase().includes(brand.toLowerCase())) {
-        parts.push(brand);
-      }
-      if (translated) parts.push(translated);
-      if (model && !translated.toLowerCase().includes(model.toLowerCase())) {
-        parts.push(model);
-      }
-      if (color) parts.push(color);
+      // 1. Build Title (max 80 chars)
+      if (memo || model) {
+        const parts = [];
+        if (grade) parts.push(`[${grade}]`);
+        parts.push('Vintage');
+        if (cleanEnglishItem) parts.push(cleanEnglishItem);
+        if (model && !cleanEnglishItem.toLowerCase().includes(model.toLowerCase())) {
+          parts.push(model);
+        }
+        if (color) parts.push(color);
+        if (selectedInc.length > 0 && !cleanEnglishItem.includes('w/')) {
+          const shortInc = selectedInc
+            .map(i => i.replace('Original ', '').replace(' (Japanese)', '').replace(' / Pouch', '').replace(' / Cable', ''))
+            .slice(0, 2)
+            .join(' ');
+          parts.push(`w/ ${shortInc}`);
+        }
+        parts.push('From Japan');
 
-      if (selectedInc.length > 0 && !translated.includes('w/')) {
-        const shortInc = selectedInc
-          .map(i => i.replace('Original ', '').replace(' (Japanese)', '').replace(' / Pouch', '').replace(' / Cable', ''))
-          .slice(0, 2)
-          .join(' ');
-        parts.push(`w/ ${shortInc}`);
-      }
-      parts.push('From Japan');
-
-      let finalTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
-      if (finalTitle.length > 80) {
-        finalTitle = finalTitle.slice(0, 80).trim();
+        let finalTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
+        if (finalTitle.length > 80) {
+          finalTitle = finalTitle.slice(0, 80).trim();
+        }
+        document.getElementById('ebayTitle').value = finalTitle;
+      } else {
+        document.getElementById('ebayTitle').value = '';
       }
 
-      document.getElementById('ebayTitle').value = finalTitle;
+      // 2. Build English Description Overview
+      if (cleanEnglishItem || model) {
+        const itemLabel = [cleanEnglishItem, model ? `(${model})` : ''].filter(Boolean).join(' ');
+        const colorText = color ? ` in ${color}` : '';
+        const overview = `Thank you for looking at this authentic Japanese vintage ${itemLabel}${colorText}. Carefully sourced in Japan, this classic piece is offered in ${grade} condition. A great addition for collectors and retro enthusiasts worldwide.`;
+        document.getElementById('englishOverview').value = overview;
+      } else {
+        document.getElementById('englishOverview').value = '';
+      }
+
       updateTitleStats();
       updatePreview();
-      if (!silent) {
-        showToast('✨ 英語タイトルを生成しました！');
+    }
+
+    // Generate BOTH Title and Description Overview using Gemini API (or fallback)
+    async function generateWithAi() {
+      const memo = document.getElementById('productMemo').value.trim();
+      const model = document.getElementById('modelNumber').value.trim();
+      const color = document.getElementById('color').value.trim();
+      const grade = document.getElementById('conditionGrade').value;
+      const apiKey = document.getElementById('geminiApiKey').value.trim();
+
+      const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
+        .map(btn => btn.getAttribute('data-en'));
+      const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
+        .map(btn => btn.getAttribute('data-en'));
+      const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
+        .map(btn => btn.getAttribute('data-en'));
+
+      if (!memo && !model) {
+        showToast('⚠️ 商品メモまたは品番を入力してください');
+        return;
+      }
+
+      if (!apiKey) {
+        autoBuildAll();
+        showToast('✨ 英語タイトルと紹介文を生成しました！（APIキーを入れるとさらに自然な文章になります）');
+        return;
+      }
+
+      const btn = document.getElementById('generateAiBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> AIがタイトルと商品説明を作成中...';
+
+      try {
+        const prompt = `You are an expert eBay cross-border seller from Japan specializing in vintage retro items (games, Walkman, fishing gear, CDs/records).
+Based on the Japanese product memo and specs below, generate TWO things in JSON format:
+1. "title": An SEO-optimized English eBay listing title (strictly 70 to 80 characters, Title Case, no emojis or symbols like ! or *, include "Vintage" and "Japan" naturally).
+2. "overview": A warm, trustworthy 2-3 sentence English product introduction paragraph for the eBay description body highlighting its appeal as a genuine Japanese vintage item and noting key condition/included highlights accurately.
+
+Inputs:
+- Japanese Product Memo: ${memo}
+- Model/MPN: ${model}
+- Color: ${color}
+- Condition Grade: ${grade}
+- Appearance Notes: ${appList.join('; ')}
+- Functional Notes: ${funcList.join('; ')}
+- Included Items: ${incList.join(', ')}
+
+Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawText);
+
+        if (parsed.title) {
+          document.getElementById('ebayTitle').value = parsed.title.slice(0, 80);
+        }
+        if (parsed.overview) {
+          document.getElementById('englishOverview').value = parsed.overview;
+        }
+
+        updateTitleStats();
+        updatePreview();
+        showToast('✨ AIが英語タイトルと商品説明を生成しました！');
+      } catch (e) {
+        showToast('❌ AI生成に失敗しました（APIキーを確認してください）');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
       }
     }
 
@@ -592,20 +608,15 @@ Inputs:
     }
 
     function buildEbayHtml() {
-      const brand = document.getElementById('brand').value.trim();
       const model = document.getElementById('modelNumber').value.trim();
-      const manualName = document.getElementById('productName').value.trim();
-      const aiTitle = document.getElementById('ebayTitle').value.trim();
-      const syncTitle = document.getElementById('syncTitleToHtml').checked;
       const color = document.getElementById('color').value.trim();
       const grade = document.getElementById('conditionGrade').value;
+      const ebayTitle = document.getElementById('ebayTitle').value.trim();
+      const overview = document.getElementById('englishOverview').value.trim();
 
-      const displayProductName = (syncTitle && aiTitle) ? aiTitle : manualName;
-
-      // Spec rows
+      // Spec rows (only non-empty fields)
       const specs = [];
-      if (brand) specs.push({ label: 'Brand', value: brand });
-      if (displayProductName) specs.push({ label: 'Product Name', value: displayProductName });
+      if (ebayTitle) specs.push({ label: 'Item', value: ebayTitle });
       if (model) specs.push({ label: 'Model / MPN', value: model });
       if (color) specs.push({ label: 'Color', value: color });
 
@@ -660,6 +671,12 @@ Inputs:
         }
       }
 
+      // Overview paragraph
+      const overviewHtml = overview ? `
+        <div style="margin-bottom: 18px; padding: 12px 14px; background-color: #ffffff; border: 1px solid #e5dec9; border-radius: 4px; color: #2b2623; font-size: 14px; line-height: 1.7;">
+          ${escapeHtml(overview)}
+        </div>` : '';
+
       // Appearance Bullet List
       const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
         .map(btn => btn.getAttribute('data-en'));
@@ -688,7 +705,7 @@ Inputs:
           </ul>
         </div>` : '';
 
-      // Included Items Bullet List (supports comma-separated items)
+      // Included Items Bullet List
       const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
         .map(btn => btn.getAttribute('data-en'));
       const customIncRaw = document.getElementById('customIncluded').value.trim();
@@ -713,7 +730,7 @@ Inputs:
       AUTHENTIC JAPANESE RETRO &amp; VINTAGE TREASURE
     </div>
     <div style="font-size: 20px; font-weight: bold; line-height: 1.35; color: #ffffff;">
-      ${escapeHtml(displayProductName || 'Vintage Item from Japan')}
+      ${escapeHtml(ebayTitle || 'Vintage Item from Japan')}
     </div>
   </div>
   <div style="padding: 22px 24px;">
@@ -725,7 +742,7 @@ Inputs:
       <div style="background-color: #2b3a4a; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid #d97706; margin-bottom: 14px;">
         DESCRIPTION
       </div>
-      <div style="padding: 0 6px;">${appHtml}${funcHtml}${incHtml}
+      <div style="padding: 0 6px;">${overviewHtml}${appHtml}${funcHtml}${incHtml}
       </div>
     </div>
     <div style="background-color: #f4f1ea; border: 1px solid #dcd4c6; border-radius: 4px; padding: 16px 18px; font-size: 13px; line-height: 1.65; color: #3d3630;">
@@ -745,9 +762,9 @@ Inputs:
 </div>`;
     }
 
-    // Build Plain Text for Condition Description (Bullet list style)
     function buildPlainText() {
       const grade = document.getElementById('conditionGrade').value;
+      const overview = document.getElementById('englishOverview').value.trim();
 
       const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
         .map(btn => `• ${btn.getAttribute('data-en')}`);
@@ -768,6 +785,7 @@ Inputs:
       }
 
       let lines = [`[Condition: ${grade}]`, ''];
+      if (overview) lines.push(overview, '');
       if (appList.length > 0) lines.push('APPEARANCE:', ...appList, '');
       if (funcList.length > 0) lines.push('FUNCTIONAL:', ...funcList, '');
       if (incList.length > 0) lines.push('INCLUDED ITEMS:', ...incList, '');
@@ -782,7 +800,6 @@ Inputs:
       document.getElementById('rawHtmlOutput').value = html;
     }
 
-    // Bulletproof Copy Helper (works in all browsers & iframes)
     function copyString(text, label) {
       if (!text) {
         showToast('⚠️ コピーする内容が空です');
@@ -834,12 +851,11 @@ Inputs:
     }
 
     function resetForm() {
-      document.getElementById('rawTitleMemo').value = '';
-      document.getElementById('ebayTitle').value = '';
-      document.getElementById('brand').value = '';
+      document.getElementById('productMemo').value = '';
       document.getElementById('modelNumber').value = '';
-      document.getElementById('productName').value = '';
       document.getElementById('color').value = '';
+      document.getElementById('ebayTitle').value = '';
+      document.getElementById('englishOverview').value = '';
       document.getElementById('sizeTag').value = '';
       document.getElementById('sizeLength').value = '';
       document.getElementById('sizeWidth').value = '';
@@ -853,7 +869,6 @@ Inputs:
       document.querySelectorAll('.chip-btn').forEach(btn => {
         btn.classList.remove('active', 'active-danger');
       });
-      // Re-activate default chips
       document.querySelectorAll('#appearanceButtons .chip-btn')[0].classList.add('active');
       document.querySelectorAll('#appearanceButtons .chip-btn')[1].classList.add('active');
       document.querySelectorAll('#functionalButtons .chip-btn')[0].classList.add('active');
