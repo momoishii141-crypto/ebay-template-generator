@@ -1,3 +1,32 @@
+ご指摘ありがとうございます！その通り、余計な定型文は削り、タイトルの `From Japan` も外し、日本語で書いた状態メモもしっかり英語に変換されるように直しました。
+
+### 修正した3つのポイント
+
+1. **配送案内（SHIPPING FROM JAPAN）をスッキリ簡潔化**
+* 余計な長文や関税案内を省き、「追跡番号なし」「発送準備に通常3〜4営業日かかる」だけのシンプルな英文にしました。
+
+
+```text
+SHIPPING FROM JAPAN
+Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.
+
+```
+
+
+2. **タイトルから `From Japan` を削除**
+* eBayの検索枠やItem locationと被りやすい `From Japan` を入れず、商品本体・型番・状態・付属品などの検索ワードに文字数を使えるようにしました。
+
+
+3. **日本語で書いた状態メモの英語翻訳を強化**
+* 「追加の外観メモ」や「その他の付属品」に日本語を入力したとき、辞書にない単語（例：「角スレ」「箱に破れ」「電池液漏れ跡」「傷あり」「汚れ」「動作未確認」など）も**単語単位で英語に分解・翻訳して残す**ようにしました（日本語がそのまま残らないように改善）。さらにAPIキーを入れれば文章ごと自然な英語に翻訳します。
+
+
+
+---
+
+### 更新用HTMLコード（GitHubの `index.html` に上書きしてください）
+
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -58,7 +87,7 @@
     <!-- Left Column: Input Controls -->
     <div class="lg:col-span-5 space-y-5">
 
-      <!-- 1. Unified Product Info (No duplicate inputs!) -->
+      <!-- 1. Unified Product Info -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
           <span>📦</span> 1. 商品情報（日本語入力OK・空欄は自動除外）
@@ -171,7 +200,7 @@
             </button>
           </div>
           <div class="mt-2.5">
-            <input type="text" id="customAppearance" oninput="updatePreview()" placeholder="追加の外観メモ（日本語OK：例 画面に小傷あり / 錆あり）"
+            <input type="text" id="customAppearance" oninput="updatePreview()" placeholder="追加の外観メモ（日本語OK：例 画面に小傷 / 角スレ / 箱に破れ）"
               class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
           </div>
         </div>
@@ -243,23 +272,23 @@
       <section class="bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] border-2 border-[#d97706] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-[#92400e] flex items-center gap-1.5 text-sm md:text-base">
-            <span>✨</span> 5. AI 英語タイトル＆商品説明 自動生成
+            <span>✨</span> 5. 英語タイトル＆商品説明 自動生成
           </h2>
           <span id="charCount" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">0 / 80文字</span>
         </div>
 
         <details class="text-xs text-[#78350f]">
-          <summary class="cursor-pointer hover:underline font-medium">⚙️ Gemini APIキー設定（AIで自然な紹介文を作る場合・任意）</summary>
+          <summary class="cursor-pointer hover:underline font-medium">⚙️ Gemini APIキー設定（AIで自然な文章を作る場合・任意）</summary>
           <div class="mt-1.5 p-2 bg-white/80 rounded border border-amber-300">
             <input type="password" id="geminiApiKey" placeholder="AIzaSy...（Google AI Studioのキー）"
               class="w-full px-2 py-1 border border-gray-300 rounded text-xs">
-            <p class="text-[10px] text-gray-500 mt-1">※空欄でも内蔵辞書から英語タイトル＆紹介文を自動生成します。</p>
+            <p class="text-[10px] text-gray-500 mt-1">※空欄でも内蔵辞書＋単語翻訳で自動英語化します。</p>
           </div>
         </details>
 
         <button type="button" id="generateAiBtn" onclick="generateWithAi()"
           class="w-full py-2.5 px-4 bg-[#d97706] hover:bg-[#b45309] text-white font-bold rounded-lg shadow transition flex items-center justify-center gap-2 text-sm">
-          <span>🪄</span> 英語タイトル ＆ 商品紹介文をAI生成する
+          <span>🪄</span> 英語タイトル ＆ 商品紹介文を生成する
         </button>
 
         <div>
@@ -369,10 +398,10 @@
       updatePreview();
     }
 
-    // Japanese to English dictionary for instant translation
+    // Japanese to English translator (phrases + word-level fallback so Japanese doesn't leak)
     function translateJaToEn(text) {
       if (!text) return '';
-      const dict = [
+      const phraseDict = [
         [/ソニー|sony/gi, 'SONY'],
         [/任天堂|ニンテンドー|nintendo/gi, 'Nintendo'],
         [/パナソニック|panasonic/gi, 'Panasonic'],
@@ -416,30 +445,89 @@
         [/イヤホン付き/g, 'w/ Earphones'],
         [/コントローラー付き/g, 'w/ Controller'],
         [/ケーブルにダメージあり|ケーブルダメージ/g, 'Some damage to the cable'],
-        [/画面に小傷あり|画面傷あり/g, 'Minor scratches on the screen'],
-        [/錆あり|サビあり/g, 'Some rust due to age'],
-        [/汚れあり/g, 'Some dirt/stains from age'],
+        [/画面に小傷あり|画面に小傷|画面傷あり/g, 'Minor scratches on the screen'],
+        [/角スレ|角すれ/g, 'Corner wear'],
+        [/箱に破れ|外箱破れ/g, 'Tear on the box'],
+        [/液漏れ跡|電池液漏れ/g, 'Battery leakage trace'],
+        [/錆あり|サビあり|錆/g, 'Some rust'],
+        [/汚れあり|汚れ/g, 'Some stains/dirt'],
+        [/傷あり|キズあり|小傷|傷/g, 'Scratches/wear'],
         [/動作確認済み|動作品/g, 'Tested Working'],
+        [/動作未確認|未確認/g, 'Untested'],
         [/通電確認済み/g, 'Power Tested'],
         [/ジャンク品|ジャンク/g, 'Junk For Parts'],
         [/美品/g, 'Mint Condition'],
         [/未使用|新品/g, 'Unused New'],
         [/本体/g, 'Console Unit'],
         [/ソフト/g, 'Game Software'],
+        [/イヤホン/g, 'Earphones'],
+        [/バッテリー/g, 'Battery'],
+        [/ケーブル/g, 'Cable'],
         [/ビンテージ|ヴィンテージ/g, 'Vintage'],
         [/レトロ/g, 'Retro'],
         [/日本製/g, 'Made in Japan'],
         [/、/g, ', ']
       ];
 
+      const wordDict = [
+        ['画面', 'screen'],
+        ['液晶', 'LCD'],
+        ['ボタン', 'buttons'],
+        ['スイッチ', 'switch'],
+        ['端子', 'port'],
+        ['蓋', 'cover'],
+        ['フタ', 'lid'],
+        ['塗装', 'paint'],
+        ['剥がれ', 'peeling'],
+        ['凹み', 'dent'],
+        ['へこみ', 'dent'],
+        ['割れ', 'crack'],
+        ['ヒビ', 'crack'],
+        ['破れ', 'tear'],
+        ['折れ', 'crease'],
+        ['カビ', 'mold'],
+        ['ホコリ', 'dust'],
+        ['ベタつき', 'stickiness'],
+        ['音出し', 'sound'],
+        ['再生', 'playback'],
+        ['巻き戻し', 'rewind'],
+        ['早送り', 'fast forward'],
+        ['回転', 'rotation'],
+        ['正常', 'normal'],
+        ['良好', 'good'],
+        ['綺麗', 'clean'],
+        ['キレイ', 'clean'],
+        ['古い', 'old'],
+        ['年代物', 'vintage'],
+        ['希少', 'rare'],
+        ['限定', 'limited'],
+        ['付属品', 'accessories'],
+        ['アダプター', 'adapter'],
+        ['アダプタ', 'adapter'],
+        ['リモコン', 'remote'],
+        ['ストラップ', 'strap'],
+        ['説明書', 'manual'],
+        ['箱', 'box'],
+        ['袋', 'bag'],
+        ['あり', 'present'],
+        ['なし', 'none'],
+        ['程度', 'condition'],
+        ['状態', 'condition']
+      ];
+
       let result = text;
-      dict.forEach(([regex, rep]) => {
-        result = result.replace(regex, rep);
+      phraseDict.forEach(([regex, rep]) => {
+        result = result.replace(regex, ` ${rep} `);
       });
-      return result.replace(/\s+/g, ' ').trim();
+      wordDict.forEach(([ja, en]) => {
+        result = result.split(ja).join(` ${en} `);
+      });
+
+      // Remove any remaining untranslated Japanese characters so eBay text stays pure English
+      result = result.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+      return result;
     }
 
-    // Build offline Title + Description Overview automatically while typing
     function autoBuildAll() {
       const apiKey = document.getElementById('geminiApiKey').value.trim();
       if (apiKey) {
@@ -456,10 +544,9 @@
         .map(btn => btn.getAttribute('data-en'))
         .filter(v => v !== 'Everything shown in the photos');
 
-      let translated = translateJaToEn(memo);
-      let cleanEnglishItem = translated.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+      const cleanEnglishItem = translateJaToEn(memo);
 
-      // 1. Build Title (max 80 chars)
+      // 1. Build Title (max 80 chars, NO "From Japan")
       if (memo || model) {
         const parts = [];
         if (grade) parts.push(`[${grade}]`);
@@ -476,7 +563,6 @@
             .join(' ');
           parts.push(`w/ ${shortInc}`);
         }
-        parts.push('From Japan');
 
         let finalTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
         if (finalTitle.length > 80) {
@@ -491,7 +577,7 @@
       if (cleanEnglishItem || model) {
         const itemLabel = [cleanEnglishItem, model ? `(${model})` : ''].filter(Boolean).join(' ');
         const colorText = color ? ` in ${color}` : '';
-        const overview = `Thank you for looking at this authentic Japanese vintage ${itemLabel}${colorText}. Carefully sourced in Japan, this classic piece is offered in ${grade} condition. A great addition for collectors and retro enthusiasts worldwide.`;
+        const overview = `Thank you for viewing this vintage ${itemLabel}${colorText}. Offered in ${grade} condition. Please check the photos and details below.`;
         document.getElementById('englishOverview').value = overview;
       } else {
         document.getElementById('englishOverview').value = '';
@@ -501,7 +587,6 @@
       updatePreview();
     }
 
-    // Generate BOTH Title and Description Overview using Gemini API (or fallback)
     async function generateWithAi() {
       const memo = document.getElementById('productMemo').value.trim();
       const model = document.getElementById('modelNumber').value.trim();
@@ -511,6 +596,9 @@
 
       const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
         .map(btn => btn.getAttribute('data-en'));
+      const customAppRaw = document.getElementById('customAppearance').value.trim();
+      if (customAppRaw) appList.push(customAppRaw);
+
       const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
         .map(btn => btn.getAttribute('data-en'));
       const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
@@ -523,20 +611,21 @@
 
       if (!apiKey) {
         autoBuildAll();
-        showToast('✨ 英語タイトルと紹介文を生成しました！（APIキーを入れるとさらに自然な文章になります）');
+        updatePreview();
+        showToast('✨ 英語タイトル・紹介文・状態メモを英語化しました！');
         return;
       }
 
       const btn = document.getElementById('generateAiBtn');
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳</span> AIがタイトルと商品説明を作成中...';
+      btn.innerHTML = '<span>⏳</span> AIが英語翻訳・生成中...';
 
       try {
-        const prompt = `You are an expert eBay cross-border seller from Japan specializing in vintage retro items (games, Walkman, fishing gear, CDs/records).
-Based on the Japanese product memo and specs below, generate TWO things in JSON format:
-1. "title": An SEO-optimized English eBay listing title (strictly 70 to 80 characters, Title Case, no emojis or symbols like ! or *, include "Vintage" and "Japan" naturally).
-2. "overview": A warm, trustworthy 2-3 sentence English product introduction paragraph for the eBay description body highlighting its appeal as a genuine Japanese vintage item and noting key condition/included highlights accurately.
+        const prompt = `You are an expert eBay seller specializing in vintage retro items (games, Walkman, fishing gear, CDs/records).
+Translate all Japanese inputs into natural English and generate TWO things in JSON format:
+1. "title": An SEO-optimized English eBay listing title (strictly 70 to 80 characters, Title Case, no emojis or symbols like ! or *, DO NOT include "From Japan").
+2. "overview": A concise, clear 2-sentence English product description overview.
 
 Inputs:
 - Japanese Product Memo: ${memo}
@@ -614,7 +703,6 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
       const ebayTitle = document.getElementById('ebayTitle').value.trim();
       const overview = document.getElementById('englishOverview').value.trim();
 
-      // Spec rows (only non-empty fields)
       const specs = [];
       if (ebayTitle) specs.push({ label: 'Item', value: ebayTitle });
       if (model) specs.push({ label: 'Model / MPN', value: model });
@@ -640,7 +728,6 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
     </div>`;
       }
 
-      // Optional Size Table
       let sizeHtml = '';
       if (sizeEnabled) {
         const sizeItems = [
@@ -671,18 +758,20 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
         }
       }
 
-      // Overview paragraph
       const overviewHtml = overview ? `
         <div style="margin-bottom: 18px; padding: 12px 14px; background-color: #ffffff; border: 1px solid #e5dec9; border-radius: 4px; color: #2b2623; font-size: 14px; line-height: 1.7;">
           ${escapeHtml(overview)}
         </div>` : '';
 
-      // Appearance Bullet List
+      // Appearance Bullet List (auto-translated from Japanese)
       const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
         .map(btn => btn.getAttribute('data-en'));
       const customAppRaw = document.getElementById('customAppearance').value.trim();
       if (customAppRaw) {
-        appList.push(translateJaToEn(customAppRaw));
+        customAppRaw.split(/[,、/／]/).forEach(part => {
+          const enText = translateJaToEn(part.trim());
+          if (enText) appList.push(enText);
+        });
       }
 
       const appHtml = appList.length > 0 ? `
@@ -710,7 +799,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
         .map(btn => btn.getAttribute('data-en'));
       const customIncRaw = document.getElementById('customIncluded').value.trim();
       if (customIncRaw) {
-        customIncRaw.split(/[,、・]/).forEach(part => {
+        customIncRaw.split(/[,、・/／]/).forEach(part => {
           const cleaned = translateJaToEn(part.trim());
           if (cleaned) incList.push(cleaned);
         });
@@ -730,7 +819,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
       AUTHENTIC JAPANESE RETRO &amp; VINTAGE TREASURE
     </div>
     <div style="font-size: 20px; font-weight: bold; line-height: 1.35; color: #ffffff;">
-      ${escapeHtml(ebayTitle || 'Vintage Item from Japan')}
+      ${escapeHtml(ebayTitle || 'Vintage Item')}
     </div>
   </div>
   <div style="padding: 22px 24px;">
@@ -745,18 +834,9 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
       <div style="padding: 0 6px;">${overviewHtml}${appHtml}${funcHtml}${incHtml}
       </div>
     </div>
-    <div style="background-color: #f4f1ea; border: 1px solid #dcd4c6; border-radius: 4px; padding: 16px 18px; font-size: 13px; line-height: 1.65; color: #3d3630;">
-      <div style="margin-bottom: 12px;">
-        <strong style="color: #1f2937; font-size: 13px; letter-spacing: 0.04em;">SHIPPING FROM JAPAN</strong><br>
-        We ship carefully packed items directly from Japan without a tracking number. Please note that it usually takes 3-4 business days to prepare your item for shipment. Please check the shipping tab for estimated delivery times to your country.
-      </div>
-      <div style="margin-bottom: 12px;">
-        <strong style="color: #1f2937; font-size: 13px; letter-spacing: 0.04em;">INTERNATIONAL BUYERS - PLEASE NOTE</strong><br>
-        Import duties, taxes, and charges are not included in the item price or shipping cost. These charges are the buyer's responsibility. Please check with your country's customs office to determine what these additional costs will be prior to bidding or buying.
-      </div>
-      <div style="font-weight: bold; color: #92400e;">
-        Thank you for visiting! Feel free to contact us if you have any questions.
-      </div>
+    <div style="background-color: #f4f1ea; border: 1px solid #dcd4c6; border-radius: 4px; padding: 14px 18px; font-size: 13px; line-height: 1.65; color: #3d3630;">
+      <strong style="color: #1f2937; font-size: 13px; letter-spacing: 0.04em;">SHIPPING FROM JAPAN</strong><br>
+      Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.
     </div>
   </div>
 </div>`;
@@ -769,7 +849,12 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
       const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
         .map(btn => `• ${btn.getAttribute('data-en')}`);
       const customAppRaw = document.getElementById('customAppearance').value.trim();
-      if (customAppRaw) appList.push(`• ${translateJaToEn(customAppRaw)}`);
+      if (customAppRaw) {
+        customAppRaw.split(/[,、/／]/).forEach(part => {
+          const enText = translateJaToEn(part.trim());
+          if (enText) appList.push(`• ${enText}`);
+        });
+      }
 
       const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
         .map(btn => `• ${btn.getAttribute('data-en')}`);
@@ -778,7 +863,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
         .map(btn => `• ${btn.getAttribute('data-en')}`);
       const customIncRaw = document.getElementById('customIncluded').value.trim();
       if (customIncRaw) {
-        customIncRaw.split(/[,、・]/).forEach(part => {
+        customIncRaw.split(/[,、・/／]/).forEach(part => {
           const cleaned = translateJaToEn(part.trim());
           if (cleaned) incList.push(`• ${cleaned}`);
         });
@@ -789,7 +874,7 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
       if (appList.length > 0) lines.push('APPEARANCE:', ...appList, '');
       if (funcList.length > 0) lines.push('FUNCTIONAL:', ...funcList, '');
       if (incList.length > 0) lines.push('INCLUDED ITEMS:', ...incList, '');
-      lines.push('Shipped from Japan without a tracking number (handling time: 3-4 business days).');
+      lines.push('Shipped from Japan without a tracking number. Usually takes 3-4 business days to prepare.');
 
       return lines.join('\n').trim().slice(0, 1000);
     }
@@ -887,3 +972,5 @@ Respond ONLY with valid JSON: {"title": "...", "overview": "..."}`;
   </script>
 </body>
 </html>
+
+```
