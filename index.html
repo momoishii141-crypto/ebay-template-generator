@@ -294,7 +294,7 @@
           <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm md:text-base">
             <span>👘</span> 1. カテゴリ ＆ 種類（押すたびオン/オフ）
           </h2>
-          <span class="text-[10px] text-gray-500">英語の説明文も自動付与</span>
+          <span class="text-[10px] text-gray-500">初期選択なし・選んだ項目だけ出力</span>
         </div>
 
         <div>
@@ -1078,8 +1078,6 @@
 
       if (cats.length > 0) {
         parts.push(cats.slice(0, 2).join(' '));
-      } else if (!typeStr) {
-        parts.push('Kimono');
       }
 
       let seoTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
@@ -1135,31 +1133,48 @@
     function buildKimonoHtml() {
       const t = THEMES[currentTheme];
 
-      // Categories with English explanation
+      // Categories (NO forced default when nothing is selected)
       const catBtns = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'));
       const cats = catBtns.map(b => b.getAttribute('data-en'));
       const catDescs = catBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
 
-      // Types with English explanation
+      // Types
       const typeBtns = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active'));
       const types = typeBtns.map(b => b.getAttribute('data-en'));
       const typeDescs = typeBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
 
       const customTypeEn = translateJaToEn(document.getElementById('kimonoCustomType').value.trim());
 
-      const finalCategoryDisplay = catDescs.length > 0 ? catDescs.join(' / ') : 'Kimono (Traditional Japanese full-length robe)';
+      const finalCategoryDisplay = catDescs.join(' / ');
       const finalTypeDisplay = [...typeDescs, customTypeEn].filter(Boolean).join(' / ');
-      const shortTypeForTitle = [...types, customTypeEn].filter(Boolean).join(' ') || (cats[0] || 'Kimono');
+      const shortTypeForTitle = [...types, customTypeEn, ...cats].filter(Boolean).join(' ') || 'Item';
 
       const title = document.getElementById('kimonoTitle').value.trim() ||
         `Japanese Vintage ${shortTypeForTitle}`;
 
       const singleNotice = document.getElementById('kimonoSingleNotice').checked;
-      const singleLabel = cats.length > 0 ? cats[0].toLowerCase() : 'kimono';
+      const singleLabel = cats.length > 0 ? cats[0].toLowerCase() : 'item';
       const singleNoticeHtml = singleNotice ? `
-        <p style="margin: 10px 0 0; font-size: 13px; font-style: italic; color: #4b5563;">
+        <p style="margin: ${finalCategoryDisplay || finalTypeDisplay ? '10px' : '0'} 0 0; font-size: 13px; font-style: italic; color: #4b5563;">
           *Please note: This listing is for the ${escapeHtml(singleLabel)} only. Obis (sashes) and other accessories shown in the photos are for coordination examples and are not included.*
         </p>` : '';
+
+      // Show [Category] block only if category, type, or single-item notice has content
+      const categoryItemsHtml = [
+        finalCategoryDisplay ? `<li>${escapeHtml(finalCategoryDisplay)}</li>` : '',
+        finalTypeDisplay ? `<li>Type: ${escapeHtml(finalTypeDisplay)}</li>` : ''
+      ].filter(Boolean).join('\n        ');
+
+      const categorySectionHtml = (categoryItemsHtml || singleNoticeHtml) ? `
+    <!-- [Category] -->
+    <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">
+        [Category]
+      </div>
+      ${categoryItemsHtml ? `<ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #222222;">
+        ${categoryItemsHtml}
+      </ul>` : ''}${singleNoticeHtml}
+    </div>` : '';
 
       const mats = Array.from(document.querySelectorAll('#kimonoMaterialButtons .chip-btn.active'))
         .map(b => b.getAttribute('data-en'));
@@ -1241,17 +1256,7 @@
   </div>
 
   <div style="padding: 22px 24px; font-size: 14px; line-height: 1.75;">
-
-    <!-- [Category] -->
-    <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">
-        [Category]
-      </div>
-      <ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #222222;">
-        <li>${escapeHtml(finalCategoryDisplay)}</li>
-        ${finalTypeDisplay ? `<li>Type: ${escapeHtml(finalTypeDisplay)}</li>` : ''}
-      </ul>${singleNoticeHtml}
-    </div>
+    ${categorySectionHtml}
 
     <!-- [Condition] -->
     <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
