@@ -15,20 +15,22 @@
     .retro-font {
       font-family: 'DotGothic16', sans-serif;
     }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    .chip-btn {
+      transition: all 0.15s ease;
+      user-select: none;
     }
-    ::-webkit-scrollbar-track {
-      background: #e8e2d5;
+    .chip-btn.active {
+      background-color: #d97706;
+      color: #ffffff;
+      border-color: #b45309;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(217, 119, 6, 0.25);
     }
-    ::-webkit-scrollbar-thumb {
-      background: #b5a895;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #8c7d6b;
+    .chip-btn.active-danger {
+      background-color: #dc2626;
+      color: #ffffff;
+      border-color: #991b1b;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -41,14 +43,12 @@
         <span class="text-2xl">🧭</span>
         <div>
           <h1 class="retro-font text-xl md:text-2xl tracking-wider text-[#fbbf24]">JAPAN RETRO TREASURE</h1>
-          <p class="text-xs text-gray-300">eBay輸出 出品HTML＆SEOタイトル自動生成ツール（全項目任意・ラクラク入力）</p>
+          <p class="text-xs text-gray-300">eBay出品HTML＆英語タイトル自動生成ツール（全項目任意・ボタン選択式）</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="resetForm()" class="text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-3 py-1.5 rounded border border-gray-500 transition">
-          🔄 入力リセット
-        </button>
-      </div>
+      <button type="button" onclick="resetForm()" class="text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-3 py-1.5 rounded border border-gray-500 transition">
+        🔄 入力リセット
+      </button>
     </div>
   </header>
 
@@ -56,57 +56,56 @@
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
     <!-- Left Column: Input Controls -->
-    <div class="lg:col-span-5 space-y-5 overflow-y-auto max-h-[calc(100vh-110px)] pr-1">
+    <div class="lg:col-span-5 space-y-5">
 
-      <!-- 0. AI SEO Title Generator -->
+      <!-- 0. AI / Auto Translation SEO Title Generator -->
       <section class="bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] border-2 border-[#d97706] rounded-xl p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center justify-between mb-1.5">
           <h2 class="font-bold text-[#92400e] flex items-center gap-1.5 text-sm md:text-base">
-            <span>✨</span> AI 英語タイトル自動生成 (SEO最適化)
+            <span>✨</span> 日本語メモ → 英語SEOタイトル自動変換
           </h2>
-          <span class="text-[11px] bg-[#d97706] text-white px-2 py-0.5 rounded-full font-bold">75〜80文字推奨</span>
+          <span class="text-[11px] bg-[#d97706] text-white px-2 py-0.5 rounded-full font-bold">最大80文字</span>
         </div>
         <p class="text-xs text-[#78350f] mb-3">
-          日本語のラフなメモと、下で選んだ「品番・状態・付属品」を合体させて海外バイヤー向けのタイトルを作ります。
+          日本語で商品名や特徴を入れると、自動で英語に翻訳し、下で選んだ「品番・状態・付属品」も合体させます。
         </p>
 
         <div class="space-y-2.5">
           <div>
-            <label class="block text-xs font-bold text-[#78350f] mb-1">ざっくり商品名メモ（日本語OK）</label>
-            <input type="text" id="rawTitleMemo" placeholder="例：sony ウォークマン / ファミコン 本体 / シマノ リール"
+            <label class="block text-xs font-bold text-[#78350f] mb-1">商品メモ（日本語でOK）</label>
+            <input type="text" id="rawTitleMemo" oninput="autoTranslateMemo()" placeholder="例：ソニー ウォークマン カセットプレーヤー 箱付き"
               class="w-full px-3 py-2 bg-white border border-[#f59e0b] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]">
           </div>
 
-          <!-- Optional API Key field for standalone local usage -->
           <details class="text-xs text-[#78350f]">
-            <summary class="cursor-pointer hover:underline font-medium">⚙️ Gemini APIキー設定（ローカル保存用・任意）</summary>
+            <summary class="cursor-pointer hover:underline font-medium">⚙️ Gemini APIキー設定（より高度なAI翻訳を使う場合・任意）</summary>
             <div class="mt-1.5 p-2 bg-white/80 rounded border border-amber-300">
-              <input type="password" id="geminiApiKey" placeholder="AIzaSy...（Google AI StudioのAPIキー）"
+              <input type="password" id="geminiApiKey" placeholder="AIzaSy...（Google AI Studioのキー）"
                 class="w-full px-2 py-1 border border-gray-300 rounded text-xs">
-              <p class="text-[10px] text-gray-500 mt-1">※空欄の場合は入力情報から自動ルールで英語タイトルを組み立てます。</p>
+              <p class="text-[10px] text-gray-500 mt-1">※空欄でも内蔵の日本語→英語辞書で自動翻訳されます。</p>
             </div>
           </details>
 
-          <button id="generateTitleBtn" onclick="generateAiTitle()"
-            class="w-full py-2 px-4 bg-[#d97706] hover:bg-[#b45309] text-white font-bold rounded-lg shadow transition flex items-center justify-center gap-2 text-sm">
-            <span>🪄</span> 英語タイトルを自動生成する
+          <button type="button" id="generateTitleBtn" onclick="generateEnglishTitle()"
+            class="w-full py-2.5 px-4 bg-[#d97706] hover:bg-[#b45309] text-white font-bold rounded-lg shadow transition flex items-center justify-center gap-2 text-sm">
+            <span>🪄</span> 英語タイトルを生成・更新する
           </button>
 
           <div class="pt-1">
             <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-bold text-[#78350f]">生成されたeBayタイトル（直接編集OK）</label>
+              <label class="text-xs font-bold text-[#78350f]">生成されたeBay英語タイトル</label>
               <span id="charCount" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">0 / 80文字</span>
             </div>
             <textarea id="ebayTitle" rows="2" oninput="updateTitleStats(); updatePreview();"
-              placeholder="ここに英語タイトルが出力されます..."
+              placeholder="ボタンを押すとここに英語タイトルが出力されます..."
               class="w-full px-3 py-2 bg-white border border-amber-400 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#d97706]"></textarea>
             <div class="flex items-center justify-between mt-1.5">
               <label class="flex items-center gap-1.5 text-xs text-[#78350f] cursor-pointer">
                 <input type="checkbox" id="syncTitleToHtml" checked onchange="updatePreview()" class="rounded text-[#d97706]">
-                HTML内の商品名にも自動反映する
+                HTML内の商品名にも反映する
               </label>
-              <button onclick="copyText('ebayTitle', 'タイトル')" class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-2.5 py-1 rounded transition">
-                📋 タイトルをコピー
+              <button type="button" onclick="copyById('ebayTitle', '英語タイトル')" class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-3 py-1 rounded font-bold transition">
+                📋 タイトルコピー
               </button>
             </div>
           </div>
@@ -116,7 +115,7 @@
       <!-- 1. Basic Product Info -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>📦</span> 1. 商品スペック（空欄の項目はHTMLから自動消去）
+          <span>📦</span> 1. 商品スペック（空欄はHTMLから自動除外）
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -134,24 +133,24 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">商品名（手動入力用）</label>
+            <label class="block text-xs font-bold text-gray-600 mb-1">商品名（個別指定したい場合）</label>
             <input type="text" id="productName" oninput="updatePreview()" placeholder="例: Walkman Cassette Player"
               class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm">
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-600 mb-1">カラー (Color)</label>
-            <input type="text" id="color" oninput="updatePreview()" placeholder="例: Silver / Red & White"
+            <input type="text" id="color" oninput="updatePreview()" placeholder="例: Silver / Black"
               class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm">
           </div>
         </div>
 
         <!-- Optional Size Table -->
         <div class="pt-1">
-          <label class="flex items-center gap-2 text-xs font-bold text-gray-700 cursor-pointer select-none">
-            <input type="checkbox" id="includeSize" onchange="toggleSizeFields(); updatePreview();" class="rounded text-amber-600">
-            <span>📏 サイズ表を表示する（衣類・釣竿・バッグなど必要な時だけ）</span>
-          </label>
-          <div id="sizeFields" class="hidden mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200 grid grid-cols-2 gap-2">
+          <button type="button" id="toggleSizeBtn" onclick="toggleSizeSection()"
+            class="chip-btn text-xs px-3 py-1.5 rounded-lg border border-gray-300 bg-gray-50 text-gray-700 font-medium">
+            📏 ＋ サイズ表を追加する（服・釣竿など必要な時だけ）
+          </button>
+          <div id="sizeFields" class="hidden mt-2.5 p-3 bg-gray-50 rounded-lg border border-gray-200 grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] text-gray-500">表記サイズ (Tag Size)</label>
               <input type="text" id="sizeTag" oninput="updatePreview()" placeholder="例: L / Free" class="w-full px-2 py-1 border rounded text-xs">
@@ -165,7 +164,7 @@
               <input type="text" id="sizeWidth" oninput="updatePreview()" placeholder="例: 55 cm (21.6 in)" class="w-full px-2 py-1 border rounded text-xs">
             </div>
             <div>
-              <label class="block text-[11px] text-gray-500">重さ / その他 (Weight/Other)</label>
+              <label class="block text-[11px] text-gray-500">重さ / その他 (Weight)</label>
               <input type="text" id="sizeOther" oninput="updatePreview()" placeholder="例: 240 g" class="w-full px-2 py-1 border rounded text-xs">
             </div>
           </div>
@@ -179,9 +178,8 @@
         </h2>
 
         <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1">グレード選択（日本語ガイド付き）</label>
           <select id="conditionGrade" onchange="updatePreview()"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-amber-50/50 font-medium">
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-amber-50/60 font-bold text-gray-800">
             <option value="New">【New】 新品（未使用・未開封）</option>
             <option value="New other">【New other】 新品同様（開封済・検品のみ等）</option>
             <option value="Unopened">【Unopened】 未開封品（ビンテージ未開封等）</option>
@@ -199,103 +197,103 @@
         </div>
       </section>
 
-      <!-- 3. Appearance & Functional -->
-      <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
+      <!-- 3. Appearance & Functional (Button Chips!) -->
+      <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-4">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>🔍</span> 3. 外観 (APPEARANCE) & 動作 (FUNCTIONAL)
+          <span>🔍</span> 3. 外観・動作（ボタンを押して選択）
         </h2>
 
-        <!-- Appearance -->
+        <!-- Appearance Buttons -->
         <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1.5">外観チェック（複数選択可）</label>
-          <div class="space-y-1.5 text-xs">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="app-check rounded text-amber-600" value="Please check photos for details." checked onchange="updatePreview()">
-              <span>写真を確認してください (Please check photos for details.)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="app-check rounded text-amber-600" value="Clean condition with minimal signs of age." checked onchange="updatePreview()">
-              <span>年式のわりに綺麗な状態 (Clean condition with minimal signs of age.)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="app-check rounded text-amber-600" value="There are some scuffs and scratches from normal use." onchange="updatePreview()">
-              <span>通常使用に伴うスレ・小傷あり (Scuffs and scratches from normal use.)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="app-check rounded text-amber-600" value="There is some damage to the cable." checked onchange="updatePreview()">
-              <span class="text-red-700 font-bold">ケーブルにダメージあり (There is some damage to the cable.)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="app-check rounded text-amber-600" value="Some yellowing or discoloration due to age." onchange="updatePreview()">
-              <span>経年によるヤケ・変色あり (Yellowing/discoloration due to age.)</span>
-            </label>
+          <label class="block text-xs font-bold text-gray-600 mb-2">外観 (APPEARANCE)</label>
+          <div class="flex flex-wrap gap-2" id="appearanceButtons">
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Please check photos for details." onclick="toggleChip(this)">
+              📷 写真を確認してください
+            </button>
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Clean condition with minimal signs of age." onclick="toggleChip(this)">
+              ✨ 年式のわりに綺麗
+            </button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-en="There are some scuffs and scratches from normal use." onclick="toggleChip(this)">
+              🔸 通常使用のスレ・小傷あり
+            </button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-danger="true" data-en="There is some damage to the cable." onclick="toggleChip(this)">
+              ⚠️ ケーブルにダメージあり
+            </button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Some yellowing or discoloration due to age." onclick="toggleChip(this)">
+              🔸 経年によるヤケ・変色あり
+            </button>
           </div>
-          <div class="mt-2">
-            <input type="text" id="customAppearance" oninput="updatePreview()" placeholder="追加の外観メモ（英語で入力、空欄なら非表示）"
-              class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs">
+          <div class="mt-2.5">
+            <input type="text" id="customAppearance" oninput="updatePreview()" placeholder="追加の外観メモ（日本語OK：例 画面に小傷あり / 錆あり）"
+              class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
           </div>
         </div>
 
-        <!-- Functional -->
-        <div class="pt-2 border-t border-gray-100">
-          <label class="block text-xs font-bold text-gray-600 mb-1.5">動作確認・動画誘導 (FUNCTIONAL)</label>
-          <div class="space-y-1.5 text-xs">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="func-check rounded text-amber-600" value="It works properly." checked onchange="updatePreview()">
-              <span>正常に動作します (It works properly.)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="func-check rounded text-amber-600" value="Please check the gallery video for operation details." checked onchange="updatePreview()">
-              <span>ギャラリー動画で動作を確認してください (Please check the gallery video...)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="func-check rounded text-amber-600" value="Power on confirmed, but detailed operation is untested." onchange="updatePreview()">
-              <span>通電のみ確認・詳細未確認 (Power on confirmed, untested.)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" class="func-check rounded text-amber-600" value="Sold as-is / For parts or repair." onchange="updatePreview()">
-              <span>現状渡し・ジャンク/修理ベース (Sold as-is / For parts or repair.)</span>
-            </label>
+        <!-- Functional Buttons -->
+        <div class="pt-3 border-t border-gray-100">
+          <label class="block text-xs font-bold text-gray-600 mb-2">動作確認 (FUNCTIONAL)</label>
+          <div class="flex flex-wrap gap-2" id="functionalButtons">
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-en="It works properly." onclick="toggleChip(this)">
+              ✅ 正常に動作します
+            </button>
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Please check the gallery video for operation details." onclick="toggleChip(this)">
+              🎬 ギャラリー動画で動作を確認
+            </button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-en="Power on confirmed, but detailed operation is untested." onclick="toggleChip(this)">
+              🔌 通電のみ確認・詳細未確認
+            </button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+              data-danger="true" data-en="Sold as-is / For parts or repair." onclick="toggleChip(this)">
+              🛠️ 現状渡し・ジャンク/修理用
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- 4. Included Items -->
+      <!-- 4. Included Items (Button Chips -> Bullet List) -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>🎁</span> 4. 付属品 (INCLUDED ITEMS)
+          <span>🎁</span> 4. 付属品（箇条書きで出力されます）
         </h2>
 
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" class="inc-check rounded text-amber-600" value="Original Box" onchange="updatePreview()">
-            <span>元箱 (Original Box)</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" class="inc-check rounded text-amber-600" value="Case / Pouch" onchange="updatePreview()">
-            <span>ケース (Case / Pouch)</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" class="inc-check rounded text-amber-600" value="Instructions (Japanese)" onchange="updatePreview()">
-            <span>説明書・日本語 (Instructions)</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" class="inc-check rounded text-amber-600" value="AC Adapter / Cable" onchange="updatePreview()">
-            <span>ACアダプタ/ケーブル</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" class="inc-check rounded text-amber-600" value="Controller" onchange="updatePreview()">
-            <span>コントローラー</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" class="inc-check rounded text-amber-600" value="Everything shown in the photos" checked onchange="updatePreview()">
-            <span>写真に写っているものが全て</span>
-          </label>
+        <div class="flex flex-wrap gap-2" id="includedButtons">
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+            data-en="Original Box" onclick="toggleChip(this)">
+            📦 元箱 (Box)
+          </button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+            data-en="Case / Pouch" onclick="toggleChip(this)">
+            👝 ケース / ポーチ
+          </button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+            data-en="Instructions (Japanese)" onclick="toggleChip(this)">
+            📖 説明書（日本語）
+          </button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+            data-en="AC Adapter / Cable" onclick="toggleChip(this)">
+            🔌 ACアダプタ / ケーブル
+          </button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+            data-en="Controller" onclick="toggleChip(this)">
+            🎮 コントローラー
+          </button>
+          <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
+            data-en="Everything shown in the photos" onclick="toggleChip(this)">
+            📸 写真に写っているものが全て
+          </button>
         </div>
 
         <div>
-          <input type="text" id="customIncluded" oninput="updatePreview()" placeholder="その他の付属品（例: Earphones, Battery Case）"
-            class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs">
+          <input type="text" id="customIncluded" oninput="updatePreview()" placeholder="その他の付属品（日本語OK：例 イヤホン, バッテリーケース, ソフト2本）"
+            class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
       </section>
 
@@ -304,41 +302,53 @@
     <!-- Right Column: Live Preview & Copy Actions -->
     <div class="lg:col-span-7 flex flex-col space-y-4">
 
-      <!-- Action Bar -->
-      <div class="bg-[#1f2937] text-white p-3.5 rounded-xl shadow flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <button id="tabPreview" onclick="switchTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d97706] text-white transition">
-            👀 プレビュー画面
-          </button>
-          <button id="tabCode" onclick="switchTab('code')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-700 hover:bg-gray-600 text-gray-200 transition">
-            💻 HTMLコード確認
-          </button>
+      <!-- Copy Action Bar -->
+      <div class="bg-[#1f2937] text-white p-4 rounded-xl shadow space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#fbbf24]">👇 eBay出品画面への貼り付け用コピー</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyById('rawHtmlOutput', 'Description用 HTMLコード')"
+              class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center gap-1.5">
+              <span>📋</span> Description用 HTMLをコピー
+            </button>
+            <button type="button" onclick="copyPlainText()"
+              class="px-3 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center gap-1.5">
+              <span>📝</span> Condition欄用 テキストコピー
+            </button>
+          </div>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="copyGeneratedHtml()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center gap-1.5">
-            <span>📋</span> Description用 HTMLをコピー
-          </button>
-          <button onclick="copyPlainText()" class="px-3 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center gap-1.5">
-            <span>📝</span> Condition欄用 テキストコピー
-          </button>
+        <div class="bg-gray-800/90 border border-gray-600 rounded-lg p-2.5 text-[11px] text-gray-200 leading-relaxed">
+          💡 <strong>eBayのDescription欄に貼るときの注意：</strong><br>
+          eBayの入力欄の右上にある <strong>「HTML（または Show HTML code）」スイッチをON</strong> にしてから貼り付けてください（通常のテキストモードのまま貼るとコードが文字として表示されます）。
         </div>
       </div>
 
       <!-- Toast Notification -->
-      <div id="toast" class="hidden fixed bottom-5 right-5 bg-gray-900 text-white px-4 py-3 rounded-xl shadow-lg border-l-4 border-emerald-400 text-sm font-bold z-50 transition-opacity">
+      <div id="toast" class="hidden fixed bottom-5 right-5 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-2xl border-l-4 border-emerald-400 text-sm font-bold z-50">
         コピーしました！
       </div>
 
-      <!-- Preview Container -->
-      <div id="previewContainer" class="flex-1 bg-white border-2 border-[#dcd4c6] rounded-xl p-4 md:p-6 overflow-y-auto max-h-[calc(100vh-185px)] shadow-inner">
-        <!-- Rendered HTML will appear here -->
+      <!-- Live Visual Preview -->
+      <div>
+        <div class="text-xs font-bold text-gray-600 mb-1.5 flex items-center justify-between">
+          <span>👀 仕上がりプレビュー（バイヤーに見える画面）</span>
+          <span class="text-[11px] text-gray-500">スマホ・PC両対応レイアウト</span>
+        </div>
+        <div id="previewContainer" class="bg-white border-2 border-[#dcd4c6] rounded-xl p-4 md:p-6 shadow-inner">
+          <!-- Rendered HTML appears here -->
+        </div>
       </div>
 
-      <!-- Raw Code Container -->
-      <div id="codeContainer" class="hidden flex-1 flex flex-col">
-        <textarea id="rawHtmlOutput" readonly
-          class="w-full flex-1 min-h-[500px] p-4 bg-gray-900 text-emerald-300 font-mono text-xs rounded-xl border border-gray-700 focus:outline-none"></textarea>
+      <!-- Always-Visible Raw HTML Code Box -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold text-gray-700">💻 出力されたHTMLコード（自動更新・手動コピーも可）</span>
+          <button type="button" onclick="copyById('rawHtmlOutput', 'HTMLコード')" class="text-xs bg-gray-800 hover:bg-gray-700 text-white px-2.5 py-1 rounded">
+            📋 コードをコピー
+          </button>
+        </div>
+        <textarea id="rawHtmlOutput" readonly rows="8"
+          class="w-full p-3 bg-gray-900 text-emerald-300 font-mono text-xs rounded-xl border border-gray-700 focus:outline-none"></textarea>
       </div>
 
     </div>
@@ -346,33 +356,215 @@
   </main>
 
   <script>
-    // Toggle Size fields
-    function toggleSizeFields() {
-      const isChecked = document.getElementById('includeSize').checked;
-      document.getElementById('sizeFields').classList.toggle('hidden', !isChecked);
+    let sizeEnabled = false;
+
+    // Toggle chip button active state
+    function toggleChip(btn) {
+      const isDanger = btn.getAttribute('data-danger') === 'true';
+      if (isDanger) {
+        btn.classList.toggle('active-danger');
+      } else {
+        btn.classList.toggle('active');
+      }
+      updatePreview();
     }
 
-    // Switch between Preview and HTML Code
-    function switchTab(tab) {
-      const previewContainer = document.getElementById('previewContainer');
-      const codeContainer = document.getElementById('codeContainer');
-      const tabPreview = document.getElementById('tabPreview');
-      const tabCode = document.getElementById('tabCode');
-
-      if (tab === 'preview') {
-        previewContainer.classList.remove('hidden');
-        codeContainer.classList.add('hidden');
-        tabPreview.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d97706] text-white transition';
-        tabCode.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-700 hover:bg-gray-600 text-gray-200 transition';
+    // Toggle size section
+    function toggleSizeSection() {
+      sizeEnabled = !sizeEnabled;
+      const fields = document.getElementById('sizeFields');
+      const btn = document.getElementById('toggleSizeBtn');
+      if (sizeEnabled) {
+        fields.classList.remove('hidden');
+        btn.classList.add('active');
+        btn.textContent = '📏 ✓ サイズ表を表示中（クリックで閉じる）';
       } else {
-        previewContainer.classList.add('hidden');
-        codeContainer.classList.remove('hidden');
-        tabCode.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d97706] text-white transition';
-        tabPreview.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-700 hover:bg-gray-600 text-gray-200 transition';
+        fields.classList.add('hidden');
+        btn.classList.remove('active');
+        btn.textContent = '📏 ＋ サイズ表を追加する（服・釣竿など必要な時だけ）';
+      }
+      updatePreview();
+    }
+
+    // Japanese to English dictionary for instant offline translation
+    function translateJaToEn(text) {
+      if (!text) return '';
+      const dict = [
+        [/ソニー|sony/gi, 'SONY'],
+        [/任天堂|ニンテンドー|nintendo/gi, 'Nintendo'],
+        [/パナソニック|panasonic/gi, 'Panasonic'],
+        [/シャープ|sharp/gi, 'SHARP'],
+        [/東芝|toshiba/gi, 'TOSHIBA'],
+        [/ビクター|victor/gi, 'Victor JVC'],
+        [/アイワ|aiwa/gi, 'AIWA'],
+        [/シマノ|shimano/gi, 'SHIMANO'],
+        [/ダイワ|daiwa/gi, 'DAIWA'],
+        [/アブガルシア/gi, 'Abu Garcia'],
+        [/ウォークマン/g, 'Walkman Portable Cassette Player'],
+        [/カセットプレーヤー/g, 'Cassette Player'],
+        [/カセットデッキ/g, 'Cassette Deck'],
+        [/カセットテープ|カセット/g, 'Cassette Tape'],
+        [/レコードプレーヤー/g, 'Record Player Turntable'],
+        [/レコード/g, 'Vinyl Record LP'],
+        [/CDプレーヤー/g, 'CD Player'],
+        [/スーパーファミコン|スーファミ/g, 'Super Famicom SFC'],
+        [/ファミコン/g, 'Famicom Console'],
+        [/ゲームボーイアドバンス/g, 'Game Boy Advance GBA'],
+        [/ゲームボーイカラー/g, 'Game Boy Color GBC'],
+        [/ゲームボーイ/g, 'Game Boy'],
+        [/ニンテンドー64|ロクヨン/g, 'Nintendo 64 N64'],
+        [/ゲームキューブ/g, 'GameCube'],
+        [/プレステ2|プレイステーション2/g, 'PlayStation 2 PS2'],
+        [/プレステ|プレイステーション/g, 'PlayStation PS1'],
+        [/セガサターン/g, 'Sega Saturn'],
+        [/ドリームキャスト/g, 'Dreamcast'],
+        [/メガドライブ/g, 'Mega Drive'],
+        [/ベイトリール/g, 'Baitcasting Reel'],
+        [/スピニングリール/g, 'Spinning Reel'],
+        [/リール/g, 'Fishing Reel'],
+        [/釣竿|ロッド/g, 'Fishing Rod'],
+        [/ルアー/g, 'Fishing Lure'],
+        [/箱付き|元箱付き|箱あり/g, 'w/ Box'],
+        [/説明書付き|取説付き/g, 'w/ Instructions'],
+        [/ケース付き/g, 'w/ Case'],
+        [/イヤホン付き/g, 'w/ Earphones'],
+        [/コントローラー付き/g, 'w/ Controller'],
+        [/ケーブルにダメージあり|ケーブルダメージ/g, 'Some damage to the cable'],
+        [/画面に小傷あり|画面傷あり/g, 'Minor scratches on the screen'],
+        [/錆あり|サビあり/g, 'Some rust due to age'],
+        [/汚れあり/g, 'Some dirt/stains from age'],
+        [/動作確認済み|動作品/g, 'Tested Working'],
+        [/通電確認済み/g, 'Power Tested'],
+        [/ジャンク品|ジャンク/g, 'Junk For Parts'],
+        [/美品/g, 'Mint Condition'],
+        [/未使用|新品/g, 'Unused New'],
+        [/本体/g, 'Console Unit'],
+        [/ソフト/g, 'Game Software'],
+        [/ビンテージ|ヴィンテージ/g, 'Vintage'],
+        [/レトロ/g, 'Retro'],
+        [/日本製/g, 'Made in Japan'],
+        [/、/g, ', ']
+      ];
+
+      let result = text;
+      dict.forEach(([regex, rep]) => {
+        result = result.replace(regex, rep);
+      });
+      return result.replace(/\s+/g, ' ').trim();
+    }
+
+    // Auto-update English title live when typing Japanese memo (without API)
+    function autoTranslateMemo() {
+      const apiKey = document.getElementById('geminiApiKey').value.trim();
+      if (!apiKey) {
+        generateEnglishTitle(true);
       }
     }
 
-    // Update character counter for eBay Title
+    // Generate SEO Title (Gemini API if key exists, otherwise instant dictionary builder)
+    async function generateEnglishTitle(silent = false) {
+      const memo = document.getElementById('rawTitleMemo').value.trim();
+      const brand = document.getElementById('brand').value.trim();
+      const model = document.getElementById('modelNumber').value.trim();
+      const color = document.getElementById('color').value.trim();
+      const grade = document.getElementById('conditionGrade').value;
+      const apiKey = document.getElementById('geminiApiKey').value.trim();
+
+      const selectedInc = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
+        .map(btn => btn.getAttribute('data-en'))
+        .filter(v => v !== 'Everything shown in the photos');
+
+      if (!silent && !memo && !brand && !model) {
+        showToast('⚠️ 商品メモ、ブランド、または品番を入力してください');
+        return;
+      }
+
+      const btn = document.getElementById('generateTitleBtn');
+      const originalHtml = btn.innerHTML;
+
+      if (apiKey && !silent) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span> AIが英語タイトルを最適化中...';
+        try {
+          const prompt = `You are an expert eBay seller from Japan specializing in vintage retro items (games, Walkman, fishing gear, CDs/records).
+Translate the Japanese memo and combine it with the product specs into ONE high-converting eBay product title in English.
+Rules:
+- Strictly 70 to 80 characters long (never exceed 80 characters).
+- Title Case (capitalize first letter of major words).
+- No emojis or special symbols like ! or *. Use "w/" for included items.
+- Include "Vintage" and "Japan" naturally if space allows.
+- Output ONLY the final English title string.
+
+Inputs:
+- Memo: ${memo}
+- Brand: ${brand}
+- Model/Part Number: ${model}
+- Color: ${color}
+- Condition: ${grade}
+- Included Items: ${selectedInc.join(', ')}`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+
+          if (!res.ok) throw new Error('API Error');
+          const data = await res.json();
+          let generated = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+          generated = generated.replace(/^["']|["']$/g, '').slice(0, 80);
+          document.getElementById('ebayTitle').value = generated;
+          updateTitleStats();
+          updatePreview();
+          showToast('✨ AIが英語SEOタイトルを生成しました！');
+        } catch (e) {
+          showToast('❌ AI生成に失敗しました（APIキーを確認してください）');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+        return;
+      }
+
+      // Offline instant English title builder
+      let translated = translateJaToEn(memo);
+      // Strip any leftover untranslated Japanese characters for clean English eBay title
+      translated = translated.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+
+      const parts = [];
+      if (grade) parts.push(`[${grade}]`);
+      parts.push('Vintage');
+      if (brand && !translated.toLowerCase().includes(brand.toLowerCase())) {
+        parts.push(brand);
+      }
+      if (translated) parts.push(translated);
+      if (model && !translated.toLowerCase().includes(model.toLowerCase())) {
+        parts.push(model);
+      }
+      if (color) parts.push(color);
+
+      if (selectedInc.length > 0 && !translated.includes('w/')) {
+        const shortInc = selectedInc
+          .map(i => i.replace('Original ', '').replace(' (Japanese)', '').replace(' / Pouch', '').replace(' / Cable', ''))
+          .slice(0, 2)
+          .join(' ');
+        parts.push(`w/ ${shortInc}`);
+      }
+      parts.push('From Japan');
+
+      let finalTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
+      if (finalTitle.length > 80) {
+        finalTitle = finalTitle.slice(0, 80).trim();
+      }
+
+      document.getElementById('ebayTitle').value = finalTitle;
+      updateTitleStats();
+      updatePreview();
+      if (!silent) {
+        showToast('✨ 英語タイトルを生成しました！');
+      }
+    }
+
     function updateTitleStats() {
       const title = document.getElementById('ebayTitle').value;
       const len = title.length;
@@ -383,127 +575,22 @@
         badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700';
       } else if (len > 80) {
         badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-red-600 text-white';
-      } else if (len >= 65) {
+      } else if (len >= 60) {
         badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-600 text-white';
       } else {
         badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900';
       }
     }
 
-    // AI Title Generator (Uses Gemini API if key is set, otherwise smart rule-based builder)
-    async function generateAiTitle() {
-      const memo = document.getElementById('rawTitleMemo').value.trim();
-      const brand = document.getElementById('brand').value.trim();
-      const model = document.getElementById('modelNumber').value.trim();
-      const color = document.getElementById('color').value.trim();
-      const grade = document.getElementById('conditionGrade').value;
-      const apiKey = document.getElementById('geminiApiKey').value.trim();
-
-      const checkedInc = Array.from(document.querySelectorAll('.inc-check:checked'))
-        .map(el => el.value)
-        .filter(v => v !== 'Everything shown in the photos');
-
-      if (!memo && !brand && !model) {
-        showToast('⚠️ 商品名メモ、ブランド、または品番を入力してください');
-        return;
-      }
-
-      const btn = document.getElementById('generateTitleBtn');
-      const originalBtnHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span>⏳</span> AIがSEOタイトルを最適化中...';
-
-      try {
-        if (apiKey) {
-          const prompt = `You are an expert eBay cross-border seller from Japan specializing in vintage retro items (games, Walkman, fishing gear, CDs/records).
-Create ONE high-converting, SEO-optimized eBay product title in English based on the following inputs.
-Rules:
-- Strictly 72 to 80 characters long (never exceed 80 characters).
-- Title Case (capitalize the first letter of each major word, no ALL CAPS except brand/model acronyms like SONY, CD, MPN).
-- No special symbols like !, *, ~, or emojis. Use "w/" for included items if space permits.
-- Include keywords like "Vintage", "Retro", or "Japan" naturally if fitting.
-- Do not output any explanation, quotes, or markdown—ONLY the final title string.
-
-Inputs:
-- Memo: ${memo}
-- Brand: ${brand}
-- Model/Part Number: ${model}
-- Color: ${color}
-- Condition: ${grade}
-- Included Items: ${checkedInc.join(', ')}`;
-
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
-            })
-          });
-
-          if (!res.ok) throw new Error('API Error');
-          const data = await res.json();
-          let generated = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
-          generated = generated.replace(/^["']|["']$/g, '').slice(0, 80);
-          document.getElementById('ebayTitle').value = generated;
-        } else {
-          // Smart fallback translation & SEO builder when no API key is entered
-          const dict = [
-            [/ソニー|sony/gi, 'SONY'],
-            [/ウォークマン/g, 'Walkman Portable Cassette Player'],
-            [/ファミコン/g, 'Nintendo Famicom Console'],
-            [/スーパーファミコン|スーファミ/g, 'Nintendo Super Famicom SFC'],
-            [/ゲームボーイ/g, 'Nintendo Game Boy'],
-            [/プレステ|プレイステーション/g, 'Sony PlayStation'],
-            [/シマノ/g, 'SHIMANO'],
-            [/ダイワ/g, 'DAIWA'],
-            [/リール/g, 'Fishing Reel'],
-            [/レコード/g, 'Vinyl Record LP'],
-            [/カセット/g, 'Cassette Tape'],
-            [/本体/g, 'Console'],
-            [/動作品/g, 'Tested Working']
-          ];
-
-          let baseText = memo;
-          dict.forEach(([regex, rep]) => {
-            baseText = baseText.replace(regex, rep);
-          });
-
-          // Remove remaining Japanese characters if any
-          baseText = baseText.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
-
-          const parts = [];
-          if (grade && grade !== 'Near Mint') parts.push(`[${grade}]`);
-          else if (grade === 'Near Mint') parts.push('[Near Mint]');
-          parts.push('Vintage');
-          if (brand && !baseText.toLowerCase().includes(brand.toLowerCase())) parts.push(brand);
-          if (baseText) parts.push(baseText);
-          if (model && !baseText.toLowerCase().includes(model.toLowerCase())) parts.push(model);
-          if (color) parts.push(color);
-          if (checkedInc.length > 0) {
-            const shortInc = checkedInc.map(i => i.replace('Original ', '').replace(' (Japanese)', '').replace(' / Pouch', '')).slice(0, 2).join(' ');
-            parts.push(`w/ ${shortInc}`);
-          }
-          parts.push('From Japan');
-
-          let finalTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
-          if (finalTitle.length > 80) {
-            finalTitle = finalTitle.slice(0, 80).trim();
-          }
-          document.getElementById('ebayTitle').value = finalTitle;
-        }
-
-        updateTitleStats();
-        updatePreview();
-        showToast('✨ SEOタイトルを生成しました！');
-      } catch (e) {
-        showToast('❌ 生成に失敗しました。APIキーを確認してください');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalBtnHtml;
-      }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // Build eBay-compatible inline-CSS HTML
     function buildEbayHtml() {
       const brand = document.getElementById('brand').value.trim();
       const model = document.getElementById('modelNumber').value.trim();
@@ -515,7 +602,7 @@ Inputs:
 
       const displayProductName = (syncTitle && aiTitle) ? aiTitle : manualName;
 
-      // Spec rows (only include non-empty fields)
+      // Spec rows
       const specs = [];
       if (brand) specs.push({ label: 'Brand', value: brand });
       if (displayProductName) specs.push({ label: 'Product Name', value: displayProductName });
@@ -528,26 +615,23 @@ Inputs:
           <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : '#faf7f2'};">
             <th style="width: 34%; text-align: left; padding: 10px 14px; border-bottom: 1px solid #e5dec9; color: #5c4d3c; font-size: 13px; font-weight: bold;">${escapeHtml(s.label)}</th>
             <td style="padding: 10px 14px; border-bottom: 1px solid #e5dec9; color: #222222; font-size: 14px;">${escapeHtml(s.value)}</td>
-          </tr>
-        `).join('');
+          </tr>`).join('');
 
         specsHtml = `
-          <div style="margin-bottom: 24px;">
-            <div style="background-color: #2b3a4a; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid #d97706;">
-              ITEM DETAILS
-            </div>
-            <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5dec9; border-top: none;">
-              <tbody>
-                ${rows}
-              </tbody>
-            </table>
-          </div>
-        `;
+    <div style="margin-bottom: 24px;">
+      <div style="background-color: #2b3a4a; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid #d97706;">
+        ITEM DETAILS
+      </div>
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5dec9; border-top: none;">
+        <tbody>${rows}
+        </tbody>
+      </table>
+    </div>`;
       }
 
       // Optional Size Table
       let sizeHtml = '';
-      if (document.getElementById('includeSize').checked) {
+      if (sizeEnabled) {
         const sizeItems = [
           { label: 'Tag Size', val: document.getElementById('sizeTag').value.trim() },
           { label: 'Length', val: document.getElementById('sizeLength').value.trim() },
@@ -557,69 +641,73 @@ Inputs:
 
         if (sizeItems.length > 0) {
           const sizeRows = sizeItems.map((item, idx) => `
-            <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : '#faf7f2'};">
-              <th style="width: 34%; text-align: left; padding: 9px 14px; border-bottom: 1px solid #e5dec9; color: #5c4d3c; font-size: 13px;">${escapeHtml(item.label)}</th>
-              <td style="padding: 9px 14px; border-bottom: 1px solid #e5dec9; color: #222222; font-size: 13px;">${escapeHtml(item.val)}</td>
-            </tr>
-          `).join('');
+          <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : '#faf7f2'};">
+            <th style="width: 34%; text-align: left; padding: 9px 14px; border-bottom: 1px solid #e5dec9; color: #5c4d3c; font-size: 13px;">${escapeHtml(item.label)}</th>
+            <td style="padding: 9px 14px; border-bottom: 1px solid #e5dec9; color: #222222; font-size: 13px;">${escapeHtml(item.val)}</td>
+          </tr>`).join('');
 
           sizeHtml = `
-            <div style="margin-bottom: 24px;">
-              <div style="background-color: #2b3a4a; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid #d97706;">
-                SIZE MEASUREMENTS
-              </div>
-              <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5dec9; border-top: none;">
-                <tbody>
-                  ${sizeRows}
-                </tbody>
-              </table>
-              <p style="margin: 6px 0 0; font-size: 11px; color: #666666;">* Please allow slight manual measurement differences.</p>
-            </div>
-          `;
+    <div style="margin-bottom: 24px;">
+      <div style="background-color: #2b3a4a; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid #d97706;">
+        SIZE MEASUREMENTS
+      </div>
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5dec9; border-top: none;">
+        <tbody>${sizeRows}
+        </tbody>
+      </table>
+      <p style="margin: 6px 0 0; font-size: 11px; color: #666666;">* Please allow slight manual measurement differences.</p>
+    </div>`;
         }
       }
 
-      // Appearance list
-      const appList = Array.from(document.querySelectorAll('.app-check:checked')).map(el => el.value);
-      const customApp = document.getElementById('customAppearance').value.trim();
-      if (customApp) appList.push(customApp);
+      // Appearance Bullet List
+      const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
+        .map(btn => btn.getAttribute('data-en'));
+      const customAppRaw = document.getElementById('customAppearance').value.trim();
+      if (customAppRaw) {
+        appList.push(translateJaToEn(customAppRaw));
+      }
 
       const appHtml = appList.length > 0 ? `
         <div style="margin-bottom: 18px;">
           <h3 style="margin: 0 0 8px; font-size: 14px; color: #92400e; border-bottom: 1px dashed #d6cbb8; padding-bottom: 4px;">APPEARANCE</h3>
-          <ul style="margin: 0; padding-left: 20px; color: #2b2623; font-size: 14px; line-height: 1.7;">
-            ${appList.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+          <ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #2b2623; font-size: 14px; line-height: 1.75;">
+            ${appList.map(item => `<li style="margin-bottom: 4px;">${escapeHtml(item)}</li>`).join('\n            ')}
           </ul>
-        </div>
-      ` : '';
+        </div>` : '';
 
-      // Functional list
-      const funcList = Array.from(document.querySelectorAll('.func-check:checked')).map(el => el.value);
+      // Functional Bullet List
+      const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
+        .map(btn => btn.getAttribute('data-en'));
+
       const funcHtml = funcList.length > 0 ? `
         <div style="margin-bottom: 18px;">
           <h3 style="margin: 0 0 8px; font-size: 14px; color: #92400e; border-bottom: 1px dashed #d6cbb8; padding-bottom: 4px;">FUNCTIONAL</h3>
-          <ul style="margin: 0; padding-left: 20px; color: #2b2623; font-size: 14px; line-height: 1.7;">
-            ${funcList.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+          <ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #2b2623; font-size: 14px; line-height: 1.75;">
+            ${funcList.map(item => `<li style="margin-bottom: 4px;">${escapeHtml(item)}</li>`).join('\n            ')}
           </ul>
-        </div>
-      ` : '';
+        </div>` : '';
 
-      // Included items list
-      const incList = Array.from(document.querySelectorAll('.inc-check:checked')).map(el => el.value);
-      const customInc = document.getElementById('customIncluded').value.trim();
-      if (customInc) incList.push(customInc);
+      // Included Items Bullet List (supports comma-separated items)
+      const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
+        .map(btn => btn.getAttribute('data-en'));
+      const customIncRaw = document.getElementById('customIncluded').value.trim();
+      if (customIncRaw) {
+        customIncRaw.split(/[,、・]/).forEach(part => {
+          const cleaned = translateJaToEn(part.trim());
+          if (cleaned) incList.push(cleaned);
+        });
+      }
 
       const incHtml = incList.length > 0 ? `
         <div style="margin-bottom: 6px;">
           <h3 style="margin: 0 0 8px; font-size: 14px; color: #92400e; border-bottom: 1px dashed #d6cbb8; padding-bottom: 4px;">INCLUDED ITEMS</h3>
-          <ul style="margin: 0; padding-left: 20px; color: #2b2623; font-size: 14px; line-height: 1.7;">
-            ${incList.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+          <ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #2b2623; font-size: 14px; line-height: 1.75;">
+            ${incList.map(item => `<li style="margin-bottom: 4px;">${escapeHtml(item)}</li>`).join('\n            ')}
           </ul>
-        </div>
-      ` : '';
+        </div>` : '';
 
       return `<div style="max-width: 820px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif; color: #2b2623; background-color: #fdfbf7; border: 2px solid #2b3a4a; border-radius: 6px; overflow: hidden;">
-  <!-- Header Banner -->
   <div style="background-color: #1f2937; color: #fdfbf7; padding: 20px 24px; border-bottom: 4px solid #d97706;">
     <div style="font-size: 11px; letter-spacing: 0.18em; color: #fbbf24; font-weight: bold; margin-bottom: 4px;">
       AUTHENTIC JAPANESE RETRO &amp; VINTAGE TREASURE
@@ -628,32 +716,18 @@ Inputs:
       ${escapeHtml(displayProductName || 'Vintage Item from Japan')}
     </div>
   </div>
-
-  <!-- Body Content -->
   <div style="padding: 22px 24px;">
-
-    <!-- Condition Grade Box -->
     <div style="background-color: #fffbeb; border: 1px solid #f59e0b; border-left: 5px solid #d97706; padding: 12px 16px; margin-bottom: 22px; border-radius: 4px;">
       <span style="font-size: 12px; font-weight: bold; color: #92400e; letter-spacing: 0.06em; display: block; margin-bottom: 2px;">CONDITION GRADE</span>
       <span style="font-size: 18px; font-weight: bold; color: #1f2937;">${escapeHtml(grade)}</span>
-    </div>
-
-    ${specsHtml}
-    ${sizeHtml}
-
-    <!-- Description Section -->
+    </div>${specsHtml}${sizeHtml}
     <div style="margin-bottom: 24px;">
       <div style="background-color: #2b3a4a; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid #d97706; margin-bottom: 14px;">
         DESCRIPTION
       </div>
-      <div style="padding: 0 6px;">
-        ${appHtml}
-        ${funcHtml}
-        ${incHtml}
+      <div style="padding: 0 6px;">${appHtml}${funcHtml}${incHtml}
       </div>
     </div>
-
-    <!-- Shipping & International Buyers Notice -->
     <div style="background-color: #f4f1ea; border: 1px solid #dcd4c6; border-radius: 4px; padding: 16px 18px; font-size: 13px; line-height: 1.65; color: #3d3630;">
       <div style="margin-bottom: 12px;">
         <strong style="color: #1f2937; font-size: 13px; letter-spacing: 0.04em;">SHIPPING FROM JAPAN</strong><br>
@@ -667,48 +741,39 @@ Inputs:
         Thank you for visiting! Feel free to contact us if you have any questions.
       </div>
     </div>
-
   </div>
 </div>`;
     }
 
-    // Build Plain Text for eBay Condition Description (Max 1000 chars)
+    // Build Plain Text for Condition Description (Bullet list style)
     function buildPlainText() {
       const grade = document.getElementById('conditionGrade').value;
-      const appList = Array.from(document.querySelectorAll('.app-check:checked')).map(el => `- ${el.value}`);
-      const customApp = document.getElementById('customAppearance').value.trim();
-      if (customApp) appList.push(`- ${customApp}`);
 
-      const funcList = Array.from(document.querySelectorAll('.func-check:checked')).map(el => `- ${el.value}`);
+      const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
+        .map(btn => `• ${btn.getAttribute('data-en')}`);
+      const customAppRaw = document.getElementById('customAppearance').value.trim();
+      if (customAppRaw) appList.push(`• ${translateJaToEn(customAppRaw)}`);
 
-      const incList = Array.from(document.querySelectorAll('.inc-check:checked')).map(el => `- ${el.value}`);
-      const customInc = document.getElementById('customIncluded').value.trim();
-      if (customInc) incList.push(`- ${customInc}`);
+      const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
+        .map(btn => `• ${btn.getAttribute('data-en')}`);
+
+      const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
+        .map(btn => `• ${btn.getAttribute('data-en')}`);
+      const customIncRaw = document.getElementById('customIncluded').value.trim();
+      if (customIncRaw) {
+        customIncRaw.split(/[,、・]/).forEach(part => {
+          const cleaned = translateJaToEn(part.trim());
+          if (cleaned) incList.push(`• ${cleaned}`);
+        });
+      }
 
       let lines = [`[Condition: ${grade}]`, ''];
-
-      if (appList.length > 0) {
-        lines.push('APPEARANCE:', ...appList, '');
-      }
-      if (funcList.length > 0) {
-        lines.push('FUNCTIONAL:', ...funcList, '');
-      }
-      if (incList.length > 0) {
-        lines.push('INCLUDED ITEMS:', ...incList, '');
-      }
-
-      lines.push('We ship carefully packed items directly from Japan without a tracking number (handling time: 3-4 business days).');
+      if (appList.length > 0) lines.push('APPEARANCE:', ...appList, '');
+      if (funcList.length > 0) lines.push('FUNCTIONAL:', ...funcList, '');
+      if (incList.length > 0) lines.push('INCLUDED ITEMS:', ...incList, '');
+      lines.push('Shipped from Japan without a tracking number (handling time: 3-4 business days).');
 
       return lines.join('\n').trim().slice(0, 1000);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
     }
 
     function updatePreview() {
@@ -717,29 +782,45 @@ Inputs:
       document.getElementById('rawHtmlOutput').value = html;
     }
 
-    function copyGeneratedHtml() {
-      const html = buildEbayHtml();
-      navigator.clipboard.writeText(html).then(() => {
-        showToast('✅ Description用 HTMLコードをコピーしました！');
-      });
-    }
-
-    function copyPlainText() {
-      const text = buildPlainText();
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('📝 Condition description用 テキストをコピーしました！');
-      });
-    }
-
-    function copyText(elementId, label) {
-      const val = document.getElementById(elementId).value;
-      if (!val) {
+    // Bulletproof Copy Helper (works in all browsers & iframes)
+    function copyString(text, label) {
+      if (!text) {
         showToast('⚠️ コピーする内容が空です');
         return;
       }
-      navigator.clipboard.writeText(val).then(() => {
-        showToast(`📋 ${label}をコピーしました！`);
-      });
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`✅ ${label}をコピーしました！`);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`✅ ${label}をコピーしました！`);
+      } catch (err) {
+        showToast('❌ コピーに失敗しました。下の枠から手動でコピーしてください');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyById(elementId, label) {
+      const el = document.getElementById(elementId);
+      copyString(el.value, label);
+    }
+
+    function copyPlainText() {
+      copyString(buildPlainText(), 'Condition欄用テキスト');
     }
 
     function showToast(msg) {
@@ -749,7 +830,7 @@ Inputs:
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 2800);
+      }, 3000);
     }
 
     function resetForm() {
@@ -759,8 +840,6 @@ Inputs:
       document.getElementById('modelNumber').value = '';
       document.getElementById('productName').value = '';
       document.getElementById('color').value = '';
-      document.getElementById('includeSize').checked = false;
-      toggleSizeFields();
       document.getElementById('sizeTag').value = '';
       document.getElementById('sizeLength').value = '';
       document.getElementById('sizeWidth').value = '';
@@ -768,12 +847,24 @@ Inputs:
       document.getElementById('conditionGrade').value = 'Near Mint';
       document.getElementById('customAppearance').value = '';
       document.getElementById('customIncluded').value = '';
+
+      if (sizeEnabled) toggleSizeSection();
+
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.classList.remove('active', 'active-danger');
+      });
+      // Re-activate default chips
+      document.querySelectorAll('#appearanceButtons .chip-btn')[0].classList.add('active');
+      document.querySelectorAll('#appearanceButtons .chip-btn')[1].classList.add('active');
+      document.querySelectorAll('#functionalButtons .chip-btn')[0].classList.add('active');
+      document.querySelectorAll('#functionalButtons .chip-btn')[1].classList.add('active');
+      document.querySelectorAll('#includedButtons .chip-btn')[5].classList.add('active');
+
       updateTitleStats();
       updatePreview();
-      showToast('🔄 フォームをリセットしました');
+      showToast('🔄 リセットしました');
     }
 
-    // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       updateTitleStats();
       updatePreview();
