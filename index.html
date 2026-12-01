@@ -288,7 +288,7 @@
     <!-- ========================================================= -->
     <div id="panelKimono" class="hidden lg:col-span-5 space-y-5">
 
-      <!-- 1. Category & Type (Independent Toggle Chips with Bilingual Descriptions) -->
+      <!-- 1. Category & Type -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between border-b border-gray-200 pb-2">
           <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm md:text-base">
@@ -391,7 +391,7 @@
         </label>
       </section>
 
-      <!-- 2. Material (Toggleable Chips) & Condition + Stain/Photo Note -->
+      <!-- 2. Material & Condition + Stain Note -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
           <span>🧵</span> 2. 素材 (Material) ＆ コンディション・シミ箇所
@@ -461,11 +461,11 @@
         <!-- 6 Common Measurements -->
         <div id="kimonoSixFields" class="space-y-2.5">
           <p class="text-[11px] text-gray-500">
-            着物・羽織・長襦袢共通の6項目（cm入力でinchも自動換算）。
+            図の中の <strong>A〜F</strong> と採寸表が連動して表示されます（cm入力でinch自動換算）。
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700">Center to the end of sleeve (裄丈)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">A</span>Center to the end of sleeve (裄丈)</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_yuki" value="64" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -473,7 +473,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700">Sleeve Width (袖幅)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">B</span>Sleeve Width (袖幅)</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_sodehaba" value="33" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -481,7 +481,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700">Dress length (身丈・羽織丈)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">C</span>Dress length (身丈・羽織丈)</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_mitake" value="157" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -489,7 +489,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700">Sleeve Length (袖丈)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">D</span>Sleeve Length (袖丈)</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_sodetake" value="50" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -497,7 +497,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700">Front Panel Width (前幅)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">E</span>Front Panel Width (前幅)</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_maehaba" value="22" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -505,7 +505,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700">Back Panel Width (後幅)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">F</span>Back Panel Width (後幅)</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_ushirohaba" value="28.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -515,7 +515,7 @@
 
           <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-1">
             <input type="checkbox" id="showKimonoDiagram" checked onchange="updatePreview()" class="rounded text-amber-600">
-            <span>採寸箇所のシンプル図解を表示する（帯・小物選択時は自動で非表示）</span>
+            <span>A〜Fラベル付き採寸図解を表示する（帯・小物選択時は自動で非表示）</span>
           </label>
         </div>
 
@@ -1098,34 +1098,70 @@
       else badge.className = 'text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900';
     }
 
-    function getOriginalLineDiagram(isHaori, accentColor) {
-      const hemY = isHaori ? 142 : 178;
-      const labelTitle = isHaori ? 'HAORI MEASUREMENT POINTS' : 'GARMENT MEASUREMENT POINTS';
+    function getClearLabeledDiagram(isHaori, accentColor) {
+      const hemY = isHaori ? 158 : 206;
+      const svgH = isHaori ? 196 : 244;
+      const labelTitle = isHaori ? 'HAORI MEASUREMENT GUIDE' : 'KIMONO MEASUREMENT GUIDE';
+
+      // Distinct colors for each measurement line so buyer never confuses them
+      const cA = '#d97706'; // A: Yuki (amber/orange)
+      const cB = '#2563eb'; // B: Sleeve Width (blue)
+      const cC = '#dc2626'; // C: Length (red)
+      const cD = '#059669'; // D: Sleeve Length (emerald)
+      const cE = '#7c3aed'; // E: Front Panel Width (purple)
+      const cF = '#0891b2'; // F: Back Panel Width (cyan)
+
       return `
-      <div style="text-align: center; margin-bottom: 14px;">
-        <div style="font-size: 11px; font-weight: bold; color: #5c4d3c; letter-spacing: 0.08em; margin-bottom: 6px;">${labelTitle}</div>
-        <svg width="220" height="196" viewBox="0 0 220 196" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto; background: #ffffff; border: 1px solid #dcd4c6; border-radius: 6px; padding: 6px;">
-          <path d="M90,22 L130,22 L130,32 L196,32 L196,104 L154,104 L154,${hemY} L66,${hemY} L66,104 L24,104 L24,32 L90,32 Z" fill="none" stroke="#374151" stroke-width="1.8"/>
-          <line x1="110" y1="22" x2="110" y2="${hemY}" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
-          <line x1="66" y1="32" x2="66" y2="104" stroke="#6b7280" stroke-width="1.2"/>
-          <line x1="154" y1="32" x2="154" y2="104" stroke="#6b7280" stroke-width="1.2"/>
+      <div style="flex: 0 0 auto; text-align: center; background: #ffffff; border: 1px solid #dcd4c6; border-radius: 6px; padding: 10px 12px;">
+        <div style="font-size: 10px; font-weight: bold; color: #5c4d3c; letter-spacing: 0.08em; margin-bottom: 6px;">${labelTitle}</div>
+        <svg width="265" height="${svgH}" viewBox="0 0 265 ${svgH}" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+          <!-- Garment Outline (Front/Back view) -->
+          <path d="M112,34 L152,34 L152,46 L218,46 L218,122 L176,122 L176,${hemY} L88,${hemY} L88,122 L46,122 L46,46 L112,46 Z" fill="#faf8f5" stroke="#374151" stroke-width="1.8"/>
+          <!-- Center back seam -->
+          <line x1="132" y1="34" x2="132" y2="${hemY}" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,3"/>
+          <!-- Armhole seams -->
+          <line x1="88" y1="46" x2="88" y2="122" stroke="#6b7280" stroke-width="1.2"/>
+          <line x1="176" y1="46" x2="176" y2="122" stroke="#6b7280" stroke-width="1.2"/>
+          <!-- Front overlap (Okumi) subtle line -->
+          ${!isHaori ? `<line x1="112" y1="46" x2="112" y2="${hemY}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,2"/>` : ''}
 
-          <line x1="14" y1="32" x2="14" y2="${hemY}" stroke="${accentColor}" stroke-width="2"/>
-          <circle cx="14" cy="32" r="2.5" fill="${accentColor}"/>
-          <circle cx="14" cy="${hemY}" r="2.5" fill="${accentColor}"/>
+          <!-- [A] Center to the end of sleeve (Yuki): Top right -->
+          <line x1="132" y1="22" x2="218" y2="22" stroke="${cA}" stroke-width="2.2"/>
+          <line x1="132" y1="18" x2="132" y2="32" stroke="${cA}" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="218" y1="18" x2="218" y2="44" stroke="${cA}" stroke-width="1" stroke-dasharray="2,2"/>
+          <circle cx="175" cy="11" r="8.5" fill="${cA}"/>
+          <text x="175" y="14.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">A</text>
 
-          <line x1="110" y1="13" x2="196" y2="13" stroke="${accentColor}" stroke-width="2"/>
-          <circle cx="110" cy="13" r="2.5" fill="${accentColor}"/>
-          <circle cx="196" cy="13" r="2.5" fill="${accentColor}"/>
+          <!-- [B] Sleeve Width (Sodehaba): Top left sleeve -->
+          <line x1="46" y1="32" x2="88" y2="32" stroke="${cB}" stroke-width="2.2"/>
+          <line x1="46" y1="28" x2="46" y2="44" stroke="${cB}" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="88" y1="28" x2="88" y2="44" stroke="${cB}" stroke-width="1" stroke-dasharray="2,2"/>
+          <circle cx="67" cy="18" r="8.5" fill="${cB}"/>
+          <text x="67" y="21.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">B</text>
 
-          <line x1="24" y1="23" x2="66" y2="23" stroke="${accentColor}" stroke-width="1.8" stroke-dasharray="2,2"/>
+          <!-- [C] Dress / Haori Length (Mitake): Far left vertical -->
+          <line x1="28" y1="46" x2="28" y2="${hemY}" stroke="${cC}" stroke-width="2.2"/>
+          <line x1="24" y1="46" x2="44" y2="46" stroke="${cC}" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="24" y1="${hemY}" x2="86" y2="${hemY}" stroke="${cC}" stroke-width="1" stroke-dasharray="2,2"/>
+          <circle cx="14" cy="${Math.round((46 + hemY) / 2)}" r="8.5" fill="${cC}"/>
+          <text x="14" y="${Math.round((46 + hemY) / 2) + 3.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">C</text>
 
-          <line x1="206" y1="32" x2="206" y2="104" stroke="${accentColor}" stroke-width="2"/>
-          <circle cx="206" cy="32" r="2.5" fill="${accentColor}"/>
-          <circle cx="206" cy="104" r="2.5" fill="${accentColor}"/>
+          <!-- [D] Sleeve Length (Sodetake): Far right vertical -->
+          <line x1="232" y1="46" x2="232" y2="122" stroke="${cD}" stroke-width="2.2"/>
+          <line x1="220" y1="46" x2="236" y2="46" stroke="${cD}" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="220" y1="122" x2="236" y2="122" stroke="${cD}" stroke-width="1" stroke-dasharray="2,2"/>
+          <circle cx="249" cy="84" r="8.5" fill="${cD}"/>
+          <text x="249" y="87.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">D</text>
 
-          <line x1="66" y1="${hemY + 10}" x2="107" y2="${hemY + 10}" stroke="${accentColor}" stroke-width="1.8"/>
-          <line x1="113" y1="${hemY + 10}" x2="154" y2="${hemY + 10}" stroke="${accentColor}" stroke-width="1.8"/>
+          <!-- [E] Front Panel Width (Maehaba): Bottom left -->
+          <line x1="88" y1="${hemY + 11}" x2="128" y2="${hemY + 11}" stroke="${cE}" stroke-width="2.2"/>
+          <circle cx="108" cy="${hemY + 25}" r="8.5" fill="${cE}"/>
+          <text x="108" y="${hemY + 28.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">E</text>
+
+          <!-- [F] Back Panel Width (Ushirohaba): Bottom right -->
+          <line x1="136" y1="${hemY + 11}" x2="176" y2="${hemY + 11}" stroke="${cF}" stroke-width="2.2"/>
+          <circle cx="156" cy="${hemY + 25}" r="8.5" fill="${cF}"/>
+          <text x="156" y="${hemY + 28.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">F</text>
         </svg>
       </div>`;
     }
@@ -1133,7 +1169,7 @@
     function buildKimonoHtml() {
       const t = THEMES[currentTheme];
 
-      // Categories (NO forced default when nothing is selected)
+      // Categories
       const catBtns = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'));
       const cats = catBtns.map(b => b.getAttribute('data-en'));
       const catDescs = catBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
@@ -1159,7 +1195,6 @@
           *Please note: This listing is for the ${escapeHtml(singleLabel)} only. Obis (sashes) and other accessories shown in the photos are for coordination examples and are not included.*
         </p>` : '';
 
-      // Show [Category] block only if category, type, or single-item notice has content
       const categoryItemsHtml = [
         finalCategoryDisplay ? `<li>${escapeHtml(finalCategoryDisplay)}</li>` : '',
         finalTypeDisplay ? `<li>Type: ${escapeHtml(finalTypeDisplay)}</li>` : ''
@@ -1208,31 +1243,35 @@
         const isHaori = cats.includes('Haori') && !cats.includes('Kimono');
 
         const rowsData = [
-          { label: 'Center to the end of sleeve', val: document.getElementById('m_yuki').value.trim() },
-          { label: 'Sleeve Width', val: document.getElementById('m_sodehaba').value.trim() },
-          { label: 'Dress length', val: document.getElementById('m_mitake').value.trim() },
-          { label: 'Sleeve Length', val: document.getElementById('m_sodetake').value.trim() },
-          { label: 'Front Panel Width', val: document.getElementById('m_maehaba').value.trim() },
-          { label: 'Back Panel Width', val: document.getElementById('m_ushirohaba').value.trim() }
+          { code: 'A', color: '#d97706', label: 'Center to the end of sleeve', val: document.getElementById('m_yuki').value.trim() },
+          { code: 'B', color: '#2563eb', label: 'Sleeve Width', val: document.getElementById('m_sodehaba').value.trim() },
+          { code: 'C', color: '#dc2626', label: 'Dress length', val: document.getElementById('m_mitake').value.trim() },
+          { code: 'D', color: '#059669', label: 'Sleeve Length', val: document.getElementById('m_sodetake').value.trim() },
+          { code: 'E', color: '#7c3aed', label: 'Front Panel Width', val: document.getElementById('m_maehaba').value.trim() },
+          { code: 'F', color: '#0891b2', label: 'Back Panel Width', val: document.getElementById('m_ushirohaba').value.trim() }
         ].filter(r => r.val !== '');
 
         const tableRows = rowsData.map((r, idx) => `
           <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : t.zebraBg};">
-            <td style="padding: 9px 14px; border-bottom: 1px solid #e5dec9; font-weight: bold; color: #2b2623; font-size: 13px; border-left: 4px solid ${t.accent};">
-              ${escapeHtml(r.label)}
+            <td style="padding: 8px 12px; border-bottom: 1px solid #e5dec9; font-weight: bold; color: #2b2623; font-size: 13px;">
+              ${showDiagram ? `<span style="display: inline-block; width: 19px; height: 19px; line-height: 19px; text-align: center; border-radius: 50%; background-color: ${r.color}; color: #ffffff; font-size: 11px; font-weight: bold; margin-right: 7px;">${r.code}</span>` : ''}${escapeHtml(r.label)}
             </td>
-            <td style="padding: 9px 14px; border-bottom: 1px solid #e5dec9; color: #1f2937; font-weight: bold; font-size: 13px; text-align: right;">
+            <td style="padding: 8px 12px; border-bottom: 1px solid #e5dec9; color: #1f2937; font-weight: bold; font-size: 13px; text-align: right; white-space: nowrap;">
               ${escapeHtml(r.val)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(r.val)} in)</span>
             </td>
           </tr>`).join('');
 
         measurementHtml = `
-        ${showDiagram ? getOriginalLineDiagram(isHaori, t.accent) : ''}
-        <table style="width: 100%; max-width: 540px; margin: 0 auto; border-collapse: collapse; border: 1px solid #dcd4c6; border-radius: 4px; overflow: hidden;">
-          <tbody>
-            ${tableRows}
-          </tbody>
-        </table>`;
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center;">
+          ${showDiagram ? getClearLabeledDiagram(isHaori, t.accent) : ''}
+          <div style="flex: 1 1 320px; min-width: 260px;">
+            <table style="width: 100%; border-collapse: collapse; border: 1px solid #dcd4c6; border-radius: 6px; overflow: hidden;">
+              <tbody>
+                ${tableRows}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
       }
 
       const sellerCommentHtml = sellerCommentEn ? `
