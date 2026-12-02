@@ -1,3 +1,27 @@
+「3. 採寸 (Measurement)」の上に **「スプレッドシートの1行をそのままペーストして一括反映する欄」** を追加しました。
+
+### 追加した仕組み（入力ミス防止＆手打ち併用）
+
+1. **シートの横1列をそのままコピペして一括入力**
+* スプレッドシートの **①裄丈・②そで幅・③身丈・④そで丈・⑤前幅・⑥後ろ幅**（6セル分）をドラッグしてコピーし、専用欄にペーストすると、下の6つの入力欄とプレビューに自動で数値が入ります。
+
+
+* **帯・小物モード**のときは、**①長さ・②幅**（2セル分）のペーストにも対応しています。
+
+
+
+
+2. **入力ミス防止チェック機能**
+* ペーストした瞬間に「何個の数値が読み込まれたか」を判定し、6個（帯は2個）揃っていれば緑色で `✅ 6項目を自動入力しました` と表示、足りない・多い場合は赤字で警告を出します。
+* 貼り付け後も、下の6つの入力欄から個別に微調整できます。
+
+
+
+---
+
+### 更新用HTMLコード（`index.html` に上書きしてください）
+
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -458,14 +482,30 @@
           </span>
         </div>
 
+        <!-- Spreadsheet 1-Row Quick Paste Box -->
+        <div class="p-2.5 bg-emerald-50/80 border border-emerald-400 rounded-lg space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-emerald-900">📋 シートの1行をそのまま貼付（一括入力・ミス防止）</label>
+            <button type="button" onclick="clearSheetPaste()" class="text-[10px] text-gray-600 hover:text-gray-900 underline">
+              クリア
+            </button>
+          </div>
+          <input type="text" id="sheetPasteInput" oninput="handleSheetPaste(this.value)"
+            placeholder="例：シートの①〜⑥を横1列コピーしてここに貼り付け（66.5  34  76  46  21.5  31.5）"
+            class="w-full px-2.5 py-1.5 bg-white border border-emerald-400 rounded text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <div id="sheetPasteStatus" class="text-[11px] text-emerald-800">
+            ※シート順（①裄丈 → ②そで幅 → ③身丈 → ④そで丈 → ⑤前幅 → ⑥後ろ幅）で自動セットされます。
+          </div>
+        </div>
+
         <!-- 6 Common Measurements -->
         <div id="kimonoSixFields" class="space-y-2.5">
           <p class="text-[11px] text-gray-500">
-            図の中の <strong>A〜F</strong> と採寸表が連動して表示されます（cm入力でinch自動換算）。
+            図の中の <strong>A〜F</strong> と採寸表が連動します（個別の手入力・微調整もOK）。
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">A</span>Center to the end of sleeve (裄丈)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#d97706] text-white text-[10px] px-1.5 rounded mr-1">A</span>①裄丈 Center to sleeve end</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_yuki" value="64" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -473,7 +513,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">B</span>Sleeve Width (袖幅)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#2563eb] text-white text-[10px] px-1.5 rounded mr-1">B</span>②そで幅 Sleeve Width</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_sodehaba" value="33" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -481,7 +521,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">C</span>Dress length (身丈・羽織丈)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#dc2626] text-white text-[10px] px-1.5 rounded mr-1">C</span>③身丈 Dress length</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_mitake" value="157" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -489,7 +529,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">D</span>Sleeve Length (袖丈)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#059669] text-white text-[10px] px-1.5 rounded mr-1">D</span>④そで丈 Sleeve Length</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_sodetake" value="50" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -497,7 +537,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">E</span>Front Panel Width (前幅)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#7c3aed] text-white text-[10px] px-1.5 rounded mr-1">E</span>⑤前幅 Front Panel Width</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_maehaba" value="22" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -505,7 +545,7 @@
             </div>
 
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-gray-800 text-white text-[10px] px-1.5 rounded mr-1">F</span>Back Panel Width (後幅)</label>
+              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#0891b2] text-white text-[10px] px-1.5 rounded mr-1">F</span>⑥後ろ幅 Back Panel Width</label>
               <div class="flex items-center gap-1 mt-1">
                 <input type="number" step="0.5" id="m_ushirohaba" value="28.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -522,18 +562,18 @@
         <!-- Text-only Measurements for Obi / Accessories -->
         <div id="obiTextFields" class="hidden space-y-2.5">
           <p class="text-[11px] text-gray-500">
-            帯・小物はイラストなしでシンプルなテキスト表記になります（空欄は自動除外）。
+            帯・小物はイラストなしでシンプルなテキスト表記になります（シートの ①長さ・②幅 をペーストしても入ります）。
           </p>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">長さ (Length)</label>
+              <label class="block text-xs font-bold text-gray-700 mb-1">①長さ (Length)</label>
               <div class="flex items-center gap-1">
                 <input type="number" step="0.5" id="obi_length" placeholder="例: 430" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
                 <span class="text-xs font-bold text-gray-600">cm</span>
               </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">幅 (Width)</label>
+              <label class="block text-xs font-bold text-gray-700 mb-1">②幅 (Width)</label>
               <div class="flex items-center gap-1">
                 <input type="number" step="0.5" id="obi_width" placeholder="例: 31" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
                 <span class="text-xs font-bold text-gray-600">cm</span>
@@ -760,6 +800,78 @@
         obiFields.classList.add('hidden');
         badge.textContent = '共通6項目＋図解モード';
       }
+    }
+
+    // Parse 1 pasted row from spreadsheet (tab / comma / space separated)
+    function handleSheetPaste(rawText) {
+      const statusEl = document.getElementById('sheetPasteStatus');
+      const trimmed = rawText.trim();
+      if (!trimmed) {
+        statusEl.className = 'text-[11px] text-emerald-800';
+        statusEl.textContent = '※シート順（①裄丈 → ②そで幅 → ③身丈 → ④そで丈 → ⑤前幅 → ⑥後ろ幅）で自動セットされます。';
+        return;
+      }
+
+      // Normalize full-width digits/dots and split by tab, comma, or whitespace
+      const normalized = trimmed
+        .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+        .replace(/．/g, '.')
+        .replace(/cm/gi, '');
+
+      const tokens = normalized.split(/[\t,\s]+/).filter(Boolean);
+      const nums = tokens
+        .map(tok => tok.replace(/[^0-9.\-]/g, ''))
+        .filter(tok => tok !== '' && !isNaN(parseFloat(tok)));
+
+      const activeCats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'))
+        .map(b => b.getAttribute('data-en'));
+      const isOnlyObiOrAcc = activeCats.length > 0 && activeCats.every(c => c === 'Obi' || c === 'Japanese Bag' || c === 'Zori / Geta' || c === 'Shawl');
+
+      if (isOnlyObiOrAcc) {
+        if (nums.length >= 2) {
+          document.getElementById('obi_length').value = nums[0];
+          document.getElementById('obi_width').value = nums[1];
+          statusEl.className = 'text-[11px] font-bold text-emerald-700';
+          statusEl.textContent = `✅ 帯・小物サイズ2項目を反映しました（長さ: ${nums[0]}cm / 幅: ${nums[1]}cm）`;
+          updatePreview();
+        } else {
+          statusEl.className = 'text-[11px] font-bold text-red-600';
+          statusEl.textContent = `⚠️ 数値が ${nums.length} 個しか見つかりません（①長さ・②幅の2列をコピーしてください）`;
+        }
+        return;
+      }
+
+      const fieldIds = ['m_yuki', 'm_sodehaba', 'm_mitake', 'm_sodetake', 'm_maehaba', 'm_ushirohaba'];
+      if (nums.length === 6) {
+        fieldIds.forEach((id, idx) => {
+          document.getElementById(id).value = nums[idx];
+        });
+        statusEl.className = 'text-[11px] font-bold text-emerald-700';
+        statusEl.textContent = `✅ 6項目すべて自動入力しました（${nums.join(' / ')} cm）`;
+        updatePreview();
+      } else if (nums.length > 0 && nums.length < 6) {
+        nums.forEach((val, idx) => {
+          document.getElementById(fieldIds[idx]).value = val;
+        });
+        statusEl.className = 'text-[11px] font-bold text-red-600';
+        statusEl.textContent = `⚠️ 数値が ${nums.length} 個だけ入っています（①〜⑥の6列すべてコピーされているか確認してください）`;
+        updatePreview();
+      } else if (nums.length > 6) {
+        fieldIds.forEach((id, idx) => {
+          document.getElementById(id).value = nums[idx];
+        });
+        statusEl.className = 'text-[11px] font-bold text-amber-700';
+        statusEl.textContent = `⚠️ 数値が ${nums.length} 個ありましたが、先頭6個をセットしました（${nums.slice(0, 6).join(' / ')}）`;
+        updatePreview();
+      } else {
+        statusEl.className = 'text-[11px] font-bold text-red-600';
+        statusEl.textContent = '⚠️ 数字が読み取れませんでした。スプレッドシートの数値セルをコピーして貼り付けてください。';
+      }
+    }
+
+    function clearSheetPaste() {
+      document.getElementById('sheetPasteInput').value = '';
+      handleSheetPaste('');
     }
 
     function translateJaToEn(text) {
@@ -1098,67 +1210,62 @@
       else badge.className = 'text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900';
     }
 
-    function getClearLabeledDiagram(isHaori, accentColor) {
+    function getClearLabeledDiagram(isHaori) {
       const hemY = isHaori ? 158 : 206;
       const svgH = isHaori ? 196 : 244;
       const labelTitle = isHaori ? 'HAORI MEASUREMENT GUIDE' : 'KIMONO MEASUREMENT GUIDE';
 
-      // Distinct colors for each measurement line so buyer never confuses them
-      const cA = '#d97706'; // A: Yuki (amber/orange)
-      const cB = '#2563eb'; // B: Sleeve Width (blue)
-      const cC = '#dc2626'; // C: Length (red)
-      const cD = '#059669'; // D: Sleeve Length (emerald)
-      const cE = '#7c3aed'; // E: Front Panel Width (purple)
-      const cF = '#0891b2'; // F: Back Panel Width (cyan)
+      const cA = '#d97706';
+      const cB = '#2563eb';
+      const cC = '#dc2626';
+      const cD = '#059669';
+      const cE = '#7c3aed';
+      const cF = '#0891b2';
 
       return `
       <div style="flex: 0 0 auto; text-align: center; background: #ffffff; border: 1px solid #dcd4c6; border-radius: 6px; padding: 10px 12px;">
         <div style="font-size: 10px; font-weight: bold; color: #5c4d3c; letter-spacing: 0.08em; margin-bottom: 6px;">${labelTitle}</div>
         <svg width="265" height="${svgH}" viewBox="0 0 265 ${svgH}" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
-          <!-- Garment Outline (Front/Back view) -->
           <path d="M112,34 L152,34 L152,46 L218,46 L218,122 L176,122 L176,${hemY} L88,${hemY} L88,122 L46,122 L46,46 L112,46 Z" fill="#faf8f5" stroke="#374151" stroke-width="1.8"/>
-          <!-- Center back seam -->
           <line x1="132" y1="34" x2="132" y2="${hemY}" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,3"/>
-          <!-- Armhole seams -->
           <line x1="88" y1="46" x2="88" y2="122" stroke="#6b7280" stroke-width="1.2"/>
           <line x1="176" y1="46" x2="176" y2="122" stroke="#6b7280" stroke-width="1.2"/>
-          <!-- Front overlap (Okumi) subtle line -->
           ${!isHaori ? `<line x1="112" y1="46" x2="112" y2="${hemY}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,2"/>` : ''}
 
-          <!-- [A] Center to the end of sleeve (Yuki): Top right -->
+          <!-- [A] Center to the end of sleeve -->
           <line x1="132" y1="22" x2="218" y2="22" stroke="${cA}" stroke-width="2.2"/>
           <line x1="132" y1="18" x2="132" y2="32" stroke="${cA}" stroke-width="1" stroke-dasharray="2,2"/>
           <line x1="218" y1="18" x2="218" y2="44" stroke="${cA}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="175" cy="11" r="8.5" fill="${cA}"/>
           <text x="175" y="14.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">A</text>
 
-          <!-- [B] Sleeve Width (Sodehaba): Top left sleeve -->
+          <!-- [B] Sleeve Width -->
           <line x1="46" y1="32" x2="88" y2="32" stroke="${cB}" stroke-width="2.2"/>
           <line x1="46" y1="28" x2="46" y2="44" stroke="${cB}" stroke-width="1" stroke-dasharray="2,2"/>
           <line x1="88" y1="28" x2="88" y2="44" stroke="${cB}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="67" cy="18" r="8.5" fill="${cB}"/>
           <text x="67" y="21.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">B</text>
 
-          <!-- [C] Dress / Haori Length (Mitake): Far left vertical -->
+          <!-- [C] Dress / Haori Length -->
           <line x1="28" y1="46" x2="28" y2="${hemY}" stroke="${cC}" stroke-width="2.2"/>
           <line x1="24" y1="46" x2="44" y2="46" stroke="${cC}" stroke-width="1" stroke-dasharray="2,2"/>
           <line x1="24" y1="${hemY}" x2="86" y2="${hemY}" stroke="${cC}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="14" cy="${Math.round((46 + hemY) / 2)}" r="8.5" fill="${cC}"/>
           <text x="14" y="${Math.round((46 + hemY) / 2) + 3.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">C</text>
 
-          <!-- [D] Sleeve Length (Sodetake): Far right vertical -->
+          <!-- [D] Sleeve Length -->
           <line x1="232" y1="46" x2="232" y2="122" stroke="${cD}" stroke-width="2.2"/>
           <line x1="220" y1="46" x2="236" y2="46" stroke="${cD}" stroke-width="1" stroke-dasharray="2,2"/>
           <line x1="220" y1="122" x2="236" y2="122" stroke="${cD}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="249" cy="84" r="8.5" fill="${cD}"/>
           <text x="249" y="87.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">D</text>
 
-          <!-- [E] Front Panel Width (Maehaba): Bottom left -->
+          <!-- [E] Front Panel Width -->
           <line x1="88" y1="${hemY + 11}" x2="128" y2="${hemY + 11}" stroke="${cE}" stroke-width="2.2"/>
           <circle cx="108" cy="${hemY + 25}" r="8.5" fill="${cE}"/>
           <text x="108" y="${hemY + 28.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">E</text>
 
-          <!-- [F] Back Panel Width (Ushirohaba): Bottom right -->
+          <!-- [F] Back Panel Width -->
           <line x1="136" y1="${hemY + 11}" x2="176" y2="${hemY + 11}" stroke="${cF}" stroke-width="2.2"/>
           <circle cx="156" cy="${hemY + 25}" r="8.5" fill="${cF}"/>
           <text x="156" y="${hemY + 28.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">F</text>
@@ -1169,12 +1276,10 @@
     function buildKimonoHtml() {
       const t = THEMES[currentTheme];
 
-      // Categories
       const catBtns = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'));
       const cats = catBtns.map(b => b.getAttribute('data-en'));
       const catDescs = catBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
 
-      // Types
       const typeBtns = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active'));
       const types = typeBtns.map(b => b.getAttribute('data-en'));
       const typeDescs = typeBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
@@ -1263,7 +1368,7 @@
 
         measurementHtml = `
         <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center;">
-          ${showDiagram ? getClearLabeledDiagram(isHaori, t.accent) : ''}
+          ${showDiagram ? getClearLabeledDiagram(isHaori) : ''}
           <div style="flex: 1 1 320px; min-width: 260px;">
             <table style="width: 100%; border-collapse: collapse; border: 1px solid #dcd4c6; border-radius: 6px; overflow: hidden;">
               <tbody>
@@ -1441,6 +1546,7 @@
         document.getElementById('kimonoCondition').value = 'Pre-owned / Vintage (Excellent)';
         document.getElementById('kimonoStainNote').value = '';
         document.getElementById('kimonoSellerComment').value = '';
+        clearSheetPaste();
         document.getElementById('m_yuki').value = '64';
         document.getElementById('m_sodehaba').value = '33';
         document.getElementById('m_mitake').value = '157';
@@ -1468,3 +1574,5 @@
   </script>
 </body>
 </html>
+
+```
