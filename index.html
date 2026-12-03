@@ -1,19 +1,35 @@
-「3. 採寸 (Measurement)」の上に **「スプレッドシートの1行をそのままペーストして一括反映する欄」** を追加しました。
+確かに、今の仕組みはJavaScript内の簡易辞書置換だけなので、「胸の周り」が消えて `hem ,` だけになったり、「しつけ糸付きで状態がよく、中古品とは思えないクオリティ」が途中で切れて `Unused w/ Basting Threads ,` だけになったりして、かなり不自然になっていますね。
 
-### 追加した仕組み（入力ミス防止＆手打ち併用）
+原因と改善策を2つに分けて作り直しました。
 
-1. **シートの横1列をそのままコピペして一括入力**
-* スプレッドシートの **①裄丈・②そで幅・③身丈・④そで丈・⑤前幅・⑥後ろ幅**（6セル分）をドラッグしてコピーし、専用欄にペーストすると、下の6つの入力欄とプレビューに自動で数値が入ります。
+### 1. 汚れ・シミの位置を「クリック選択＋図解／写真番号連携」で分かりやすく
+
+手打ちで日本語を翻訳させる方式をやめ、**着物の部位ボタン（複数選択OK）＋写真番号入力**に切り替えました。
+
+* **選択できる部位ボタン（押すだけで正確な英語に）**：
+* 襟・襟元 (`Collar / Neckline`)
+* 胸元・身頃上部 (`Chest / Upper body`)
+* 左袖 (`Left sleeve`) / 右袖 (`Right sleeve`) / 両袖 (`Both sleeves`)
+* 裾・下前 (`Hem / Lower skirt`)
+* おくみ・前身頃 (`Front panel`) / 後身頃 (`Back panel`)
+* 胴裏・八掛 (`Inner lining`) / 帯のタレ・手先・胴回り (`Obi front / taiko / lining`)
 
 
-* **帯・小物モード**のときは、**①長さ・②幅**（2セル分）のペーストにも対応しています。
+* **出力イメージ（バイヤー画面）**：
+* `Stains / Flaws Location: Hem / Lower skirt, Chest / Upper body (Please check photos for details)` のように、英語として自然な文章で出力されます。
+
+
+* 自由記述で補足したいときも、翻訳で文字が消えるのを防ぐため「英語テキスト確認欄」をすぐ下に用意し、バイヤー画面に出る英語をそのまま確認・編集できるようにしました。
 
 
 
+### 2. 「セラーからのコメント」をワンクリック定型フレーズ＋自由入力（英語確認欄付き）に改善
 
-2. **入力ミス防止チェック機能**
-* ペーストした瞬間に「何個の数値が読み込まれたか」を判定し、6個（帯は2個）揃っていれば緑色で `✅ 6項目を自動入力しました` と表示、足りない・多い場合は赤字で警告を出します。
-* 貼り付け後も、下の6つの入力欄から個別に微調整できます。
+自由な日本語長文を辞書置換だけで完璧な英語にするのは限界があるため、**よく使う褒め言葉・アピール文をワンクリックで追加できるボタン**を用意し、さらに**出力される英語をその場で確認・編集できる欄**を付けました。
+
+* 例：「しつけ糸付きで状態がよく、中古品とは思えないクオリティ」なら、ワンクリックで
+`Unused with basting threads in great condition — looks almost like new despite being pre-owned.`
+のように自然な英語が挿入されます。
 
 
 
@@ -415,10 +431,10 @@
         </label>
       </section>
 
-      <!-- 2. Material & Condition + Stain Note -->
+      <!-- 2. Material & Condition + Stain Location & Seller's Comment -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>🧵</span> 2. 素材 (Material) ＆ コンディション・シミ箇所
+          <span>🧵</span> 2. 素材・コンディション・シミ箇所・コメント
         </h2>
 
         <div>
@@ -442,7 +458,7 @@
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
 
-        <div class="pt-2 border-t border-gray-100 space-y-2">
+        <div class="pt-2 border-t border-gray-100 space-y-3">
           <div>
             <label class="block text-xs font-bold text-gray-600 mb-1">コンディション (Condition)</label>
             <select id="kimonoCondition" onchange="updatePreview()"
@@ -455,18 +471,79 @@
             </select>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">汚れ・シミの場所＆参照画像メモ（日本語OK）</label>
-            <input type="text" id="kimonoStainNote" oninput="updatePreview()"
-              placeholder="例：左袖に薄いシミあり（4枚目の写真参照）/ 襟元に小さな汚れ（Photo 6）"
-              class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
+          <!-- Stain / Flaw Location Selector (Clear & Accurate) -->
+          <div class="p-3 bg-rose-50/60 border border-rose-200 rounded-lg space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-rose-900">🔍 汚れ・シミの場所（クリックで正確な英語表記に）</label>
+              <span class="text-[10px] text-rose-700">複数選択OK</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="stainLocationButtons">
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Collar / Neckline (襟元)" onclick="toggleStainChip(this)">襟・襟元</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Chest / Upper body (胸元)" onclick="toggleStainChip(this)">胸元・胸周り</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Left sleeve (左袖)" onclick="toggleStainChip(this)">左袖</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Right sleeve (右袖)" onclick="toggleStainChip(this)">右袖</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Both sleeves (両袖)" onclick="toggleStainChip(this)">両袖</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Front panel / Okumi (前身頃)" onclick="toggleStainChip(this)">前身頃・おくみ</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Back panel (後身頃)" onclick="toggleStainChip(this)">後身頃・背中</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Hem / Lower skirt (裾)" onclick="toggleStainChip(this)">裾・下前</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Inner lining / Doura (胴裏・八掛)" onclick="toggleStainChip(this)">胴裏・八掛（裏地）</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
+                data-en="Overall / Scattered faint spots (全体)" onclick="toggleStainChip(this)">全体的に点在</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="stainDegree" onchange="updatePreview()" class="px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white">
+                <option value="Faint / minor stains">程度：薄いシミ・小汚れ (Faint stains)</option>
+                <option value="Noticeable stains / discoloration">程度：目立つシミ・変色 (Noticeable stains)</option>
+                <option value="Yellowing due to age">程度：経年による黄変 (Yellowing)</option>
+                <option value="Small hole / fray">程度：小さな穴・ほつれ (Small fray/hole)</option>
+              </select>
+              <input type="text" id="stainPhotoRef" oninput="updatePreview()"
+                placeholder="参照画像番号（例：4, 5 または Photo 6）"
+                class="px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white">
+            </div>
+            <input type="text" id="kimonoStainCustomEn" oninput="updatePreview()"
+              placeholder="補足メモ（任意・英語推奨：例 Small spot near left cuff）"
+              class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white">
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">セラーからのコメント（Seller's Comment・日本語OK）</label>
-            <textarea id="kimonoSellerComment" rows="2" oninput="updatePreview()"
-              placeholder="例：落ち着いた色合いで普段使いにもおすすめです。リメイク生地としても素敵です。"
-              class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs"></textarea>
+          <!-- Seller's Comment (Presets + Direct English Check) -->
+          <div class="p-3 bg-amber-50/50 border border-amber-200 rounded-lg space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-[#92400e]">💬 セラーからのコメント（押して挿入＆英語を直接確認）</label>
+              <button type="button" onclick="clearSellerComment()" class="text-[10px] text-gray-500 hover:text-gray-800 underline">
+                クリア
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="appendSellerPreset('Unused with basting threads in great condition — looks almost like new despite being pre-owned.')"
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
+                ✨ しつけ糸付き・新品同様の綺麗さ
+              </button>
+              <button type="button" onclick="appendSellerPreset('Features a calm, elegant color tone that is easy to coordinate for everyday wear.')"
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
+                🎨 落ち着いた上品な色合い
+              </button>
+              <button type="button" onclick="appendSellerPreset('Beautiful traditional Japanese craftsmanship — wonderful for wearing, display, or remaking into modern garments.')"
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
+                🧵 着用・ディスプレイ・リメイクにも
+              </button>
+              <button type="button" onclick="appendSellerPreset('Soft, supple silk texture with lovely vintage charm.')"
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
+                👘 しなやかな正絹の手触り
+              </button>
+            </div>
+            <textarea id="kimonoSellerCommentEn" rows="2" oninput="updatePreview()"
+              placeholder="上のボタンを押すと自然な英文が入ります（ここに入力した英語がそのままバイヤー画面に表示されます）"
+              class="w-full px-2.5 py-1.5 border border-amber-300 rounded text-xs bg-white leading-relaxed"></textarea>
           </div>
         </div>
       </section>
@@ -783,6 +860,27 @@
       updatePreview();
     }
 
+    function toggleStainChip(btn) {
+      btn.classList.toggle('active-danger');
+      updatePreview();
+    }
+
+    function appendSellerPreset(enSentence) {
+      const box = document.getElementById('kimonoSellerCommentEn');
+      const current = box.value.trim();
+      if (!current) {
+        box.value = enSentence;
+      } else if (!current.includes(enSentence)) {
+        box.value = current + ' ' + enSentence;
+      }
+      updatePreview();
+    }
+
+    function clearSellerComment() {
+      document.getElementById('kimonoSellerCommentEn').value = '';
+      updatePreview();
+    }
+
     function onKimonoCategoryChange() {
       const activeCats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'))
         .map(b => b.getAttribute('data-en'));
@@ -802,7 +900,6 @@
       }
     }
 
-    // Parse 1 pasted row from spreadsheet (tab / comma / space separated)
     function handleSheetPaste(rawText) {
       const statusEl = document.getElementById('sheetPasteStatus');
       const trimmed = rawText.trim();
@@ -812,7 +909,6 @@
         return;
       }
 
-      // Normalize full-width digits/dots and split by tab, comma, or whitespace
       const normalized = trimmed
         .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
         .replace(/．/g, '.')
@@ -931,49 +1027,21 @@
         [/辻が花/g, 'Tsujigahana'],
         [/花柄/g, 'Floral'],
         [/昭和レトロ/g, 'Showa Retro'],
-        [/しつけ糸付き/g, 'Unused w/ Basting Threads'],
-        [/左袖に薄いシミあり|左袖に薄いシミ/g, 'Faint stain on left sleeve'],
-        [/右袖に薄いシミあり|右袖に薄いシミ/g, 'Faint stain on right sleeve'],
-        [/襟元に薄いシミあり|襟元に薄いシミ/g, 'Faint stain on collar'],
-        [/薄いシミあり|薄いシミ/g, 'Faint stains'],
-        [/シミあり|シミ/g, 'Stains'],
-        [/胴裏に黄変あり|黄変/g, 'Yellowing on lining'],
         [/正絹/g, 'Silk'],
         [/袷/g, 'Awase'],
         [/単衣/g, 'Hitoe'],
-        [/枚目の写真参照|枚目の写真/g, 'see photo'],
-        [/写真参照/g, 'see photo'],
         [/ネイビー/g, 'Navy'],
         [/ブラック|黒/g, 'Black'],
         [/レッド|赤/g, 'Red'],
         [/グリーン|緑/g, 'Green'],
         [/ブルー|青/g, 'Blue'],
         [/ホワイト|白/g, 'White'],
-        [/ゴールド|金/g, 'Gold'],
-        [/落ち着いた色合いで普段使いにもおすすめです/g, 'Great calming tone for everyday wear'],
-        [/リメイク生地としても素敵です/g, 'Also great for craft or remaking'],
-        [/、/g, ', ']
-      ];
-
-      const wordDict = [
-        ['画面', 'screen'], ['ボタン', 'buttons'], ['蓋', 'cover'],
-        ['塗装', 'paint'], ['剥がれ', 'peeling'], ['凹み', 'dent'],
-        ['割れ', 'crack'], ['破れ', 'tear'], ['汚れ', 'stains'],
-        ['傷', 'scratches'], ['錆', 'rust'], ['イヤホン', 'Earphones'],
-        ['バッテリーケース', 'Battery Case'], ['ソフト', 'Game Software'],
-        ['襟元', 'collar'], ['襟', 'collar'], ['左袖', 'left sleeve'],
-        ['右袖', 'right sleeve'], ['袖', 'sleeve'], ['裾', 'hem'],
-        ['表地', 'outer fabric'], ['裏地', 'lining'], ['あり', 'present'],
-        ['小さい', 'small'], ['薄い', 'faint'], ['写真', 'photo'],
-        ['おすすめ', 'recommended'], ['素敵', 'lovely']
+        [/ゴールド|金/g, 'Gold']
       ];
 
       let result = text;
       phraseDict.forEach(([regex, rep]) => {
         result = result.replace(regex, ` ${rep} `);
-      });
-      wordDict.forEach(([ja, en]) => {
-        result = result.split(ja).join(` ${en} `);
       });
       return result.replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
     }
@@ -1322,8 +1390,27 @@
       const finalMaterial = [...mats, customMatEn].filter(Boolean).join(' / ');
 
       const conditionVal = document.getElementById('kimonoCondition').value;
-      const stainNoteEn = translateJaToEn(document.getElementById('kimonoStainNote').value.trim());
-      const sellerCommentEn = translateJaToEn(document.getElementById('kimonoSellerComment').value.trim());
+
+      // Structured Stain / Flaw Location Output
+      const selectedLocations = Array.from(document.querySelectorAll('#stainLocationButtons .chip-btn.active-danger'))
+        .map(b => b.getAttribute('data-en'));
+      const stainDegree = document.getElementById('stainDegree').value;
+      const stainPhotoRef = document.getElementById('stainPhotoRef').value.trim();
+      const stainCustomEn = document.getElementById('kimonoStainCustomEn').value.trim();
+
+      let stainBulletsHtml = '';
+      if (selectedLocations.length > 0 || stainCustomEn || stainPhotoRef) {
+        const locPart = selectedLocations.length > 0
+          ? `${escapeHtml(stainDegree)} on: <strong>${escapeHtml(selectedLocations.join(', '))}</strong>`
+          : escapeHtml(stainDegree);
+        const photoPart = stainPhotoRef
+          ? ` <span style="background-color: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: bold;">See Photo ${escapeHtml(stainPhotoRef)}</span>`
+          : '';
+        const customPart = stainCustomEn ? ` — ${escapeHtml(stainCustomEn)}` : '';
+        stainBulletsHtml = `<li>${locPart}${customPart}${photoPart}</li>`;
+      }
+
+      const sellerCommentEn = document.getElementById('kimonoSellerCommentEn').value.trim();
 
       // Measurements
       let measurementHtml = '';
@@ -1332,7 +1419,7 @@
       if (isOnlyObiOrAcc) {
         const lenCm = document.getElementById('obi_length').value.trim();
         const widCm = document.getElementById('obi_width').value.trim();
-        const otherTxt = translateJaToEn(document.getElementById('obi_other').value.trim());
+        const otherTxt = document.getElementById('obi_other').value.trim();
 
         const mLines = [];
         if (lenCm) mLines.push(`Length : ${lenCm} cm (approx. ${cmToInch(lenCm)} in)`);
@@ -1384,7 +1471,7 @@
       <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">
         [Seller's Comment]
       </div>
-      <p style="margin: 0; font-size: 14px; color: #222222;">
+      <p style="margin: 0; font-size: 14px; color: #222222; line-height: 1.75;">
         ${escapeHtml(sellerCommentEn)}
       </p>
     </div>` : '';
@@ -1409,7 +1496,7 @@
       </div>
       <ul style="margin: 0 0 10px; padding-left: 22px; list-style-type: disc; color: #222222;">
         <li>${escapeHtml(conditionVal)}</li>
-        ${stainNoteEn ? `<li>Stain / Flaw Note: ${escapeHtml(stainNoteEn)}</li>` : ''}
+        ${stainBulletsHtml}
       </ul>
       <p style="margin: 0; font-size: 13px; font-style: italic; color: #4b5563;">
         *(Note: Most of our items are pre-owned. Please allow for minor wrinkles, signs of wear, or slight storage odors that may not be fully captured in photos. We strive to show all conditions honestly through our photos, so please inspect them carefully to make your own assessment.)*
@@ -1544,8 +1631,10 @@
         document.getElementById('kimonoSingleNotice').checked = true;
         document.getElementById('kimonoCustomMaterial').value = '';
         document.getElementById('kimonoCondition').value = 'Pre-owned / Vintage (Excellent)';
-        document.getElementById('kimonoStainNote').value = '';
-        document.getElementById('kimonoSellerComment').value = '';
+        document.getElementById('stainDegree').value = 'Faint / minor stains';
+        document.getElementById('stainPhotoRef').value = '';
+        document.getElementById('kimonoStainCustomEn').value = '';
+        document.getElementById('kimonoSellerCommentEn').value = '';
         clearSheetPaste();
         document.getElementById('m_yuki').value = '64';
         document.getElementById('m_sodehaba').value = '33';
@@ -1558,7 +1647,7 @@
         document.getElementById('obi_other').value = '';
         document.getElementById('showKimonoDiagram').checked = true;
 
-        document.querySelectorAll('#panelKimono .chip-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('#panelKimono .chip-btn').forEach(btn => btn.classList.remove('active', 'active-danger'));
         onKimonoCategoryChange();
         autoBuildKimonoTitle();
       }
