@@ -1,43 +1,4 @@
-確かに、今の仕組みはJavaScript内の簡易辞書置換だけなので、「胸の周り」が消えて `hem ,` だけになったり、「しつけ糸付きで状態がよく、中古品とは思えないクオリティ」が途中で切れて `Unused w/ Basting Threads ,` だけになったりして、かなり不自然になっていますね。
 
-原因と改善策を2つに分けて作り直しました。
-
-### 1. 汚れ・シミの位置を「クリック選択＋図解／写真番号連携」で分かりやすく
-
-手打ちで日本語を翻訳させる方式をやめ、**着物の部位ボタン（複数選択OK）＋写真番号入力**に切り替えました。
-
-* **選択できる部位ボタン（押すだけで正確な英語に）**：
-* 襟・襟元 (`Collar / Neckline`)
-* 胸元・身頃上部 (`Chest / Upper body`)
-* 左袖 (`Left sleeve`) / 右袖 (`Right sleeve`) / 両袖 (`Both sleeves`)
-* 裾・下前 (`Hem / Lower skirt`)
-* おくみ・前身頃 (`Front panel`) / 後身頃 (`Back panel`)
-* 胴裏・八掛 (`Inner lining`) / 帯のタレ・手先・胴回り (`Obi front / taiko / lining`)
-
-
-* **出力イメージ（バイヤー画面）**：
-* `Stains / Flaws Location: Hem / Lower skirt, Chest / Upper body (Please check photos for details)` のように、英語として自然な文章で出力されます。
-
-
-* 自由記述で補足したいときも、翻訳で文字が消えるのを防ぐため「英語テキスト確認欄」をすぐ下に用意し、バイヤー画面に出る英語をそのまま確認・編集できるようにしました。
-
-
-
-### 2. 「セラーからのコメント」をワンクリック定型フレーズ＋自由入力（英語確認欄付き）に改善
-
-自由な日本語長文を辞書置換だけで完璧な英語にするのは限界があるため、**よく使う褒め言葉・アピール文をワンクリックで追加できるボタン**を用意し、さらに**出力される英語をその場で確認・編集できる欄**を付けました。
-
-* 例：「しつけ糸付きで状態がよく、中古品とは思えないクオリティ」なら、ワンクリックで
-`Unused with basting threads in great condition — looks almost like new despite being pre-owned.`
-のように自然な英語が挿入されます。
-
-
-
----
-
-### 更新用HTMLコード（`index.html` に上書きしてください）
-
-```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
