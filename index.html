@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -41,8 +42,8 @@
         <button type="button" onclick="setTheme('sakura', this)" title="和モダン・ベージュピンク" class="theme-dot w-5 h-5 rounded-full bg-[#be7c7c] border border-white"></button>
       </div>
 
-      <button type="button" onclick="resetCurrentTab()" class="text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-3 py-1.5 rounded border border-gray-500 transition">
-        🔄 リセット
+      <button type="button" onclick="resetCurrentTab(true)" class="text-xs bg-rose-700 hover:bg-rose-600 text-white px-3 py-1.5 rounded border border-rose-500 font-bold transition">
+        🧹 次の商品へ（全クリア）
       </button>
     </div>
 
@@ -67,9 +68,14 @@
     <!-- ========================================================= -->
     <div id="panelRetro" class="lg:col-span-5 space-y-5">
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
-        <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
-          <span>📦</span> 1. 商品情報（日本語入力OK・空欄は自動除外）
-        </h2>
+        <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+          <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm md:text-base">
+            <span>📦</span> 1. 商品情報（日本語入力OK・空欄は自動除外）
+          </h2>
+          <button type="button" onclick="resetCurrentTab(true)" class="text-[11px] bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded border border-gray-300 font-bold">
+            🧹 全クリア
+          </button>
+        </div>
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1">商品メモ（ブランド・商品名・特徴をまとめて日本語で入力）</label>
           <input type="text" id="productMemo" oninput="autoBuildRetro()"
@@ -130,7 +136,7 @@
             <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Some yellowing or discoloration due to age." onclick="toggleRetroChip(this)">🔸 経年によるヤケ・変色あり</button>
           </div>
           <div class="mt-2.5">
-            <input type="text" id="customAppearance" oninput="updatePreview()" placeholder="追加の外観メモ（日本語OK：例 画面に小傷 / 角スレ / 箱に破れ）"
+            <input type="text" id="customAppearance" oninput="updatePreview()" placeholder="自由記入・追加の外観メモ（日本語OK：例 画面に小傷 / 角スレ / 箱に破れ）"
               class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
           </div>
         </div>
@@ -158,7 +164,7 @@
           <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Everything shown in the photos" onclick="toggleRetroChip(this)">📸 写真に写っているものが全て</button>
         </div>
         <div>
-          <input type="text" id="customIncluded" oninput="updatePreview()" placeholder="その他の付属品（日本語OK：例 イヤホン, バッテリーケース, ソフト2本）"
+          <input type="text" id="customIncluded" oninput="updatePreview()" placeholder="自由記入・その他の付属品（日本語OK：例 イヤホン, バッテリーケース, ソフト2本）"
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
       </section>
@@ -193,13 +199,24 @@
     <!-- ========================================================= -->
     <div id="panelKimono" class="hidden lg:col-span-5 space-y-5">
 
-      <!-- 1. Gender, Category & Type -->
+      <!-- 1. Gender, Category, Type & Free Input -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+        <div class="flex items-center justify-between border-b border-gray-200 pb-2 gap-2">
           <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm md:text-base">
-            <span>👘</span> 1. 対象・カテゴリ ＆ 種類（押すたびオン/オフ）
+            <span>👘</span> 1. 対象・カテゴリ・種類・自由記入
           </h2>
-          <span class="text-[10px] text-gray-500">初期選択なし・選んだ項目だけ出力</span>
+          <button type="button" onclick="resetCurrentTab(true)" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-800 px-2.5 py-1 rounded border border-rose-300 font-bold shrink-0">
+            🧹 次の商品へ（全クリア）
+          </button>
+        </div>
+
+        <!-- Free Text Input right up front for items without buttons like 重ね衿 or 帯留め -->
+        <div class="p-2.5 bg-amber-50/70 border border-amber-300 rounded-lg space-y-1">
+          <label class="block text-xs font-bold text-[#92400e]">✍️ 自由記入欄（ボタンにないアイテム・重ね衿・帯留め・セット等）</label>
+          <input type="text" id="kimonoFreeItem" oninput="autoBuildKimonoTitle(); updatePreview();"
+            placeholder="例：重ね衿 / 帯留め / 足袋 / 着物3点セット / 亀甲文様 / ネイビー花柄"
+            class="w-full px-2.5 py-1.5 bg-white border border-amber-300 rounded text-xs">
+          <p class="text-[10px] text-amber-900">※ボタンがなくてもここに入力するだけでタイトルと `[Category]` に反映されます（日本語→英語自動変換）。</p>
         </div>
 
         <div>
@@ -251,7 +268,7 @@
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Usotsuki Juban" data-desc="Usotsuki Juban (Easy-wear half-juban under-kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">うそつき襦袢</button>
           </div>
           <input type="text" id="kimonoCustomType" oninput="autoBuildKimonoTitle(); updatePreview();"
-            placeholder="追加の種類・柄・カラー（日本語OK：例 亀甲文様 / 辻が花 / ネイビー花柄 / 昭和レトロ）"
+            placeholder="追加の柄・色・特徴（日本語OK：例 亀甲文様 / 辻が花 / ネイビー花柄 / 昭和レトロ）"
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
 
@@ -292,7 +309,7 @@
             <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Silk Blend" onclick="toggleKimonoChip(this)">正絹混 (Silk Blend)</button>
           </div>
           <input type="text" id="kimonoCustomMaterial" oninput="autoBuildKimonoTitle(); updatePreview();"
-            placeholder="素材補足（任意：例 100% Pure Silk / 袷 Awase / 単衣 Hitoe）"
+            placeholder="素材・自由記入（日本語OK：例 100% Pure Silk / 袷 Awase / 単衣 Hitoe / 素材不明）"
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
 
@@ -348,7 +365,7 @@
               <button type="button" onclick="setStainCustomPreset('Minor loose threads in places.')" class="text-[10px] px-2 py-0.5 rounded border border-rose-300 bg-white hover:bg-rose-100 text-rose-900">+ 一部に小さなほつれ</button>
             </div>
             <input type="text" id="kimonoStainCustomEn" oninput="updatePreview()"
-              placeholder="補足メモ（日本語OK：例 鼻緒の部分にややスレあり / 左袖口に小さなシミ）"
+              placeholder="自由記入・補足メモ（日本語OK：例 鼻緒の部分にややスレあり / 左袖口に小さなシミ）"
               class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white">
           </div>
 
@@ -369,198 +386,206 @@
                 class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">🧵 着用・ディスプレイ・リメイクにも</button>
             </div>
             <textarea id="kimonoSellerCommentEn" rows="2" oninput="updatePreview()"
-              placeholder="日本語で入力しても自動で英語に変換されます（例：中古にしては状態が良いです / 目立つ汚れはありません）"
+              placeholder="自由記入（日本語で入力しても自動で英語に変換されます：例 中古にしては状態が良いです / まとめ売りです）"
               class="w-full px-2.5 py-1.5 border border-amber-300 rounded text-xs bg-white leading-relaxed"></textarea>
           </div>
         </div>
       </section>
 
-      <!-- 3. Measurements (Dynamic by Item Category/Type) -->
+      <!-- 3. Measurements (Dynamic + Hide Option for Bulk Lots) -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+        <div class="flex items-center justify-between border-b border-gray-200 pb-2 gap-2">
           <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm md:text-base">
             <span>📏</span> 3. 採寸 (Measurement)
           </h2>
-          <span id="kimonoMeasureModeBadge" class="text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">
+          <span id="kimonoMeasureModeBadge" class="text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold shrink-0">
             着物・羽織（6項目＋図解）
           </span>
         </div>
 
-        <div class="p-2.5 bg-emerald-50/80 border border-emerald-400 rounded-lg space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-emerald-900">📋 シートの1行をそのまま貼付（一括入力・ミス防止）</label>
-            <button type="button" onclick="clearSheetPaste()" class="text-[10px] text-gray-600 hover:text-gray-900 underline">クリア</button>
-          </div>
-          <input type="text" id="sheetPasteInput" oninput="handleSheetPaste(this.value)"
-            placeholder="シートの数値を横1列コピーしてここに貼り付け..."
-            class="w-full px-2.5 py-1.5 bg-white border border-emerald-400 rounded text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <div id="sheetPasteStatus" class="text-[11px] text-emerald-800">
-            ※シート順（①裄丈 → ②そで幅 → ③身丈 → ④そで丈 → ⑤前幅 → ⑥後ろ幅）で自動セットされます。
-          </div>
-        </div>
+        <!-- Hide Measurement Checkbox (e.g., for bulk lots) -->
+        <label class="flex items-center gap-2 p-2.5 rounded-lg border border-amber-300 bg-amber-50/70 text-xs font-bold text-amber-950 cursor-pointer">
+          <input type="checkbox" id="hideMeasurementSection" onchange="toggleHideMeasurement()" class="rounded text-amber-600">
+          <span>🚫 採寸を非表示にする（まとめ売り・サイズ未記載など）</span>
+        </label>
 
-        <!-- A) Robe -->
-        <div id="measureBlock_robe" class="space-y-2.5">
-          <p class="text-[11px] text-gray-500">図の中の <strong>A〜F</strong> と採寸表が連動します（個別の手入力・微調整もOK）。</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#d97706] text-white text-[10px] px-1.5 rounded mr-1">A</span>①裄丈 Center to sleeve end</label>
-              <div class="flex items-center gap-1 mt-1">
-                <input type="number" step="0.5" id="m_yuki" value="64" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
-                <span class="text-xs font-bold text-gray-600">cm</span>
-              </div>
+        <div id="measurementBodyWrapper" class="space-y-3">
+          <div class="p-2.5 bg-emerald-50/80 border border-emerald-400 rounded-lg space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-emerald-900">📋 シートの1行をそのまま貼付（一括入力・ミス防止）</label>
+              <button type="button" onclick="clearSheetPaste()" class="text-[10px] text-gray-600 hover:text-gray-900 underline">クリア</button>
             </div>
-            <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#2563eb] text-white text-[10px] px-1.5 rounded mr-1">B</span>②そで幅 Sleeve Width</label>
-              <div class="flex items-center gap-1 mt-1">
-                <input type="number" step="0.5" id="m_sodehaba" value="33" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
-                <span class="text-xs font-bold text-gray-600">cm</span>
-              </div>
-            </div>
-            <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#dc2626] text-white text-[10px] px-1.5 rounded mr-1">C</span>③身丈 Dress length</label>
-              <div class="flex items-center gap-1 mt-1">
-                <input type="number" step="0.5" id="m_mitake" value="157" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
-                <span class="text-xs font-bold text-gray-600">cm</span>
-              </div>
-            </div>
-            <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#059669] text-white text-[10px] px-1.5 rounded mr-1">D</span>④そで丈 Sleeve Length</label>
-              <div class="flex items-center gap-1 mt-1">
-                <input type="number" step="0.5" id="m_sodetake" value="50" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
-                <span class="text-xs font-bold text-gray-600">cm</span>
-              </div>
-            </div>
-            <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#7c3aed] text-white text-[10px] px-1.5 rounded mr-1">E</span>⑤前幅 Front Panel Width</label>
-              <div class="flex items-center gap-1 mt-1">
-                <input type="number" step="0.5" id="m_maehaba" value="22" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
-                <span class="text-xs font-bold text-gray-600">cm</span>
-              </div>
-            </div>
-            <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
-              <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#0891b2] text-white text-[10px] px-1.5 rounded mr-1">F</span>⑥後ろ幅 Back Panel Width</label>
-              <div class="flex items-center gap-1 mt-1">
-                <input type="number" step="0.5" id="m_ushirohaba" value="28.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
-                <span class="text-xs font-bold text-gray-600">cm</span>
-              </div>
+            <input type="text" id="sheetPasteInput" oninput="handleSheetPaste(this.value)"
+              placeholder="シートの数値を横1列コピーしてここに貼り付け..."
+              class="w-full px-2.5 py-1.5 bg-white border border-emerald-400 rounded text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <div id="sheetPasteStatus" class="text-[11px] text-emerald-800">
+              ※シート順（①裄丈 → ②そで幅 → ③身丈 → ④そで丈 → ⑤前幅 → ⑥後ろ幅）で自動セットされます。
             </div>
           </div>
-          <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-1">
-            <input type="checkbox" id="showKimonoDiagram" checked onchange="updatePreview()" class="rounded text-amber-600">
-            <span>A〜Fラベル付き採寸図解を表示する</span>
-          </label>
-        </div>
 
-        <!-- B) Cord -->
-        <div id="measureBlock_cord" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">羽織紐・帯締めは<strong>長さ (Length)</strong> のみシンプルに表示します。</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">長さ (Length)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="cord_length" placeholder="例: 160 / 18" oninput="updatePreview()" class="w-full px-2.5 py-1.5 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+          <!-- A) Robe -->
+          <div id="measureBlock_robe" class="space-y-2.5">
+            <p class="text-[11px] text-gray-500">図の中の <strong>A〜F</strong> と採寸表が連動します（個別の手入力・微調整もOK）。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
+                <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#d97706] text-white text-[10px] px-1.5 rounded mr-1">A</span>①裄丈 Center to sleeve end</label>
+                <div class="flex items-center gap-1 mt-1">
+                  <input type="number" step="0.5" id="m_yuki" value="64" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
+                <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#2563eb] text-white text-[10px] px-1.5 rounded mr-1">B</span>②そで幅 Sleeve Width</label>
+                <div class="flex items-center gap-1 mt-1">
+                  <input type="number" step="0.5" id="m_sodehaba" value="33" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
+                <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#dc2626] text-white text-[10px] px-1.5 rounded mr-1">C</span>③身丈 Dress length</label>
+                <div class="flex items-center gap-1 mt-1">
+                  <input type="number" step="0.5" id="m_mitake" value="157" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
+                <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#059669] text-white text-[10px] px-1.5 rounded mr-1">D</span>④そで丈 Sleeve Length</label>
+                <div class="flex items-center gap-1 mt-1">
+                  <input type="number" step="0.5" id="m_sodetake" value="50" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
+                <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#7c3aed] text-white text-[10px] px-1.5 rounded mr-1">E</span>⑤前幅 Front Panel Width</label>
+                <div class="flex items-center gap-1 mt-1">
+                  <input type="number" step="0.5" id="m_maehaba" value="22" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
+                <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#0891b2] text-white text-[10px] px-1.5 rounded mr-1">F</span>⑥後ろ幅 Back Panel Width</label>
+                <div class="flex items-center gap-1 mt-1">
+                  <input type="number" step="0.5" id="m_ushirohaba" value="28.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono bg-white">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">房・金具の補足（任意）</label>
-              <select id="cord_note" onchange="updatePreview()" class="w-full px-2.5 py-1.5 border rounded text-xs bg-white">
-                <option value="">指定なし</option>
-                <option value="Total length including fringe / clasps">房・金具を含む全長</option>
-                <option value="Cord length excluding fringe / clasps">房・金具を除いた長さ</option>
-              </select>
-            </div>
+            <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-1">
+              <input type="checkbox" id="showKimonoDiagram" checked onchange="updatePreview()" class="rounded text-amber-600">
+              <span>A〜Fラベル付き採寸図解を表示する</span>
+            </label>
           </div>
-        </div>
 
-        <!-- C) Obi -->
-        <div id="measureBlock_obi" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">帯・反物・ショール・帯揚げなどは<strong>長さ (Length)</strong> と <strong>幅 (Width)</strong> を表示します。</p>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">①長さ (Length)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="obi_length" placeholder="例: 430" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+          <!-- B) Cord -->
+          <div id="measureBlock_cord" class="hidden space-y-2.5">
+            <p class="text-[11px] text-gray-500">羽織紐・帯締めは<strong>長さ (Length)</strong> のみシンプルに表示します。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">長さ (Length)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="cord_length" placeholder="例: 160 / 18" oninput="updatePreview()" class="w-full px-2.5 py-1.5 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">②幅 (Width)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="obi_width" placeholder="例: 31" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">房・金具の補足（任意）</label>
+                <select id="cord_note" onchange="updatePreview()" class="w-full px-2.5 py-1.5 border rounded text-xs bg-white">
+                  <option value="">指定なし</option>
+                  <option value="Total length including fringe / clasps">房・金具を含む全長</option>
+                  <option value="Cord length excluding fringe / clasps">房・金具を除いた長さ</option>
+                </select>
               </div>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">その他サイズメモ（任意）</label>
-            <input type="text" id="obi_other" placeholder="例: Thickness: 1.5 cm" oninput="updatePreview()" class="w-full px-2.5 py-1.5 border rounded text-xs">
-          </div>
-        </div>
 
-        <!-- D) Footwear -->
-        <div id="measureBlock_footwear" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">下駄・草履は<strong>全長・目安サイズ・かかと高さ・つま先高さ・幅</strong>を表示します。</p>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">全長 (Total Length)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="fw_length" placeholder="例: 24" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+          <!-- C) Obi -->
+          <div id="measureBlock_obi" class="hidden space-y-2.5">
+            <p class="text-[11px] text-gray-500">帯・反物・ショール・帯揚げなどは<strong>長さ (Length)</strong> と <strong>幅 (Width)</strong> を表示します。</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">①長さ (Length)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="obi_length" placeholder="例: 430" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">②幅 (Width)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="obi_width" placeholder="例: 31" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">対応目安サイズ (Approx. Size)</label>
-              <input type="text" id="fw_size" placeholder="例: Approx. 23.5–24.5 cm (US 6.5–7.5)" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-xs">
+              <label class="block text-xs font-bold text-gray-700 mb-1">その他サイズメモ（任意）</label>
+              <input type="text" id="obi_other" placeholder="例: Thickness: 1.5 cm" oninput="updatePreview()" class="w-full px-2.5 py-1.5 border rounded text-xs">
             </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">かかと高さ (Heel Height)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="fw_heel" placeholder="例: 4.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+          </div>
+
+          <!-- D) Footwear -->
+          <div id="measureBlock_footwear" class="hidden space-y-2.5">
+            <p class="text-[11px] text-gray-500">下駄・草履は<strong>全長・目安サイズ・かかと高さ・つま先高さ・幅</strong>を表示します。</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">全長 (Total Length)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="fw_length" placeholder="例: 24" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">つま先高さ (Toe Height)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="fw_toe" placeholder="例: 1.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">対応目安サイズ (Approx. Size)</label>
+                <input type="text" id="fw_size" placeholder="例: Approx. 23.5–24.5 cm (US 6.5–7.5)" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-xs">
               </div>
-            </div>
-            <div class="col-span-2">
-              <label class="block text-xs font-bold text-gray-700 mb-1">幅 (Width)</label>
-              <div class="flex items-center gap-1 max-w-[200px]">
-                <input type="number" step="0.5" id="fw_width" placeholder="例: 8.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">かかと高さ (Heel Height)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="fw_heel" placeholder="例: 4.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">つま先高さ (Toe Height)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="fw_toe" placeholder="例: 1.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
+              </div>
+              <div class="col-span-2">
+                <label class="block text-xs font-bold text-gray-700 mb-1">幅 (Width)</label>
+                <div class="flex items-center gap-1 max-w-[200px]">
+                  <input type="number" step="0.5" id="fw_width" placeholder="例: 8.5" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- E) Bag -->
-        <div id="measureBlock_bag" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">和装バッグは<strong>縦・横・マチ</strong>を表示します。</p>
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">縦 (Height)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="bag_h" placeholder="例: 16" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+          <!-- E) Bag -->
+          <div id="measureBlock_bag" class="hidden space-y-2.5">
+            <p class="text-[11px] text-gray-500">和装バッグは<strong>縦・横・マチ</strong>を表示します。</p>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">縦 (Height)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="bag_h" placeholder="例: 16" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">横 (Width)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="bag_w" placeholder="例: 25" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">横 (Width)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="bag_w" placeholder="例: 25" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">マチ (Depth)</label>
-              <div class="flex items-center gap-1">
-                <input type="number" step="0.5" id="bag_d" placeholder="例: 10" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
-                <span class="text-xs font-bold text-gray-600">cm</span>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">マチ (Depth)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" step="0.5" id="bag_d" placeholder="例: 10" oninput="updatePreview()" class="w-full px-2 py-1 border rounded text-sm font-mono">
+                  <span class="text-xs font-bold text-gray-600">cm</span>
+                </div>
               </div>
             </div>
           </div>
@@ -666,6 +691,22 @@
       updatePreview();
     }
 
+    function toggleHideMeasurement() {
+      const hidden = document.getElementById('hideMeasurementSection').checked;
+      const wrapper = document.getElementById('measurementBodyWrapper');
+      const badge = document.getElementById('kimonoMeasureModeBadge');
+      if (hidden) {
+        wrapper.classList.add('hidden');
+        badge.textContent = '非表示（まとめ売り等）';
+        badge.className = 'text-[11px] bg-gray-200 text-gray-700 px-2 py-0.5 rounded font-bold shrink-0';
+      } else {
+        wrapper.classList.remove('hidden');
+        badge.className = 'text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold shrink-0';
+        syncMeasurementMode();
+      }
+      updatePreview();
+    }
+
     function toggleRetroChip(btn) {
       if (btn.getAttribute('data-danger') === 'true') btn.classList.toggle('active-danger');
       else btn.classList.toggle('active');
@@ -713,6 +754,8 @@
     }
 
     function syncMeasurementMode() {
+      if (document.getElementById('hideMeasurementSection').checked) return;
+
       const activeCats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
       const activeTypes = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
 
@@ -840,13 +883,13 @@
     function translateJaToEn(text) {
       if (!text) return '';
       const phraseDict = [
-        // Full sentences / common seller & condition phrases
         [/中古にしては状態が良いです|中古にしては状態がいいです|中古にしては美品です/g, 'In great condition for a pre-owned item.'],
         [/状態が良いです|状態がいいです/g, 'In great condition.'],
         [/目立つ汚れはありません|目立つシミはありません/g, 'No noticeable stains or damage.'],
         [/しつけ糸付き|しつけ糸がついています/g, 'Unused with basting threads attached.'],
         [/着用可能です|着用できます/g, 'Wearable condition.'],
         [/リメイクにもおすすめです|リメイク用にも/g, 'Great for wearing, display, or remaking.'],
+        [/まとめ売り|セット売り|ロット/g, 'Lot Bundle Set'],
         [/鼻緒の部分にややスレあり|鼻緒にややスレあり|鼻緒に少しスレあり/g, 'Slight scuffs and wear on the thongs.'],
         [/鼻緒にスレあり|鼻緒に擦れあり/g, 'Scuffs and wear on the thongs.'],
         [/鼻緒の部分/g, 'the thongs'],
@@ -862,7 +905,7 @@
         [/袖口/g, 'sleeve cuff'],
         [/襟元|襟/g, 'collar'],
         [/裾/g, 'hem'],
-        // Retro & general
+        // Retro
         [/ソニー|sony/gi, 'SONY'],
         [/任天堂|ニンテンドー|nintendo/gi, 'Nintendo'],
         [/パナソニック|panasonic/gi, 'Panasonic'],
@@ -899,6 +942,9 @@
         [/メンズ|男性用/g, "Men's"],
         [/レディース|女性用/g, "Women's"],
         [/ユニセックス|男女兼用/g, 'Unisex'],
+        [/重ね衿|重ね襟/g, 'Kasane-eri Layered Collar'],
+        [/帯留め|帯留/g, 'Obidome Sash Clip'],
+        [/足袋/g, 'Tabi Socks'],
         [/江戸小紋/g, 'Edo Komon'],
         [/小紋/g, 'Komon'],
         [/訪問着/g, 'Homongi'],
@@ -1098,6 +1144,7 @@
       const cats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
       const types = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
       const mats = Array.from(document.querySelectorAll('#kimonoMaterialButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
+      const freeItemEn = translateJaToEn(document.getElementById('kimonoFreeItem').value.trim());
       const customTypeEn = translateJaToEn(document.getElementById('kimonoCustomType').value.trim());
       const customMatEn = translateJaToEn(document.getElementById('kimonoCustomMaterial').value.trim());
 
@@ -1107,7 +1154,7 @@
       const matStr = [...mats, customMatEn].filter(Boolean).slice(0, 2).join(' ');
       if (matStr) parts.push(matStr.toUpperCase());
 
-      const typeStr = [...types, customTypeEn].filter(Boolean).slice(0, 2).join(' ');
+      const typeStr = [...types, freeItemEn, customTypeEn].filter(Boolean).slice(0, 3).join(' ');
       if (typeStr) parts.push(typeStr.toUpperCase());
 
       if (cats.length > 0) parts.push(cats.slice(0, 2).join(' ').toUpperCase());
@@ -1193,15 +1240,16 @@
       const types = typeBtns.map(b => b.getAttribute('data-en'));
       const typeDescs = typeBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
 
+      const freeItemEn = translateJaToEn(document.getElementById('kimonoFreeItem').value.trim());
       const customTypeEn = translateJaToEn(document.getElementById('kimonoCustomType').value.trim());
-      const finalCategoryDisplay = catDescs.join(' / ');
+      const finalCategoryDisplay = [...catDescs, freeItemEn].filter(Boolean).join(' / ');
       const finalTypeDisplay = [...typeDescs, customTypeEn].filter(Boolean).join(' / ');
-      const shortTypeForTitle = [...genders, ...types, customTypeEn, ...cats].filter(Boolean).join(' ') || 'ITEM';
+      const shortTypeForTitle = [...genders, ...types, freeItemEn, customTypeEn, ...cats].filter(Boolean).join(' ') || 'ITEM';
 
       const title = (document.getElementById('kimonoTitle').value.trim() || `JAPANESE VINTAGE ${shortTypeForTitle}`).toUpperCase();
 
       const singleNotice = document.getElementById('kimonoSingleNotice').checked;
-      const singleLabel = cats.length > 0 ? cats[0].toLowerCase() : 'item';
+      const singleLabel = cats.length > 0 ? cats[0].toLowerCase() : (freeItemEn ? freeItemEn.toLowerCase() : 'item');
       const singleNoticeHtml = singleNotice ? `
         <p style="margin: ${genders.length || finalCategoryDisplay || finalTypeDisplay ? '10px' : '0'} 0 0; font-size: 13px; font-style: italic; color: #4b5563;">
           *Please note: This listing is for the ${escapeHtml(singleLabel)} only. Obis (sashes) and other accessories shown in the photos are for coordination examples and are not included.*
@@ -1228,8 +1276,7 @@
       const selectedLocations = Array.from(document.querySelectorAll('#stainLocationButtons .chip-btn.active-danger')).map(b => b.getAttribute('data-en'));
       const stainDegree = document.getElementById('stainDegree').value;
       const stainPhotoRef = document.getElementById('stainPhotoRef').value.trim();
-      const stainCustomRaw = document.getElementById('kimonoStainCustomEn').value.trim();
-      const stainCustomEn = translateJaToEn(stainCustomRaw);
+      const stainCustomEn = translateJaToEn(document.getElementById('kimonoStainCustomEn').value.trim());
 
       let stainBulletsHtml = '';
       if (selectedLocations.length > 0 || stainCustomEn || stainPhotoRef) {
@@ -1245,68 +1292,79 @@
         stainBulletsHtml = `<li>${locPart}${customPart}${photoPart}</li>`;
       }
 
-      const sellerCommentRaw = document.getElementById('kimonoSellerCommentEn').value.trim();
-      const sellerCommentEn = translateJaToEn(sellerCommentRaw);
+      const sellerCommentEn = translateJaToEn(document.getElementById('kimonoSellerCommentEn').value.trim());
 
-      let measurementHtml = '';
-      if (activeMeasureType === 'cord') {
-        const lenVal = document.getElementById('cord_length').value.trim();
-        const noteVal = document.getElementById('cord_note').value;
-        const rows = lenVal ? [{ labelHtml: escapeHtml('Length'), valueHtml: `${escapeHtml(lenVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenVal)} in)</span>` }] : [];
-        measurementHtml = `${buildMeasurementTableHtml(rows)}${noteVal ? `<p style="margin: 8px 0 0; font-size: 12px; color: #4b5563;">* ${escapeHtml(noteVal)}</p>` : ''}`;
-      } else if (activeMeasureType === 'obi') {
-        const lenCm = document.getElementById('obi_length').value.trim();
-        const widCm = document.getElementById('obi_width').value.trim();
-        const otherTxt = translateJaToEn(document.getElementById('obi_other').value.trim());
-        const rows = [];
-        if (lenCm) rows.push({ labelHtml: escapeHtml('Length'), valueHtml: `${escapeHtml(lenCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenCm)} in)</span>` });
-        if (widCm) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(widCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(widCm)} in)</span>` });
-        if (otherTxt) rows.push({ labelHtml: escapeHtml('Note'), valueHtml: escapeHtml(otherTxt) });
-        measurementHtml = buildMeasurementTableHtml(rows);
-      } else if (activeMeasureType === 'footwear') {
-        const fwLen = document.getElementById('fw_length').value.trim();
-        const fwSize = document.getElementById('fw_size').value.trim();
-        const fwHeel = document.getElementById('fw_heel').value.trim();
-        const fwToe = document.getElementById('fw_toe').value.trim();
-        const fwWid = document.getElementById('fw_width').value.trim();
-        const rows = [];
-        if (fwLen) rows.push({ labelHtml: escapeHtml('Total Length'), valueHtml: `${escapeHtml(fwLen)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwLen)} in)</span>` });
-        if (fwSize) rows.push({ labelHtml: escapeHtml('Approx. Size'), valueHtml: escapeHtml(fwSize) });
-        if (fwHeel) rows.push({ labelHtml: escapeHtml('Heel Height'), valueHtml: `${escapeHtml(fwHeel)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwHeel)} in)</span>` });
-        if (fwToe) rows.push({ labelHtml: escapeHtml('Toe Height'), valueHtml: `${escapeHtml(fwToe)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwToe)} in)</span>` });
-        if (fwWid) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(fwWid)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwWid)} in)</span>` });
-        measurementHtml = buildMeasurementTableHtml(rows);
-      } else if (activeMeasureType === 'bag') {
-        const hVal = document.getElementById('bag_h').value.trim();
-        const wVal = document.getElementById('bag_w').value.trim();
-        const dVal = document.getElementById('bag_d').value.trim();
-        const rows = [];
-        if (hVal) rows.push({ labelHtml: escapeHtml('Height'), valueHtml: `${escapeHtml(hVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(hVal)} in)</span>` });
-        if (wVal) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(wVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(wVal)} in)</span>` });
-        if (dVal) rows.push({ labelHtml: escapeHtml('Depth'), valueHtml: `${escapeHtml(dVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(dVal)} in)</span>` });
-        measurementHtml = buildMeasurementTableHtml(rows);
-      } else {
-        const showDiagram = document.getElementById('showKimonoDiagram').checked;
-        const isHaori = cats.includes('Haori') && !cats.includes('Kimono');
-        const rowsData = [
-          { code: 'A', color: '#d97706', label: 'Center to the end of sleeve', val: document.getElementById('m_yuki').value.trim() },
-          { code: 'B', color: '#2563eb', label: 'Sleeve Width', val: document.getElementById('m_sodehaba').value.trim() },
-          { code: 'C', color: '#dc2626', label: 'Dress length', val: document.getElementById('m_mitake').value.trim() },
-          { code: 'D', color: '#059669', label: 'Sleeve Length', val: document.getElementById('m_sodetake').value.trim() },
-          { code: 'E', color: '#7c3aed', label: 'Front Panel Width', val: document.getElementById('m_maehaba').value.trim() },
-          { code: 'F', color: '#0891b2', label: 'Back Panel Width', val: document.getElementById('m_ushirohaba').value.trim() }
-        ].filter(r => r.val !== '');
+      const hideMeasurement = document.getElementById('hideMeasurementSection').checked;
+      let measurementSectionHtml = '';
 
-        const tableItems = rowsData.map(r => ({
-          labelHtml: `${showDiagram ? `<span style="display: inline-block; width: 19px; height: 19px; line-height: 19px; text-align: center; border-radius: 50%; background-color: ${r.color}; color: #ffffff; font-size: 11px; font-weight: bold; margin-right: 7px;">${r.code}</span>` : ''}${escapeHtml(r.label)}`,
-          valueHtml: `${escapeHtml(r.val)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(r.val)} in)</span>`
-        }));
+      if (!hideMeasurement) {
+        let measurementHtml = '';
+        if (activeMeasureType === 'cord') {
+          const lenVal = document.getElementById('cord_length').value.trim();
+          const noteVal = document.getElementById('cord_note').value;
+          const rows = lenVal ? [{ labelHtml: escapeHtml('Length'), valueHtml: `${escapeHtml(lenVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenVal)} in)</span>` }] : [];
+          measurementHtml = `${buildMeasurementTableHtml(rows)}${noteVal ? `<p style="margin: 8px 0 0; font-size: 12px; color: #4b5563;">* ${escapeHtml(noteVal)}</p>` : ''}`;
+        } else if (activeMeasureType === 'obi') {
+          const lenCm = document.getElementById('obi_length').value.trim();
+          const widCm = document.getElementById('obi_width').value.trim();
+          const otherTxt = translateJaToEn(document.getElementById('obi_other').value.trim());
+          const rows = [];
+          if (lenCm) rows.push({ labelHtml: escapeHtml('Length'), valueHtml: `${escapeHtml(lenCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenCm)} in)</span>` });
+          if (widCm) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(widCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(widCm)} in)</span>` });
+          if (otherTxt) rows.push({ labelHtml: escapeHtml('Note'), valueHtml: escapeHtml(otherTxt) });
+          measurementHtml = buildMeasurementTableHtml(rows);
+        } else if (activeMeasureType === 'footwear') {
+          const fwLen = document.getElementById('fw_length').value.trim();
+          const fwSize = document.getElementById('fw_size').value.trim();
+          const fwHeel = document.getElementById('fw_heel').value.trim();
+          const fwToe = document.getElementById('fw_toe').value.trim();
+          const fwWid = document.getElementById('fw_width').value.trim();
+          const rows = [];
+          if (fwLen) rows.push({ labelHtml: escapeHtml('Total Length'), valueHtml: `${escapeHtml(fwLen)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwLen)} in)</span>` });
+          if (fwSize) rows.push({ labelHtml: escapeHtml('Approx. Size'), valueHtml: escapeHtml(fwSize) });
+          if (fwHeel) rows.push({ labelHtml: escapeHtml('Heel Height'), valueHtml: `${escapeHtml(fwHeel)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwHeel)} in)</span>` });
+          if (fwToe) rows.push({ labelHtml: escapeHtml('Toe Height'), valueHtml: `${escapeHtml(fwToe)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwToe)} in)</span>` });
+          if (fwWid) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(fwWid)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwWid)} in)</span>` });
+          measurementHtml = buildMeasurementTableHtml(rows);
+        } else if (activeMeasureType === 'bag') {
+          const hVal = document.getElementById('bag_h').value.trim();
+          const wVal = document.getElementById('bag_w').value.trim();
+          const dVal = document.getElementById('bag_d').value.trim();
+          const rows = [];
+          if (hVal) rows.push({ labelHtml: escapeHtml('Height'), valueHtml: `${escapeHtml(hVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(hVal)} in)</span>` });
+          if (wVal) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(wVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(wVal)} in)</span>` });
+          if (dVal) rows.push({ labelHtml: escapeHtml('Depth'), valueHtml: `${escapeHtml(dVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(dVal)} in)</span>` });
+          measurementHtml = buildMeasurementTableHtml(rows);
+        } else {
+          const showDiagram = document.getElementById('showKimonoDiagram').checked;
+          const isHaori = cats.includes('Haori') && !cats.includes('Kimono');
+          const rowsData = [
+            { code: 'A', color: '#d97706', label: 'Center to the end of sleeve', val: document.getElementById('m_yuki').value.trim() },
+            { code: 'B', color: '#2563eb', label: 'Sleeve Width', val: document.getElementById('m_sodehaba').value.trim() },
+            { code: 'C', color: '#dc2626', label: 'Dress length', val: document.getElementById('m_mitake').value.trim() },
+            { code: 'D', color: '#059669', label: 'Sleeve Length', val: document.getElementById('m_sodetake').value.trim() },
+            { code: 'E', color: '#7c3aed', label: 'Front Panel Width', val: document.getElementById('m_maehaba').value.trim() },
+            { code: 'F', color: '#0891b2', label: 'Back Panel Width', val: document.getElementById('m_ushirohaba').value.trim() }
+          ].filter(r => r.val !== '');
 
-        measurementHtml = `
-        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center;">
-          ${showDiagram ? getClearLabeledDiagram(isHaori) : ''}
-          <div style="flex: 1 1 320px; min-width: 260px;">${buildMeasurementTableHtml(tableItems)}</div>
-        </div>`;
+          const tableItems = rowsData.map(r => ({
+            labelHtml: `${showDiagram ? `<span style="display: inline-block; width: 19px; height: 19px; line-height: 19px; text-align: center; border-radius: 50%; background-color: ${r.color}; color: #ffffff; font-size: 11px; font-weight: bold; margin-right: 7px;">${r.code}</span>` : ''}${escapeHtml(r.label)}`,
+            valueHtml: `${escapeHtml(r.val)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(r.val)} in)</span>`
+          }));
+
+          measurementHtml = `
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center;">
+            ${showDiagram ? getClearLabeledDiagram(isHaori) : ''}
+            <div style="flex: 1 1 320px; min-width: 260px;">${buildMeasurementTableHtml(tableItems)}</div>
+          </div>`;
+        }
+
+        measurementSectionHtml = `
+    <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 12px;">[Measurement]</div>
+      ${measurementHtml}
+      <p style="margin: 10px 0 0; font-size: 13px; font-style: italic; color: #4b5563;">*(Please note: All measurements are taken by hand, so slight variations of a few centimeters may occur.)*</p>
+    </div>`;
       }
 
       const sellerCommentHtml = sellerCommentEn ? `
@@ -1329,12 +1387,7 @@
         ${stainBulletsHtml}
       </ul>
       <p style="margin: 0; font-size: 13px; font-style: italic; color: #4b5563;">*(Note: Most of our items are pre-owned. Please allow for minor wrinkles, signs of wear, or slight storage odors that may not be fully captured in photos. We strive to show all conditions honestly through our photos, so please inspect them carefully to make your own assessment.)*</p>
-    </div>
-    <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 12px;">[Measurement]</div>
-      ${measurementHtml}
-      <p style="margin: 10px 0 0; font-size: 13px; font-style: italic; color: #4b5563;">*(Please note: All measurements are taken by hand, so slight variations of a few centimeters may occur.)*</p>
-    </div>
+    </div>${measurementSectionHtml}
     <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
       <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">[Material]</div>
       <ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #222222;">
@@ -1404,7 +1457,7 @@
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
-    function resetCurrentTab() {
+    function resetCurrentTab(showNotice = false) {
       if (currentMode === 'retro') {
         document.getElementById('productMemo').value = '';
         document.getElementById('modelNumber').value = '';
@@ -1423,6 +1476,7 @@
         document.querySelectorAll('#includedButtons .chip-btn')[5].classList.add('active');
         updateRetroTitleStats();
       } else {
+        document.getElementById('kimonoFreeItem').value = '';
         document.getElementById('kimonoCustomType').value = '';
         document.getElementById('kimonoTitle').value = '';
         document.getElementById('kimonoSingleNotice').checked = true;
@@ -1432,13 +1486,15 @@
         document.getElementById('stainPhotoRef').value = '';
         document.getElementById('kimonoStainCustomEn').value = '';
         document.getElementById('kimonoSellerCommentEn').value = '';
+        document.getElementById('hideMeasurementSection').checked = false;
+        document.getElementById('measurementBodyWrapper').classList.remove('hidden');
         document.getElementById('sheetPasteInput').value = '';
-        document.getElementById('m_yuki').value = '64';
-        document.getElementById('m_sodehaba').value = '33';
-        document.getElementById('m_mitake').value = '157';
-        document.getElementById('m_sodetake').value = '50';
-        document.getElementById('m_maehaba').value = '22';
-        document.getElementById('m_ushirohaba').value = '28.5';
+        document.getElementById('m_yuki').value = '';
+        document.getElementById('m_sodehaba').value = '';
+        document.getElementById('m_mitake').value = '';
+        document.getElementById('m_sodetake').value = '';
+        document.getElementById('m_maehaba').value = '';
+        document.getElementById('m_ushirohaba').value = '';
         document.getElementById('cord_length').value = '';
         document.getElementById('cord_note').value = '';
         document.getElementById('obi_length').value = '';
@@ -1458,7 +1514,7 @@
         autoBuildKimonoTitle();
       }
       updatePreview();
-      showToast('🔄 現在のタブをリセットしました');
+      if (showNotice) showToast('🧹 次の商品用に全項目をクリアしました！');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
