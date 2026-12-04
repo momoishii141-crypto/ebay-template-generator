@@ -7,44 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background-color: #f4f1ea;
-      color: #2b2623;
-    }
-    .retro-font {
-      font-family: 'DotGothic16', sans-serif;
-    }
-    .chip-btn {
-      transition: all 0.15s ease;
-      user-select: none;
-    }
-    .chip-btn.active {
-      background-color: #d97706;
-      color: #ffffff;
-      border-color: #b45309;
-      font-weight: 700;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-    }
-    .chip-btn.active-danger {
-      background-color: #dc2626;
-      color: #ffffff;
-      border-color: #991b1b;
-      font-weight: 700;
-    }
-    .tab-btn.active {
-      background-color: #ffffff;
-      color: #1f2937;
-      border-bottom: 4px solid #d97706;
-      font-weight: 700;
-    }
-    .theme-dot {
-      transition: transform 0.15s ease;
-    }
-    .theme-dot.selected {
-      transform: scale(1.2);
-      box-shadow: 0 0 0 2px #1f2937, 0 0 0 4px #ffffff;
-    }
+    body { font-family: 'Noto Sans JP', sans-serif; background-color: #f4f1ea; color: #2b2623; }
+    .retro-font { font-family: 'DotGothic16', sans-serif; }
+    .chip-btn { transition: all 0.15s ease; user-select: none; }
+    .chip-btn.active { background-color: #d97706; color: #ffffff; border-color: #b45309; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+    .chip-btn.active-danger { background-color: #dc2626; color: #ffffff; border-color: #991b1b; font-weight: 700; }
+    .tab-btn.active { background-color: #ffffff; color: #1f2937; border-bottom: 4px solid #d97706; font-weight: 700; }
+    .theme-dot { transition: transform 0.15s ease; }
+    .theme-dot.selected { transform: scale(1.2); box-shadow: 0 0 0 2px #1f2937, 0 0 0 4px #ffffff; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -96,22 +66,16 @@
     <!-- LEFT COLUMN: MODE 1 (RETRO / USED ITEMS)                  -->
     <!-- ========================================================= -->
     <div id="panelRetro" class="lg:col-span-5 space-y-5">
-
-      <!-- 1. Product Info -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
           <span>📦</span> 1. 商品情報（日本語入力OK・空欄は自動除外）
         </h2>
-
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">
-            商品メモ（ブランド・商品名・特徴をまとめて日本語で入力）
-          </label>
+          <label class="block text-xs font-bold text-gray-700 mb-1">商品メモ（ブランド・商品名・特徴をまとめて日本語で入力）</label>
           <input type="text" id="productMemo" oninput="autoBuildRetro()"
             placeholder="例：ソニー ウォークマン カセットプレーヤー 箱付き 1980年代"
             class="w-full px-3 py-2 bg-amber-50/40 border border-amber-400 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]">
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-gray-600 mb-1">品番 / 型番 (Model / MPN)</label>
@@ -126,12 +90,10 @@
         </div>
       </section>
 
-      <!-- 2. Condition Grade -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
           <span>💎</span> 2. コンディション
         </h2>
-
         <select id="conditionGrade" onchange="autoBuildRetro()"
           class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-amber-50/60 font-bold text-gray-800">
           <option value="New">【New】 新品（未使用・未開封）</option>
@@ -148,132 +110,75 @@
           <option value="For parts">【For parts】 部品取り品・ジャンク品</option>
           <option value="Junk">【Junk】 ジャンク品（動作不可・要修理）</option>
         </select>
-
         <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-1">
           <input type="checkbox" id="includeGradeGuide" checked onchange="updatePreview()" class="rounded text-amber-600">
           <span>海外バイヤー向けの「Condition Grade 早見表」をHTMLに含める</span>
         </label>
       </section>
 
-      <!-- 3. Appearance & Functional -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-4">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
           <span>🔍</span> 3. 外観・動作（ボタンを押してオン/オフ）
         </h2>
-
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-2">外観 (APPEARANCE)</label>
           <div class="flex flex-wrap gap-2" id="appearanceButtons">
-            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Please check photos for details." onclick="toggleRetroChip(this)">
-              📷 写真を確認してください
-            </button>
-            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Clean condition with minimal signs of age." onclick="toggleRetroChip(this)">
-              ✨ 年式のわりに綺麗
-            </button>
-            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-en="There are some scuffs and scratches from normal use." onclick="toggleRetroChip(this)">
-              🔸 通常使用のスレ・小傷あり
-            </button>
-            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-danger="true" data-en="There is some damage to the cable." onclick="toggleRetroChip(this)">
-              ⚠️ ケーブルにダメージあり
-            </button>
-            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Some yellowing or discoloration due to age." onclick="toggleRetroChip(this)">
-              🔸 経年によるヤケ・変色あり
-            </button>
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Please check photos for details." onclick="toggleRetroChip(this)">📷 写真を確認してください</button>
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Clean condition with minimal signs of age." onclick="toggleRetroChip(this)">✨ 年式のわりに綺麗</button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="There are some scuffs and scratches from normal use." onclick="toggleRetroChip(this)">🔸 通常使用のスレ・小傷あり</button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-danger="true" data-en="There is some damage to the cable." onclick="toggleRetroChip(this)">⚠️ ケーブルにダメージあり</button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Some yellowing or discoloration due to age." onclick="toggleRetroChip(this)">🔸 経年によるヤケ・変色あり</button>
           </div>
           <div class="mt-2.5">
             <input type="text" id="customAppearance" oninput="updatePreview()" placeholder="追加の外観メモ（日本語OK：例 画面に小傷 / 角スレ / 箱に破れ）"
               class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
           </div>
         </div>
-
         <div class="pt-3 border-t border-gray-100">
           <label class="block text-xs font-bold text-gray-600 mb-2">動作確認 (FUNCTIONAL)</label>
           <div class="flex flex-wrap gap-2" id="functionalButtons">
-            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-en="It works properly." onclick="toggleRetroChip(this)">
-              ✅ 正常に動作します
-            </button>
-            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Please check the gallery video for operation details." onclick="toggleRetroChip(this)">
-              🎬 ギャラリー動画で動作を確認
-            </button>
-            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Power on confirmed, but detailed operation is untested." onclick="toggleRetroChip(this)">
-              🔌 通電のみ確認・詳細未確認
-            </button>
-            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-              data-danger="true" data-en="Sold as-is / For parts or repair." onclick="toggleRetroChip(this)">
-              🛠️ 現状渡し・ジャンク/修理用
-            </button>
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="It works properly." onclick="toggleRetroChip(this)">✅ 正常に動作します</button>
+            <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Please check the gallery video for operation details." onclick="toggleRetroChip(this)">🎬 ギャラリー動画で動作を確認</button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Power on confirmed, but detailed operation is untested." onclick="toggleRetroChip(this)">🔌 通電のみ確認・詳細未確認</button>
+            <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-danger="true" data-en="Sold as-is / For parts or repair." onclick="toggleRetroChip(this)">🛠️ 現状渡し・ジャンク/修理用</button>
           </div>
         </div>
       </section>
 
-      <!-- 4. Included Items -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2 text-sm md:text-base">
           <span>🎁</span> 4. 付属品（英語の箇条書きで出力されます）
         </h2>
-
         <div class="flex flex-wrap gap-2" id="includedButtons">
-          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-            data-en="Original Box" onclick="toggleRetroChip(this)">
-            📦 元箱 (Box)
-          </button>
-          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-            data-en="Case / Pouch" onclick="toggleRetroChip(this)">
-            👝 ケース / ポーチ
-          </button>
-          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-            data-en="Instructions (Japanese)" onclick="toggleRetroChip(this)">
-            📖 説明書（日本語）
-          </button>
-          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-            data-en="AC Adapter / Cable" onclick="toggleRetroChip(this)">
-            🔌 ACアダプタ / ケーブル
-          </button>
-          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-            data-en="Controller" onclick="toggleRetroChip(this)">
-            🎮 コントローラー
-          </button>
-          <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100"
-            data-en="Everything shown in the photos" onclick="toggleRetroChip(this)">
-            📸 写真に写っているものが全て
-          </button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Original Box" onclick="toggleRetroChip(this)">📦 元箱 (Box)</button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Case / Pouch" onclick="toggleRetroChip(this)">👝 ケース / ポーチ</button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Instructions (Japanese)" onclick="toggleRetroChip(this)">📖 説明書（日本語）</button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="AC Adapter / Cable" onclick="toggleRetroChip(this)">🔌 ACアダプタ / ケーブル</button>
+          <button type="button" class="chip-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Controller" onclick="toggleRetroChip(this)">🎮 コントローラー</button>
+          <button type="button" class="chip-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-gray-100" data-en="Everything shown in the photos" onclick="toggleRetroChip(this)">📸 写真に写っているものが全て</button>
         </div>
-
         <div>
           <input type="text" id="customIncluded" oninput="updatePreview()" placeholder="その他の付属品（日本語OK：例 イヤホン, バッテリーケース, ソフト2本）"
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
       </section>
 
-      <!-- 5. Title & Overview -->
       <section class="bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] border-2 border-[#d97706] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-[#92400e] flex items-center gap-1.5 text-sm md:text-base">
-            <span>✨</span> 5. 英語タイトル＆紹介文（直接編集OK）
+            <span>✨</span> 5. 英語タイトル＆紹介文（大文字自動生成）
           </h2>
           <span id="retroCharCount" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">0 / 80文字</span>
         </div>
-
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-bold text-[#78350f]">eBay出品タイトル（80文字以内）</label>
-            <button type="button" onclick="copyById('retroTitle', '英語タイトル')" class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-2.5 py-0.5 rounded font-bold transition">
-              📋 タイトルコピー
-            </button>
+            <label class="text-xs font-bold text-[#78350f]">eBay出品タイトル（80文字以内・大文字）</label>
+            <button type="button" onclick="copyById('retroTitle', '英語タイトル')" class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-2.5 py-0.5 rounded font-bold transition">📋 タイトルコピー</button>
           </div>
           <textarea id="retroTitle" rows="2" oninput="updateRetroTitleStats(); updatePreview();"
-            placeholder="上に商品メモを入れると自動で英語タイトルが入ります..."
-            class="w-full px-3 py-2 bg-white border border-amber-400 rounded-lg text-sm font-medium focus:outline-none"></textarea>
+            placeholder="上に商品メモを入れると自動で大文字の英語タイトルが入ります..."
+            class="w-full px-3 py-2 bg-white border border-amber-400 rounded-lg text-sm font-medium uppercase focus:outline-none"></textarea>
         </div>
-
         <div>
           <label class="block text-xs font-bold text-[#78350f] mb-1">商品説明（OVERVIEW）</label>
           <textarea id="retroOverview" rows="2" oninput="updatePreview()"
@@ -288,102 +193,79 @@
     <!-- ========================================================= -->
     <div id="panelKimono" class="hidden lg:col-span-5 space-y-5">
 
-      <!-- 1. Category & Type -->
+      <!-- 1. Gender, Category & Type -->
       <section class="bg-white border border-[#dcd4c6] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between border-b border-gray-200 pb-2">
           <h2 class="font-bold text-gray-800 flex items-center gap-2 text-sm md:text-base">
-            <span>👘</span> 1. カテゴリ ＆ 種類（押すたびオン/オフ）
+            <span>👘</span> 1. 対象・カテゴリ ＆ 種類（押すたびオン/オフ）
           </h2>
           <span class="text-[10px] text-gray-500">初期選択なし・選んだ項目だけ出力</span>
         </div>
 
         <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1.5">対象 (Gender / Target)</label>
+          <div class="flex flex-wrap gap-1.5" id="kimonoGenderButtons">
+            <button type="button" class="chip-btn text-xs px-3 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Men's" onclick="toggleGenderChip(this)">👨 メンズ (Men's)</button>
+            <button type="button" class="chip-btn text-xs px-3 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Women's" onclick="toggleGenderChip(this)">👩 レディース (Women's)</button>
+            <button type="button" class="chip-btn text-xs px-3 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Unisex" onclick="toggleGenderChip(this)">🧑 ユニセックス (Unisex)</button>
+          </div>
+        </div>
+
+        <div>
           <label class="block text-xs font-bold text-gray-600 mb-1.5">カテゴリ (Category)</label>
           <div class="flex flex-wrap gap-1.5" id="kimonoCategoryButtons">
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Kimono" data-desc="Kimono (Traditional Japanese full-length robe)" onclick="toggleKimonoChip(this); syncMeasurementMode();">着物 (Kimono)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Haori" data-desc="Haori (Traditional Japanese kimono jacket / coat)" onclick="toggleKimonoChip(this); syncMeasurementMode();">羽織 (Haori)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Nagajuban" data-desc="Nagajuban (Traditional Japanese kimono under-robe)" onclick="toggleKimonoChip(this); syncMeasurementMode();">長襦袢 (Nagajuban)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Yukata" data-desc="Yukata (Casual Japanese summer cotton kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">浴衣 (Yukata)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Obi" data-desc="Obi (Traditional Japanese kimono sash)" onclick="toggleKimonoChip(this); syncMeasurementMode();">帯 (Obi)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Set" data-desc="Kimono / Accessories Set" onclick="toggleKimonoChip(this); syncMeasurementMode();">セット (Set)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tanmono" data-desc="Tanmono (Unsewn traditional Japanese fabric bolt)" onclick="toggleKimonoChip(this); syncMeasurementMode();">反物 (Tanmono)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Shawl" data-desc="Shawl / Stole for Japanese Kimono" onclick="toggleKimonoChip(this); syncMeasurementMode();">ショール (Shawl)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Zori / Geta" data-desc="Zori / Geta (Traditional Japanese sandals / footwear)" onclick="toggleKimonoChip(this); syncMeasurementMode();">下駄・草履</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Japanese Bag" data-desc="Traditional Japanese Kimono Handbag" onclick="toggleKimonoChip(this); syncMeasurementMode();">和装バッグ</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Kimono" data-desc="Kimono (Traditional Japanese full-length robe)" onclick="toggleKimonoChip(this); syncMeasurementMode();">着物 (Kimono)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Haori" data-desc="Haori (Traditional Japanese kimono jacket / coat)" onclick="toggleKimonoChip(this); syncMeasurementMode();">羽織 (Haori)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Nagajuban" data-desc="Nagajuban (Traditional Japanese kimono under-robe)" onclick="toggleKimonoChip(this); syncMeasurementMode();">長襦袢 (Nagajuban)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Yukata" data-desc="Yukata (Casual Japanese summer cotton kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">浴衣 (Yukata)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Obi" data-desc="Obi (Traditional Japanese kimono sash)" onclick="toggleKimonoChip(this); syncMeasurementMode();">帯 (Obi)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Set" data-desc="Kimono / Accessories Set" onclick="toggleKimonoChip(this); syncMeasurementMode();">セット (Set)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Tanmono" data-desc="Tanmono (Unsewn traditional Japanese fabric bolt)" onclick="toggleKimonoChip(this); syncMeasurementMode();">反物 (Tanmono)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Shawl" data-desc="Shawl / Stole for Japanese Kimono" onclick="toggleKimonoChip(this); syncMeasurementMode();">ショール (Shawl)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Zori / Geta" data-desc="Zori / Geta (Traditional Japanese sandals / footwear)" onclick="toggleKimonoChip(this); syncMeasurementMode();">下駄・草履</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Japanese Bag" data-desc="Traditional Japanese Kimono Handbag" onclick="toggleKimonoChip(this); syncMeasurementMode();">和装バッグ</button>
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1.5">種類・織り・和装小物 (Type / Style)</label>
           <div class="flex flex-wrap gap-1.5 mb-2" id="kimonoTypeButtons">
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Komon" data-desc="Komon (Casual kimono with fine repeating patterns)" onclick="toggleKimonoChip(this); syncMeasurementMode();">小紋 (Komon)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Homongi" data-desc="Homongi (Semi-formal kimono with continuous patterns across seams)" onclick="toggleKimonoChip(this); syncMeasurementMode();">訪問着 (Homongi)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tomesode" data-desc="Tomesode (Formal kimono with family crest and hem design)" onclick="toggleKimonoChip(this); syncMeasurementMode();">留袖 (Tomesode)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tsukesage" data-desc="Tsukesage (Semi-formal kimono with upward-facing patterns)" onclick="toggleKimonoChip(this); syncMeasurementMode();">付下げ (Tsukesage)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Iromuji" data-desc="Iromuji (Solid-colored kimono without patterns)" onclick="toggleKimonoChip(this); syncMeasurementMode();">色無地 (Iromuji)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Furisode" data-desc="Furisode (Formal long-sleeved kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">振袖 (Furisode)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Tsumugi" data-desc="Tsumugi (Traditional pongee weave kimono, casual & textured)" onclick="toggleKimonoChip(this); syncMeasurementMode();">紬 (Tsumugi)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Oshima Tsumugi" data-desc="Oshima Tsumugi (Renowned hand-woven pongee silk from Amami Oshima)" onclick="toggleKimonoChip(this); syncMeasurementMode();">大島紬</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Yuki Tsumugi" data-desc="Yuki Tsumugi (Traditional hand-spun silk pongee)" onclick="toggleKimonoChip(this); syncMeasurementMode();">結城紬</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Edo Komon" data-desc="Edo Komon (Fine micro-patterned traditional kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">江戸小紋</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Fukuro Obi" data-desc="Fukuro Obi (Formal double-woven kimono sash)" onclick="toggleKimonoChip(this); syncMeasurementMode();">袋帯</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Nagoya Obi" data-desc="Nagoya Obi (Everyday / semi-formal kimono sash)" onclick="toggleKimonoChip(this); syncMeasurementMode();">名古屋帯</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Hanhaba Obi" data-desc="Hanhaba Obi (Half-width casual sash for Kimono / Yukata)" onclick="toggleKimonoChip(this); syncMeasurementMode();">半幅帯</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Heko Obi" data-desc="Heko Obi (Soft casual sash for Yukata / Kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">兵児帯</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Obiage" data-desc="Obiage (Silk sash bustle scarf)" onclick="toggleKimonoChip(this); syncMeasurementMode();">帯揚げ</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Obijime" data-desc="Obijime (Braided decorative sash cord)" onclick="toggleKimonoChip(this); syncMeasurementMode();">帯締め</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Haori Himo" data-desc="Haori Himo (Decorative cord clasp for Haori jacket)" onclick="toggleKimonoChip(this); syncMeasurementMode();">羽織紐</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Haneri" data-desc="Haneri (Decorative replaceable collar cover)" onclick="toggleKimonoChip(this); syncMeasurementMode();">半衿</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Usotsuki Juban" data-desc="Usotsuki Juban (Easy-wear half-juban under-kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">うそつき襦袢</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Komon" data-desc="Komon (Casual kimono with fine repeating patterns)" onclick="toggleKimonoChip(this); syncMeasurementMode();">小紋 (Komon)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Homongi" data-desc="Homongi (Semi-formal kimono with continuous patterns across seams)" onclick="toggleKimonoChip(this); syncMeasurementMode();">訪問着 (Homongi)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Tomesode" data-desc="Tomesode (Formal kimono with family crest and hem design)" onclick="toggleKimonoChip(this); syncMeasurementMode();">留袖 (Tomesode)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Tsukesage" data-desc="Tsukesage (Semi-formal kimono with upward-facing patterns)" onclick="toggleKimonoChip(this); syncMeasurementMode();">付下げ (Tsukesage)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Iromuji" data-desc="Iromuji (Solid-colored kimono without patterns)" onclick="toggleKimonoChip(this); syncMeasurementMode();">色無地 (Iromuji)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Furisode" data-desc="Furisode (Formal long-sleeved kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">振袖 (Furisode)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Tsumugi" data-desc="Tsumugi (Traditional pongee weave kimono, casual & textured)" onclick="toggleKimonoChip(this); syncMeasurementMode();">紬 (Tsumugi)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Oshima Tsumugi" data-desc="Oshima Tsumugi (Renowned hand-woven pongee silk from Amami Oshima)" onclick="toggleKimonoChip(this); syncMeasurementMode();">大島紬</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Yuki Tsumugi" data-desc="Yuki Tsumugi (Traditional hand-spun silk pongee)" onclick="toggleKimonoChip(this); syncMeasurementMode();">結城紬</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Edo Komon" data-desc="Edo Komon (Fine micro-patterned traditional kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">江戸小紋</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Fukuro Obi" data-desc="Fukuro Obi (Formal double-woven kimono sash)" onclick="toggleKimonoChip(this); syncMeasurementMode();">袋帯</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Nagoya Obi" data-desc="Nagoya Obi (Everyday / semi-formal kimono sash)" onclick="toggleKimonoChip(this); syncMeasurementMode();">名古屋帯</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Hanhaba Obi" data-desc="Hanhaba Obi (Half-width casual sash for Kimono / Yukata)" onclick="toggleKimonoChip(this); syncMeasurementMode();">半幅帯</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Heko Obi" data-desc="Heko Obi (Soft casual sash for Yukata / Kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">兵児帯</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Obiage" data-desc="Obiage (Silk sash bustle scarf)" onclick="toggleKimonoChip(this); syncMeasurementMode();">帯揚げ</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Obijime" data-desc="Obijime (Braided decorative sash cord)" onclick="toggleKimonoChip(this); syncMeasurementMode();">帯締め</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Haori Himo" data-desc="Haori Himo (Decorative cord clasp for Haori jacket)" onclick="toggleKimonoChip(this); syncMeasurementMode();">羽織紐</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Haneri" data-desc="Haneri (Decorative replaceable collar cover)" onclick="toggleKimonoChip(this); syncMeasurementMode();">半衿</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Usotsuki Juban" data-desc="Usotsuki Juban (Easy-wear half-juban under-kimono)" onclick="toggleKimonoChip(this); syncMeasurementMode();">うそつき襦袢</button>
           </div>
           <input type="text" id="kimonoCustomType" oninput="autoBuildKimonoTitle(); updatePreview();"
             placeholder="追加の種類・柄・カラー（日本語OK：例 亀甲文様 / 辻が花 / ネイビー花柄 / 昭和レトロ）"
             class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
         </div>
 
-        <!-- Auto-Optimized eBay SEO Title -->
         <div class="p-3 bg-amber-50/70 border border-amber-300 rounded-lg space-y-1.5">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-[#92400e]">✨ eBay英語SEOタイトル（自動最適化・編集OK）</label>
+            <label class="text-xs font-bold text-[#92400e]">✨ eBay英語SEOタイトル（大文字自動最適化・編集OK）</label>
             <span id="kimonoCharCount" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">0 / 80</span>
           </div>
           <div class="flex gap-2">
             <input type="text" id="kimonoTitle" oninput="updateKimonoTitleStats(); updatePreview();"
-              placeholder="Japanese Vintage Kimono Tsumugi Silk..."
-              class="flex-1 px-2.5 py-1.5 bg-white border border-amber-400 rounded text-xs font-bold">
+              placeholder="JAPANESE VINTAGE MEN'S KIMONO TSUMUGI SILK..."
+              class="flex-1 px-2.5 py-1.5 bg-white border border-amber-400 rounded text-xs font-bold uppercase">
             <button type="button" onclick="copyById('kimonoTitle', '着物英語タイトル')"
-              class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-2.5 py-1 rounded font-bold shrink-0">
-              📋 コピー
-            </button>
+              class="text-xs bg-[#92400e] hover:bg-[#78350f] text-white px-2.5 py-1 rounded font-bold shrink-0">📋 コピー</button>
           </div>
         </div>
 
@@ -402,18 +284,12 @@
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1.5">素材 (Material・押すたびオン/オフ・複数可)</label>
           <div class="flex flex-wrap gap-1.5 mb-2" id="kimonoMaterialButtons">
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Silk" onclick="toggleKimonoChip(this)">正絹 (Silk)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Wool" onclick="toggleKimonoChip(this)">ウール (Wool)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Cotton" onclick="toggleKimonoChip(this)">木綿 (Cotton)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Linen / Hemp" onclick="toggleKimonoChip(this)">麻 (Linen)</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Polyester / Synthetic" onclick="toggleKimonoChip(this)">化繊・ポリエステル</button>
-            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100"
-              data-en="Silk Blend" onclick="toggleKimonoChip(this)">正絹混 (Silk Blend)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Silk" onclick="toggleKimonoChip(this)">正絹 (Silk)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Wool" onclick="toggleKimonoChip(this)">ウール (Wool)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Cotton" onclick="toggleKimonoChip(this)">木綿 (Cotton)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Linen / Hemp" onclick="toggleKimonoChip(this)">麻 (Linen)</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Polyester / Synthetic" onclick="toggleKimonoChip(this)">化繊・ポリエステル</button>
+            <button type="button" class="chip-btn text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-gray-100" data-en="Silk Blend" onclick="toggleKimonoChip(this)">正絹混 (Silk Blend)</button>
           </div>
           <input type="text" id="kimonoCustomMaterial" oninput="autoBuildKimonoTitle(); updatePreview();"
             placeholder="素材補足（任意：例 100% Pure Silk / 袷 Awase / 単衣 Hitoe）"
@@ -436,75 +312,64 @@
           <!-- Stain / Flaw Location Selector -->
           <div class="p-3 bg-rose-50/60 border border-rose-200 rounded-lg space-y-2">
             <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-rose-900">🔍 汚れ・シミの場所（クリックで正確な英語表記に）</label>
+              <label class="text-xs font-bold text-rose-900">🔍 汚れ・シミ・ダメージの場所（日本語入力も自動英語化）</label>
               <span class="text-[10px] text-rose-700">複数選択OK</span>
             </div>
             <div class="flex flex-wrap gap-1.5" id="stainLocationButtons">
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Collar / Neckline (襟元)" onclick="toggleStainChip(this)">襟・襟元</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Chest / Upper body (胸元)" onclick="toggleStainChip(this)">胸元・胸周り</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Left sleeve (左袖)" onclick="toggleStainChip(this)">左袖</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Right sleeve (右袖)" onclick="toggleStainChip(this)">右袖</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Both sleeves (両袖)" onclick="toggleStainChip(this)">両袖</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Front panel / Okumi (前身頃)" onclick="toggleStainChip(this)">前身頃・おくみ</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Back panel (後身頃)" onclick="toggleStainChip(this)">後身頃・背中</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Hem / Lower skirt (裾)" onclick="toggleStainChip(this)">裾・下前</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Inner lining / Doura (胴裏・八掛)" onclick="toggleStainChip(this)">胴裏・八掛（裏地）</button>
-              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white"
-                data-en="Overall / Scattered faint spots (全体)" onclick="toggleStainChip(this)">全体的に点在</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Collar / Neckline" onclick="toggleStainChip(this)">襟・襟元</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Chest / Upper body" onclick="toggleStainChip(this)">胸元・胸周り</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Left sleeve" onclick="toggleStainChip(this)">左袖</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Right sleeve" onclick="toggleStainChip(this)">右袖</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Both sleeves" onclick="toggleStainChip(this)">両袖</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Front panel / Okumi" onclick="toggleStainChip(this)">前身頃・おくみ</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Back panel" onclick="toggleStainChip(this)">後身頃・背中</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Hem / Lower skirt" onclick="toggleStainChip(this)">裾・下前</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Inner lining / Doura" onclick="toggleStainChip(this)">胴裏・八掛（裏地）</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Thongs / Straps (Hanao)" onclick="toggleStainChip(this)">鼻緒</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Soles / Bottom" onclick="toggleStainChip(this)">底・裏面</button>
+              <button type="button" class="chip-btn text-[11px] px-2.5 py-1 rounded-full border border-gray-300 bg-white" data-en="Overall / Scattered faint spots" onclick="toggleStainChip(this)">全体的に点在</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <select id="stainDegree" onchange="updatePreview()" class="px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white">
                 <option value="Faint / minor stains">程度：薄いシミ・小汚れ (Faint stains)</option>
+                <option value="Slight scuffs / wear">程度：ややスレ・使用感 (Slight scuffs / wear)</option>
                 <option value="Noticeable stains / discoloration">程度：目立つシミ・変色 (Noticeable stains)</option>
                 <option value="Yellowing due to age">程度：経年による黄変 (Yellowing)</option>
                 <option value="Small hole / fray">程度：小さな穴・ほつれ (Small fray/hole)</option>
               </select>
               <input type="text" id="stainPhotoRef" oninput="updatePreview()"
-                placeholder="参照画像番号（例：4, 5 または Photo 6）"
+                placeholder="参照画像番号（例：4, 5 または 6）"
                 class="px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white">
             </div>
+            <div class="flex flex-wrap gap-1 pt-0.5">
+              <button type="button" onclick="setStainCustomPreset('Slight scuffs and wear on the thongs.')" class="text-[10px] px-2 py-0.5 rounded border border-rose-300 bg-white hover:bg-rose-100 text-rose-900">+ 鼻緒にややスレあり</button>
+              <button type="button" onclick="setStainCustomPreset('Minor scuffs and wear on the soles.')" class="text-[10px] px-2 py-0.5 rounded border border-rose-300 bg-white hover:bg-rose-100 text-rose-900">+ 底にスレ・使用感あり</button>
+              <button type="button" onclick="setStainCustomPreset('Some fold creases from storage.')" class="text-[10px] px-2 py-0.5 rounded border border-rose-300 bg-white hover:bg-rose-100 text-rose-900">+ 保管による折れジワあり</button>
+              <button type="button" onclick="setStainCustomPreset('Minor loose threads in places.')" class="text-[10px] px-2 py-0.5 rounded border border-rose-300 bg-white hover:bg-rose-100 text-rose-900">+ 一部に小さなほつれ</button>
+            </div>
             <input type="text" id="kimonoStainCustomEn" oninput="updatePreview()"
-              placeholder="補足メモ（任意・英語推奨：例 Small spot near left cuff）"
+              placeholder="補足メモ（日本語OK：例 鼻緒の部分にややスレあり / 左袖口に小さなシミ）"
               class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white">
           </div>
 
           <!-- Seller's Comment -->
           <div class="p-3 bg-amber-50/50 border border-amber-200 rounded-lg space-y-2">
             <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-[#92400e]">💬 セラーからのコメント（押して挿入＆英語を直接確認）</label>
-              <button type="button" onclick="clearSellerComment()" class="text-[10px] text-gray-500 hover:text-gray-800 underline">
-                クリア
-              </button>
+              <label class="text-xs font-bold text-[#92400e]">💬 セラーからのコメント（日本語入力も自動英語化）</label>
+              <button type="button" onclick="clearSellerComment()" class="text-[10px] text-gray-500 hover:text-gray-800 underline">クリア</button>
             </div>
             <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="appendSellerPreset('In great condition for a pre-owned item.')"
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">✨ 中古にしては状態が良いです</button>
               <button type="button" onclick="appendSellerPreset('Unused with basting threads in great condition — looks almost like new despite being pre-owned.')"
-                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
-                ✨ しつけ糸付き・新品同様の綺麗さ
-              </button>
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">🏷️ しつけ糸付き・新品同様</button>
               <button type="button" onclick="appendSellerPreset('Features a calm, elegant color tone that is easy to coordinate for everyday wear.')"
-                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
-                🎨 落ち着いた上品な色合い
-              </button>
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">🎨 落ち着いた上品な色合い</button>
               <button type="button" onclick="appendSellerPreset('Beautiful traditional Japanese craftsmanship — wonderful for wearing, display, or remaking into modern garments.')"
-                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
-                🧵 着用・ディスプレイ・リメイクにも
-              </button>
-              <button type="button" onclick="appendSellerPreset('Soft, supple silk texture with lovely vintage charm.')"
-                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">
-                👘 しなやかな正絹の手触り
-              </button>
+                class="text-[11px] px-2 py-1 rounded border border-amber-300 bg-white hover:bg-amber-100 text-gray-800">🧵 着用・ディスプレイ・リメイクにも</button>
             </div>
             <textarea id="kimonoSellerCommentEn" rows="2" oninput="updatePreview()"
-              placeholder="上のボタンを押すと自然な英文が入ります（ここに入力した英語がそのままバイヤー画面に表示されます）"
+              placeholder="日本語で入力しても自動で英語に変換されます（例：中古にしては状態が良いです / 目立つ汚れはありません）"
               class="w-full px-2.5 py-1.5 border border-amber-300 rounded text-xs bg-white leading-relaxed"></textarea>
           </div>
         </div>
@@ -521,13 +386,10 @@
           </span>
         </div>
 
-        <!-- Spreadsheet 1-Row Quick Paste Box -->
         <div class="p-2.5 bg-emerald-50/80 border border-emerald-400 rounded-lg space-y-1.5">
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold text-emerald-900">📋 シートの1行をそのまま貼付（一括入力・ミス防止）</label>
-            <button type="button" onclick="clearSheetPaste()" class="text-[10px] text-gray-600 hover:text-gray-900 underline">
-              クリア
-            </button>
+            <button type="button" onclick="clearSheetPaste()" class="text-[10px] text-gray-600 hover:text-gray-900 underline">クリア</button>
           </div>
           <input type="text" id="sheetPasteInput" oninput="handleSheetPaste(this.value)"
             placeholder="シートの数値を横1列コピーしてここに貼り付け..."
@@ -537,11 +399,9 @@
           </div>
         </div>
 
-        <!-- A) 6 Common Measurements (Kimono / Haori / Nagajuban / Yukata / etc.) -->
+        <!-- A) Robe -->
         <div id="measureBlock_robe" class="space-y-2.5">
-          <p class="text-[11px] text-gray-500">
-            図の中の <strong>A〜F</strong> と採寸表が連動します（個別の手入力・微調整もOK）。
-          </p>
+          <p class="text-[11px] text-gray-500">図の中の <strong>A〜F</strong> と採寸表が連動します（個別の手入力・微調整もOK）。</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
               <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#d97706] text-white text-[10px] px-1.5 rounded mr-1">A</span>①裄丈 Center to sleeve end</label>
@@ -550,7 +410,6 @@
                 <span class="text-xs font-bold text-gray-600">cm</span>
               </div>
             </div>
-
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
               <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#2563eb] text-white text-[10px] px-1.5 rounded mr-1">B</span>②そで幅 Sleeve Width</label>
               <div class="flex items-center gap-1 mt-1">
@@ -558,7 +417,6 @@
                 <span class="text-xs font-bold text-gray-600">cm</span>
               </div>
             </div>
-
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
               <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#dc2626] text-white text-[10px] px-1.5 rounded mr-1">C</span>③身丈 Dress length</label>
               <div class="flex items-center gap-1 mt-1">
@@ -566,7 +424,6 @@
                 <span class="text-xs font-bold text-gray-600">cm</span>
               </div>
             </div>
-
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
               <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#059669] text-white text-[10px] px-1.5 rounded mr-1">D</span>④そで丈 Sleeve Length</label>
               <div class="flex items-center gap-1 mt-1">
@@ -574,7 +431,6 @@
                 <span class="text-xs font-bold text-gray-600">cm</span>
               </div>
             </div>
-
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
               <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#7c3aed] text-white text-[10px] px-1.5 rounded mr-1">E</span>⑤前幅 Front Panel Width</label>
               <div class="flex items-center gap-1 mt-1">
@@ -582,7 +438,6 @@
                 <span class="text-xs font-bold text-gray-600">cm</span>
               </div>
             </div>
-
             <div class="p-2 rounded border border-gray-200 bg-gray-50/60">
               <label class="block text-[11px] font-bold text-gray-700"><span class="inline-block bg-[#0891b2] text-white text-[10px] px-1.5 rounded mr-1">F</span>⑥後ろ幅 Back Panel Width</label>
               <div class="flex items-center gap-1 mt-1">
@@ -591,18 +446,15 @@
               </div>
             </div>
           </div>
-
           <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-1">
             <input type="checkbox" id="showKimonoDiagram" checked onchange="updatePreview()" class="rounded text-amber-600">
             <span>A〜Fラベル付き採寸図解を表示する</span>
           </label>
         </div>
 
-        <!-- B) Cord / Strap (羽織紐・帯締め): Length only -->
+        <!-- B) Cord -->
         <div id="measureBlock_cord" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">
-            羽織紐・帯締めは<strong>長さ (Length)</strong> のみシンプルに表示します。
-          </p>
+          <p class="text-[11px] text-gray-500">羽織紐・帯締めは<strong>長さ (Length)</strong> のみシンプルに表示します。</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">長さ (Length)</label>
@@ -622,11 +474,9 @@
           </div>
         </div>
 
-        <!-- C) Obi / Tanmono / Shawl / Obiage: Length & Width -->
+        <!-- C) Obi -->
         <div id="measureBlock_obi" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">
-            帯・反物・ショール・帯揚げなどは<strong>長さ (Length)</strong> と <strong>幅 (Width)</strong> を表示します。
-          </p>
+          <p class="text-[11px] text-gray-500">帯・反物・ショール・帯揚げなどは<strong>長さ (Length)</strong> と <strong>幅 (Width)</strong> を表示します。</p>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">①長さ (Length)</label>
@@ -649,11 +499,9 @@
           </div>
         </div>
 
-        <!-- D) Geta / Zori (履物): Total Length, Size, Heel Height, Toe Height, Width -->
+        <!-- D) Footwear -->
         <div id="measureBlock_footwear" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">
-            下駄・草履は<strong>全長・目安サイズ・かかと高さ・つま先高さ・幅</strong>を表示します。
-          </p>
+          <p class="text-[11px] text-gray-500">下駄・草履は<strong>全長・目安サイズ・かかと高さ・つま先高さ・幅</strong>を表示します。</p>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">全長 (Total Length)</label>
@@ -690,11 +538,9 @@
           </div>
         </div>
 
-        <!-- E) Japanese Bag (和装バッグ): Height x Width x Depth -->
+        <!-- E) Bag -->
         <div id="measureBlock_bag" class="hidden space-y-2.5">
-          <p class="text-[11px] text-gray-500">
-            和装バッグは<strong>縦・横・マチ</strong>を表示します。
-          </p>
+          <p class="text-[11px] text-gray-500">和装バッグは<strong>縦・横・マチ</strong>を表示します。</p>
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">縦 (Height)</label>
@@ -720,15 +566,12 @@
           </div>
         </div>
       </section>
-
     </div>
 
     <!-- ========================================================= -->
     <!-- RIGHT COLUMN: LIVE PREVIEW & SINGLE HTML COPY BUTTON      -->
     <!-- ========================================================= -->
     <div class="lg:col-span-7 flex flex-col space-y-4">
-
-      <!-- Copy Action Bar -->
       <div class="bg-[#1f2937] text-white p-4 rounded-xl shadow space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -745,34 +588,26 @@
         </div>
       </div>
 
-      <!-- Toast Notification -->
       <div id="toast" class="hidden fixed bottom-5 right-5 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-2xl border-l-4 border-emerald-400 text-sm font-bold z-50">
         コピーしました！
       </div>
 
-      <!-- Live Visual Preview -->
       <div>
         <div class="text-xs font-bold text-gray-600 mb-1.5 flex items-center justify-between">
           <span>👀 仕上がりプレビュー（バイヤーに見える画面）</span>
           <span class="text-[11px] text-gray-500">右上「🎨 デザイン色」で即着せ替え可能</span>
         </div>
-        <div id="previewContainer" class="bg-white border-2 border-[#dcd4c6] rounded-xl p-4 md:p-6 shadow-inner">
-          <!-- Rendered HTML appears here -->
-        </div>
+        <div id="previewContainer" class="bg-white border-2 border-[#dcd4c6] rounded-xl p-4 md:p-6 shadow-inner"></div>
       </div>
 
-      <!-- Always-Visible Raw HTML Code Box -->
       <div>
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-xs font-bold text-gray-700">💻 出力されたHTMLコード（自動更新）</span>
-          <button type="button" onclick="copyById('rawHtmlOutput', 'HTMLコード全体')" class="text-xs bg-gray-800 hover:bg-gray-700 text-white px-3 py-1 rounded font-bold">
-            📋 コピー
-          </button>
+          <button type="button" onclick="copyById('rawHtmlOutput', 'HTMLコード全体')" class="text-xs bg-gray-800 hover:bg-gray-700 text-white px-3 py-1 rounded font-bold">📋 コピー</button>
         </div>
         <textarea id="rawHtmlOutput" readonly rows="8"
           class="w-full p-3 bg-gray-900 text-emerald-300 font-mono text-xs rounded-xl border border-gray-700 focus:outline-none"></textarea>
       </div>
-
     </div>
 
   </main>
@@ -780,87 +615,15 @@
   <script>
     let currentMode = 'retro';
     let currentTheme = 'amber';
-    let activeMeasureType = 'robe'; // 'robe' | 'cord' | 'obi' | 'footwear' | 'bag'
+    let activeMeasureType = 'robe';
 
     const THEMES = {
-      amber: {
-        headerBg: '#1f2937',
-        headerSub: '#fbbf24',
-        accent: '#d97706',
-        sectionBg: '#2b3a4a',
-        cardBg: '#fdfbf7',
-        cardBorder: '#2b3a4a',
-        boxBg: '#fffbeb',
-        boxBorder: '#f59e0b',
-        headingText: '#92400e',
-        zebraBg: '#faf7f2',
-        footerBg: '#f4f1ea'
-      },
-      indigo: {
-        headerBg: '#172554',
-        headerSub: '#93c5fd',
-        accent: '#2563eb',
-        sectionBg: '#1e3a8a',
-        cardBg: '#f8fafc',
-        cardBorder: '#1e3a8a',
-        boxBg: '#eff6ff',
-        boxBorder: '#3b82f6',
-        headingText: '#1e40af',
-        zebraBg: '#f1f5f9',
-        footerBg: '#e2e8f0'
-      },
-      matcha: {
-        headerBg: '#1a2e26',
-        headerSub: '#a7f3d0',
-        accent: '#2f5d50',
-        sectionBg: '#26463b',
-        cardBg: '#f7faf8',
-        cardBorder: '#26463b',
-        boxBg: '#ecfdf5',
-        boxBorder: '#10b981',
-        headingText: '#065f46',
-        zebraBg: '#f0f5f2',
-        footerBg: '#e6eee9'
-      },
-      enji: {
-        headerBg: '#3b0d18',
-        headerSub: '#fda4af',
-        accent: '#9f1239',
-        sectionBg: '#6b1426',
-        cardBg: '#fffafb',
-        cardBorder: '#6b1426',
-        boxBg: '#fff1f2',
-        boxBorder: '#f43f5e',
-        headingText: '#881337',
-        zebraBg: '#fdf2f4',
-        footerBg: '#fce7eb'
-      },
-      sumi: {
-        headerBg: '#111111',
-        headerSub: '#e4e4e7',
-        accent: '#52525b',
-        sectionBg: '#27272a',
-        cardBg: '#ffffff',
-        cardBorder: '#18181b',
-        boxBg: '#f4f4f5',
-        boxBorder: '#71717a',
-        headingText: '#18181b',
-        zebraBg: '#fafafa',
-        footerBg: '#f4f4f5'
-      },
-      sakura: {
-        headerBg: '#4a2c2a',
-        headerSub: '#fecdd3',
-        accent: '#be7c7c',
-        sectionBg: '#7c4d4b',
-        cardBg: '#fffcf9',
-        cardBorder: '#7c4d4b',
-        boxBg: '#fff5f5',
-        boxBorder: '#e19898',
-        headingText: '#7c3f3d',
-        zebraBg: '#fdf6f4',
-        footerBg: '#f8ece9'
-      }
+      amber: { headerBg: '#1f2937', headerSub: '#fbbf24', accent: '#d97706', sectionBg: '#2b3a4a', cardBg: '#fdfbf7', cardBorder: '#2b3a4a', boxBg: '#fffbeb', boxBorder: '#f59e0b', headingText: '#92400e', zebraBg: '#faf7f2', footerBg: '#f4f1ea' },
+      indigo: { headerBg: '#172554', headerSub: '#93c5fd', accent: '#2563eb', sectionBg: '#1e3a8a', cardBg: '#f8fafc', cardBorder: '#1e3a8a', boxBg: '#eff6ff', boxBorder: '#3b82f6', headingText: '#1e40af', zebraBg: '#f1f5f9', footerBg: '#e2e8f0' },
+      matcha: { headerBg: '#1a2e26', headerSub: '#a7f3d0', accent: '#2f5d50', sectionBg: '#26463b', cardBg: '#f7faf8', cardBorder: '#26463b', boxBg: '#ecfdf5', boxBorder: '#10b981', headingText: '#065f46', zebraBg: '#f0f5f2', footerBg: '#e6eee9' },
+      enji: { headerBg: '#3b0d18', headerSub: '#fda4af', accent: '#9f1239', sectionBg: '#6b1426', cardBg: '#fffafb', cardBorder: '#6b1426', boxBg: '#fff1f2', boxBorder: '#f43f5e', headingText: '#881337', zebraBg: '#fdf2f4', footerBg: '#fce7eb' },
+      sumi: { headerBg: '#111111', headerSub: '#e4e4e7', accent: '#52525b', sectionBg: '#27272a', cardBg: '#ffffff', cardBorder: '#18181b', boxBg: '#f4f4f5', boxBorder: '#71717a', headingText: '#18181b', zebraBg: '#fafafa', footerBg: '#f4f4f5' },
+      sakura: { headerBg: '#4a2c2a', headerSub: '#fecdd3', accent: '#be7c7c', sectionBg: '#7c4d4b', cardBg: '#fffcf9', cardBorder: '#7c4d4b', boxBg: '#fff5f5', boxBorder: '#e19898', headingText: '#7c3f3d', zebraBg: '#fdf6f4', footerBg: '#f8ece9' }
     };
 
     const GRADE_GUIDE_ITEMS = [
@@ -904,13 +667,17 @@
     }
 
     function toggleRetroChip(btn) {
-      const isDanger = btn.getAttribute('data-danger') === 'true';
-      if (isDanger) {
-        btn.classList.toggle('active-danger');
-      } else {
-        btn.classList.toggle('active');
-      }
+      if (btn.getAttribute('data-danger') === 'true') btn.classList.toggle('active-danger');
+      else btn.classList.toggle('active');
       autoBuildRetro();
+    }
+
+    function toggleGenderChip(btn) {
+      const wasActive = btn.classList.contains('active');
+      document.querySelectorAll('#kimonoGenderButtons .chip-btn').forEach(b => b.classList.remove('active'));
+      if (!wasActive) btn.classList.add('active');
+      autoBuildKimonoTitle();
+      updatePreview();
     }
 
     function toggleKimonoChip(btn) {
@@ -924,14 +691,19 @@
       updatePreview();
     }
 
+    function setStainCustomPreset(enSentence) {
+      const box = document.getElementById('kimonoStainCustomEn');
+      const cur = box.value.trim();
+      if (!cur) box.value = enSentence;
+      else if (!cur.includes(enSentence)) box.value = cur + ' ' + enSentence;
+      updatePreview();
+    }
+
     function appendSellerPreset(enSentence) {
       const box = document.getElementById('kimonoSellerCommentEn');
       const current = box.value.trim();
-      if (!current) {
-        box.value = enSentence;
-      } else if (!current.includes(enSentence)) {
-        box.value = current + ' ' + enSentence;
-      }
+      if (!current) box.value = enSentence;
+      else if (!current.includes(enSentence)) box.value = current + ' ' + enSentence;
       updatePreview();
     }
 
@@ -941,36 +713,24 @@
     }
 
     function syncMeasurementMode() {
-      const activeCats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
-      const activeTypes = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
+      const activeCats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
+      const activeTypes = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
 
       let detected = 'robe';
-      if (activeCats.includes('Zori / Geta')) {
-        detected = 'footwear';
-      } else if (activeCats.includes('Japanese Bag')) {
-        detected = 'bag';
-      } else if (activeTypes.includes('Obijime') || activeTypes.includes('Haori Himo')) {
-        detected = 'cord';
-      } else if (
-        activeCats.includes('Obi') ||
-        activeCats.includes('Tanmono') ||
-        activeCats.includes('Shawl') ||
-        activeTypes.includes('Fukuro Obi') ||
-        activeTypes.includes('Nagoya Obi') ||
-        activeTypes.includes('Hanhaba Obi') ||
-        activeTypes.includes('Heko Obi') ||
-        activeTypes.includes('Obiage') ||
-        activeTypes.includes('Haneri')
+      if (activeCats.includes('Zori / Geta')) detected = 'footwear';
+      else if (activeCats.includes('Japanese Bag')) detected = 'bag';
+      else if (activeTypes.includes('Obijime') || activeTypes.includes('Haori Himo')) detected = 'cord';
+      else if (
+        activeCats.includes('Obi') || activeCats.includes('Tanmono') || activeCats.includes('Shawl') ||
+        activeTypes.includes('Fukuro Obi') || activeTypes.includes('Nagoya Obi') ||
+        activeTypes.includes('Hanhaba Obi') || activeTypes.includes('Heko Obi') ||
+        activeTypes.includes('Obiage') || activeTypes.includes('Haneri')
       ) {
-        // If robe category is explicitly selected alongside obi, keep robe; otherwise obi
         const hasRobe = activeCats.some(c => ['Kimono', 'Haori', 'Nagajuban', 'Yukata'].includes(c));
         detected = hasRobe ? 'robe' : 'obi';
       }
 
       activeMeasureType = detected;
-
       const blocks = {
         robe: document.getElementById('measureBlock_robe'),
         cord: document.getElementById('measureBlock_cord'),
@@ -978,7 +738,6 @@
         footwear: document.getElementById('measureBlock_footwear'),
         bag: document.getElementById('measureBlock_bag')
       };
-
       Object.entries(blocks).forEach(([key, el]) => {
         if (key === detected) el.classList.remove('hidden');
         else el.classList.add('hidden');
@@ -991,33 +750,23 @@
       if (detected === 'cord') {
         badge.textContent = '羽織紐・帯締め（長さのみ）';
         pasteInput.placeholder = '例：長さ1列をコピーして貼り付け（162）';
-        if (!pasteInput.value.trim()) {
-          statusEl.textContent = '※長さ（cm）の1セルをコピーして貼り付けると自動反映されます。';
-        }
+        if (!pasteInput.value.trim()) statusEl.textContent = '※長さ（cm）の1セルをコピーして貼り付けると自動反映されます。';
       } else if (detected === 'obi') {
         badge.textContent = '帯・反物・小物（長さ＋幅）';
         pasteInput.placeholder = '例：シートの①長さ・②幅を横1列コピーして貼り付け（432  31）';
-        if (!pasteInput.value.trim()) {
-          statusEl.textContent = '※シート順（①長さ → ②幅）で自動セットされます。';
-        }
+        if (!pasteInput.value.trim()) statusEl.textContent = '※シート順（①長さ → ②幅）で自動セットされます。';
       } else if (detected === 'footwear') {
         badge.textContent = '下駄・草履（全長・サイズ・高さ・幅）';
         pasteInput.placeholder = '例：全長・かかと・つま先・幅をコピーして貼り付け（24  4.5  1.5  8.5）';
-        if (!pasteInput.value.trim()) {
-          statusEl.textContent = '※全長 / かかと高さ / つま先高さ / 幅（cm）の順で自動セットされます。';
-        }
+        if (!pasteInput.value.trim()) statusEl.textContent = '※全長 / かかと高さ / つま先高さ / 幅（cm）の順で自動セットされます。';
       } else if (detected === 'bag') {
         badge.textContent = '和装バッグ（縦×横×マチ）';
         pasteInput.placeholder = '例：縦・横・マチを横1列コピーして貼り付け（16  25  10）';
-        if (!pasteInput.value.trim()) {
-          statusEl.textContent = '※シート順（①縦 → ②横 → ③マチ）で自動セットされます。';
-        }
+        if (!pasteInput.value.trim()) statusEl.textContent = '※シート順（①縦 → ②横 → ③マチ）で自動セットされます。';
       } else {
         badge.textContent = '着物・羽織（6項目＋図解）';
         pasteInput.placeholder = '例：シートの①〜⑥を横1列コピーして貼り付け（66.5  34  76  46  21.5  31.5）';
-        if (!pasteInput.value.trim()) {
-          statusEl.textContent = '※シート順（①裄丈 → ②そで幅 → ③身丈 → ④そで丈 → ⑤前幅 → ⑥後ろ幅）で自動セットされます。';
-        }
+        if (!pasteInput.value.trim()) statusEl.textContent = '※シート順（①裄丈 → ②そで幅 → ③身丈 → ④そで丈 → ⑤前幅 → ⑥後ろ幅）で自動セットされます。';
       }
     }
 
@@ -1029,16 +778,9 @@
         syncMeasurementMode();
         return;
       }
-
-      const normalized = trimmed
-        .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-        .replace(/．/g, '.')
-        .replace(/cm/gi, '');
-
+      const normalized = trimmed.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).replace(/．/g, '.').replace(/cm/gi, '');
       const tokens = normalized.split(/[\t,\s]+/).filter(Boolean);
-      const nums = tokens
-        .map(tok => tok.replace(/[^0-9.\-]/g, ''))
-        .filter(tok => tok !== '' && !isNaN(parseFloat(tok)));
+      const nums = tokens.map(tok => tok.replace(/[^0-9.\-]/g, '')).filter(tok => tok !== '' && !isNaN(parseFloat(tok)));
 
       if (activeMeasureType === 'cord') {
         if (nums.length >= 1) {
@@ -1046,13 +788,9 @@
           statusEl.className = 'text-[11px] font-bold text-emerald-700';
           statusEl.textContent = `✅ 長さを自動入力しました（${nums[0]} cm）`;
           updatePreview();
-        } else {
-          statusEl.className = 'text-[11px] font-bold text-red-600';
-          statusEl.textContent = '⚠️ 数値が読み取れませんでした。';
         }
         return;
       }
-
       if (activeMeasureType === 'obi') {
         if (nums.length >= 2) {
           document.getElementById('obi_length').value = nums[0];
@@ -1060,70 +798,37 @@
           statusEl.className = 'text-[11px] font-bold text-emerald-700';
           statusEl.textContent = `✅ 長さ・幅を自動入力しました（長さ: ${nums[0]}cm / 幅: ${nums[1]}cm）`;
           updatePreview();
-        } else {
-          statusEl.className = 'text-[11px] font-bold text-red-600';
-          statusEl.textContent = `⚠️ 数値が ${nums.length} 個しかありません（①長さ・②幅の2列をコピーしてください）`;
         }
         return;
       }
-
       if (activeMeasureType === 'footwear') {
         const fwIds = ['fw_length', 'fw_heel', 'fw_toe', 'fw_width'];
-        nums.slice(0, 4).forEach((val, idx) => {
-          document.getElementById(fwIds[idx]).value = val;
-        });
-        if (nums.length >= 3) {
-          statusEl.className = 'text-[11px] font-bold text-emerald-700';
-          statusEl.textContent = `✅ 履物サイズを反映しました（${nums.slice(0, 4).join(' / ')} cm）`;
-        } else {
-          statusEl.className = 'text-[11px] font-bold text-amber-700';
-          statusEl.textContent = `⚠️ ${nums.length} 項目をセットしました（全長・かかと・つま先・幅を確認してください）`;
-        }
+        nums.slice(0, 4).forEach((val, idx) => { document.getElementById(fwIds[idx]).value = val; });
+        statusEl.className = 'text-[11px] font-bold text-emerald-700';
+        statusEl.textContent = `✅ 履物サイズを反映しました（${nums.slice(0, 4).join(' / ')} cm）`;
         updatePreview();
         return;
       }
-
       if (activeMeasureType === 'bag') {
         const bagIds = ['bag_h', 'bag_w', 'bag_d'];
-        nums.slice(0, 3).forEach((val, idx) => {
-          document.getElementById(bagIds[idx]).value = val;
-        });
-        if (nums.length === 3) {
-          statusEl.className = 'text-[11px] font-bold text-emerald-700';
-          statusEl.textContent = `✅ 縦×横×マチを自動入力しました（${nums.join(' × ')} cm）`;
-        } else {
-          statusEl.className = 'text-[11px] font-bold text-amber-700';
-          statusEl.textContent = `⚠️ ${nums.length} 項目をセットしました（縦・横・マチの3項目を確認してください）`;
-        }
+        nums.slice(0, 3).forEach((val, idx) => { document.getElementById(bagIds[idx]).value = val; });
+        statusEl.className = 'text-[11px] font-bold text-emerald-700';
+        statusEl.textContent = `✅ 縦×横×マチを自動入力しました（${nums.slice(0, 3).join(' × ')} cm）`;
         updatePreview();
         return;
       }
 
       const fieldIds = ['m_yuki', 'm_sodehaba', 'm_mitake', 'm_sodetake', 'm_maehaba', 'm_ushirohaba'];
-      if (nums.length === 6) {
-        fieldIds.forEach((id, idx) => {
-          document.getElementById(id).value = nums[idx];
-        });
+      if (nums.length >= 6) {
+        fieldIds.forEach((id, idx) => { document.getElementById(id).value = nums[idx]; });
         statusEl.className = 'text-[11px] font-bold text-emerald-700';
-        statusEl.textContent = `✅ 6項目すべて自動入力しました（${nums.join(' / ')} cm）`;
+        statusEl.textContent = `✅ 6項目すべて自動入力しました（${nums.slice(0, 6).join(' / ')} cm）`;
         updatePreview();
-      } else if (nums.length > 0 && nums.length < 6) {
-        nums.forEach((val, idx) => {
-          document.getElementById(fieldIds[idx]).value = val;
-        });
+      } else if (nums.length > 0) {
+        nums.forEach((val, idx) => { document.getElementById(fieldIds[idx]).value = val; });
         statusEl.className = 'text-[11px] font-bold text-red-600';
         statusEl.textContent = `⚠️ 数値が ${nums.length} 個だけ入っています（①〜⑥の6列すべてコピーされているか確認してください）`;
         updatePreview();
-      } else if (nums.length > 6) {
-        fieldIds.forEach((id, idx) => {
-          document.getElementById(id).value = nums[idx];
-        });
-        statusEl.className = 'text-[11px] font-bold text-amber-700';
-        statusEl.textContent = `⚠️ 数値が ${nums.length} 個ありましたが、先頭6個をセットしました（${nums.slice(0, 6).join(' / ')}）`;
-        updatePreview();
-      } else {
-        statusEl.className = 'text-[11px] font-bold text-red-600';
-        statusEl.textContent = '⚠️ 数字が読み取れませんでした。スプレッドシートの数値セルをコピーして貼り付けてください。';
       }
     }
 
@@ -1135,6 +840,29 @@
     function translateJaToEn(text) {
       if (!text) return '';
       const phraseDict = [
+        // Full sentences / common seller & condition phrases
+        [/中古にしては状態が良いです|中古にしては状態がいいです|中古にしては美品です/g, 'In great condition for a pre-owned item.'],
+        [/状態が良いです|状態がいいです/g, 'In great condition.'],
+        [/目立つ汚れはありません|目立つシミはありません/g, 'No noticeable stains or damage.'],
+        [/しつけ糸付き|しつけ糸がついています/g, 'Unused with basting threads attached.'],
+        [/着用可能です|着用できます/g, 'Wearable condition.'],
+        [/リメイクにもおすすめです|リメイク用にも/g, 'Great for wearing, display, or remaking.'],
+        [/鼻緒の部分にややスレあり|鼻緒にややスレあり|鼻緒に少しスレあり/g, 'Slight scuffs and wear on the thongs.'],
+        [/鼻緒にスレあり|鼻緒に擦れあり/g, 'Scuffs and wear on the thongs.'],
+        [/鼻緒の部分/g, 'the thongs'],
+        [/鼻緒/g, 'thongs'],
+        [/底にややスレあり|底にスレあり|底に擦れあり/g, 'Minor scuffs and wear on the soles.'],
+        [/ややスレあり|少しスレあり|やや擦れあり/g, 'Slight scuffs / wear'],
+        [/スレあり|擦れあり/g, 'Scuffs / wear'],
+        [/折れジワあり|折りジワあり|たたみジワあり/g, 'Fold creases from storage'],
+        [/小さなシミあり|小シミあり/g, 'Small faint stains'],
+        [/ほつれあり/g, 'Minor loose threads'],
+        [/裏地にシミあり/g, 'Stains on the inner lining'],
+        [/裏地/g, 'inner lining'],
+        [/袖口/g, 'sleeve cuff'],
+        [/襟元|襟/g, 'collar'],
+        [/裾/g, 'hem'],
+        // Retro & general
         [/ソニー|sony/gi, 'SONY'],
         [/任天堂|ニンテンドー|nintendo/gi, 'Nintendo'],
         [/パナソニック|panasonic/gi, 'Panasonic'],
@@ -1167,6 +895,10 @@
         [/箱に破れ/g, 'Tear on the box'],
         [/動作確認済み|動作品/g, 'Tested Working'],
         [/ジャンク品|ジャンク/g, 'Junk For Parts'],
+        // Kimono & Washoku
+        [/メンズ|男性用/g, "Men's"],
+        [/レディース|女性用/g, "Women's"],
+        [/ユニセックス|男女兼用/g, 'Unisex'],
         [/江戸小紋/g, 'Edo Komon'],
         [/小紋/g, 'Komon'],
         [/訪問着/g, 'Homongi'],
@@ -1210,18 +942,12 @@
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function cmToInch(cmVal) {
       const n = parseFloat(cmVal);
-      if (isNaN(n)) return '';
-      return (n / 2.54).toFixed(1);
+      return isNaN(n) ? '' : (n / 2.54).toFixed(1);
     }
 
     // =========================================================
@@ -1244,18 +970,13 @@
         if (grade) parts.push(`[${grade}]`);
         parts.push('Vintage');
         if (cleanEnglishItem) parts.push(cleanEnglishItem);
-        if (model && !cleanEnglishItem.toLowerCase().includes(model.toLowerCase())) {
-          parts.push(model);
-        }
+        if (model && !cleanEnglishItem.toLowerCase().includes(model.toLowerCase())) parts.push(model);
         if (color) parts.push(color);
         if (selectedInc.length > 0 && !cleanEnglishItem.includes('w/')) {
-          const shortInc = selectedInc
-            .map(i => i.replace('Original ', '').replace(' (Japanese)', '').replace(' / Pouch', '').replace(' / Cable', ''))
-            .slice(0, 2)
-            .join(' ');
+          const shortInc = selectedInc.map(i => i.replace('Original ', '').replace(' (Japanese)', '').replace(' / Pouch', '').replace(' / Cable', '')).slice(0, 2).join(' ');
           parts.push(`w/ ${shortInc}`);
         }
-        let finalTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
+        let finalTitle = parts.join(' ').replace(/\s+/g, ' ').trim().toUpperCase();
         if (finalTitle.length > 80) finalTitle = finalTitle.slice(0, 80).trim();
         document.getElementById('retroTitle').value = finalTitle;
       } else {
@@ -1265,8 +986,7 @@
       if (cleanEnglishItem || model) {
         const itemLabel = [cleanEnglishItem, model ? `(${model})` : ''].filter(Boolean).join(' ');
         const colorText = color ? ` in ${color}` : '';
-        document.getElementById('retroOverview').value =
-          `Thank you for viewing this vintage ${itemLabel}${colorText}. Offered in ${grade} condition. Please check the photos and details below.`;
+        document.getElementById('retroOverview').value = `Thank you for viewing this vintage ${itemLabel}${colorText}. Offered in ${grade} condition. Please check the photos and details below.`;
       } else {
         document.getElementById('retroOverview').value = '';
       }
@@ -1276,7 +996,9 @@
     }
 
     function updateRetroTitleStats() {
-      const len = document.getElementById('retroTitle').value.length;
+      const el = document.getElementById('retroTitle');
+      if (el.value !== el.value.toUpperCase()) el.value = el.value.toUpperCase();
+      const len = el.value.length;
       const badge = document.getElementById('retroCharCount');
       badge.textContent = `${len} / 80文字`;
       if (len === 0) badge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700';
@@ -1290,8 +1012,8 @@
       const model = document.getElementById('modelNumber').value.trim();
       const color = document.getElementById('color').value.trim();
       const grade = document.getElementById('conditionGrade').value;
-      const title = document.getElementById('retroTitle').value.trim();
-      const overview = document.getElementById('retroOverview').value.trim();
+      const title = document.getElementById('retroTitle').value.trim().toUpperCase();
+      const overview = translateJaToEn(document.getElementById('retroOverview').value.trim()) || document.getElementById('retroOverview').value.trim();
       const showGuide = document.getElementById('includeGradeGuide').checked;
 
       const specs = [];
@@ -1301,9 +1023,7 @@
 
       const specsHtml = specs.length > 0 ? `
     <div style="margin-bottom: 22px;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid ${t.accent};">
-        ITEM DETAILS
-      </div>
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid ${t.accent};">ITEM DETAILS</div>
       <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5dec9; border-top: none;">
         <tbody>${specs.map((s, idx) => `
           <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : t.zebraBg};">
@@ -1314,33 +1034,17 @@
       </table>
     </div>` : '';
 
-      const overviewHtml = overview ? `
-        <div style="margin-bottom: 18px; padding: 12px 14px; background-color: #ffffff; border: 1px solid #e5dec9; border-radius: 4px; color: #2b2623; font-size: 14px; line-height: 1.7;">
-          ${escapeHtml(overview)}
-        </div>` : '';
+      const overviewHtml = overview ? `<div style="margin-bottom: 18px; padding: 12px 14px; background-color: #ffffff; border: 1px solid #e5dec9; border-radius: 4px; color: #2b2623; font-size: 14px; line-height: 1.7;">${escapeHtml(overview)}</div>` : '';
 
-      const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger'))
-        .map(btn => btn.getAttribute('data-en'));
+      const appList = Array.from(document.querySelectorAll('#appearanceButtons .chip-btn.active, #appearanceButtons .chip-btn.active-danger')).map(btn => btn.getAttribute('data-en'));
       const customApp = document.getElementById('customAppearance').value.trim();
-      if (customApp) {
-        customApp.split(/[,、/／]/).forEach(p => {
-          const en = translateJaToEn(p.trim());
-          if (en) appList.push(en);
-        });
-      }
+      if (customApp) customApp.split(/[,、/／]/).forEach(p => { const en = translateJaToEn(p.trim()); if (en) appList.push(en); });
 
-      const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger'))
-        .map(btn => btn.getAttribute('data-en'));
+      const funcList = Array.from(document.querySelectorAll('#functionalButtons .chip-btn.active, #functionalButtons .chip-btn.active-danger')).map(btn => btn.getAttribute('data-en'));
 
-      const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active'))
-        .map(btn => btn.getAttribute('data-en'));
+      const incList = Array.from(document.querySelectorAll('#includedButtons .chip-btn.active')).map(btn => btn.getAttribute('data-en'));
       const customInc = document.getElementById('customIncluded').value.trim();
-      if (customInc) {
-        customInc.split(/[,、・/／]/).forEach(p => {
-          const en = translateJaToEn(p.trim());
-          if (en) incList.push(en);
-        });
-      }
+      if (customInc) customInc.split(/[,、・/／]/).forEach(p => { const en = translateJaToEn(p.trim()); if (en) incList.push(en); });
 
       const makeBulletBlock = (heading, items) => items.length > 0 ? `
         <div style="margin-bottom: 16px;">
@@ -1352,9 +1056,7 @@
 
       const gradeGuideHtml = showGuide ? `
     <div style="margin-bottom: 22px;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 13px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent};">
-        CONDITION GRADE GUIDE (FOR REFERENCE)
-      </div>
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 13px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent};">CONDITION GRADE GUIDE (FOR REFERENCE)</div>
       <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5dec9; border-top: none;">
         <tbody>${GRADE_GUIDE_ITEMS.map((item, idx) => `
           <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : t.zebraBg};">
@@ -1368,12 +1070,8 @@
 
       return `<div style="max-width: 820px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif; color: #2b2623; background-color: ${t.cardBg}; border: 2px solid ${t.cardBorder}; border-radius: 6px; overflow: hidden;">
   <div style="background-color: ${t.headerBg}; color: #fdfbf7; padding: 20px 24px; border-bottom: 4px solid ${t.accent};">
-    <div style="font-size: 11px; letter-spacing: 0.18em; color: ${t.headerSub}; font-weight: bold; margin-bottom: 4px;">
-      AUTHENTIC JAPANESE RETRO &amp; VINTAGE TREASURE
-    </div>
-    <div style="font-size: 20px; font-weight: bold; line-height: 1.35; color: #ffffff;">
-      ${escapeHtml(title || 'Vintage Item')}
-    </div>
+    <div style="font-size: 11px; letter-spacing: 0.18em; color: ${t.headerSub}; font-weight: bold; margin-bottom: 4px;">AUTHENTIC JAPANESE RETRO &amp; VINTAGE TREASURE</div>
+    <div style="font-size: 20px; font-weight: bold; line-height: 1.35; color: #ffffff;">${escapeHtml(title || 'VINTAGE ITEM')}</div>
   </div>
   <div style="padding: 22px 24px;">
     <div style="background-color: ${t.boxBg}; border: 1px solid ${t.boxBorder}; border-left: 5px solid ${t.accent}; padding: 12px 16px; margin-bottom: 22px; border-radius: 4px;">
@@ -1381,15 +1079,8 @@
       <span style="font-size: 18px; font-weight: bold; color: #1f2937;">${escapeHtml(grade)}</span>
     </div>${specsHtml}
     <div style="margin-bottom: 22px;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid ${t.accent}; margin-bottom: 14px;">
-        DESCRIPTION
-      </div>
-      <div style="padding: 0 6px;">
-        ${overviewHtml}
-        ${makeBulletBlock('APPEARANCE', appList)}
-        ${makeBulletBlock('FUNCTIONAL', funcList)}
-        ${makeBulletBlock('INCLUDED ITEMS', incList)}
-      </div>
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid ${t.accent}; margin-bottom: 14px;">DESCRIPTION</div>
+      <div style="padding: 0 6px;">${overviewHtml}${makeBulletBlock('APPEARANCE', appList)}${makeBulletBlock('FUNCTIONAL', funcList)}${makeBulletBlock('INCLUDED ITEMS', incList)}</div>
     </div>${gradeGuideHtml}
     <div style="background-color: ${t.footerBg}; border: 1px solid #dcd4c6; border-radius: 4px; padding: 14px 18px; font-size: 13px; line-height: 1.65; color: #3d3630;">
       <strong style="color: #1f2937; font-size: 13px; letter-spacing: 0.04em;">SHIPPING FROM JAPAN</strong><br>
@@ -1403,36 +1094,34 @@
     // MODE 2 BUILDER: KIMONO / HAORI / NAGAJUBAN / OBI / WASHOKU
     // =========================================================
     function autoBuildKimonoTitle() {
-      const cats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
-      const types = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
-      const mats = Array.from(document.querySelectorAll('#kimonoMaterialButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
+      const genders = Array.from(document.querySelectorAll('#kimonoGenderButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
+      const cats = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
+      const types = Array.from(document.querySelectorAll('#kimonoTypeButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
+      const mats = Array.from(document.querySelectorAll('#kimonoMaterialButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
       const customTypeEn = translateJaToEn(document.getElementById('kimonoCustomType').value.trim());
       const customMatEn = translateJaToEn(document.getElementById('kimonoCustomMaterial').value.trim());
 
-      const parts = ['Japanese', 'Vintage'];
+      const parts = ['JAPANESE', 'VINTAGE'];
+      if (genders.length > 0) parts.push(genders[0].toUpperCase());
+
       const matStr = [...mats, customMatEn].filter(Boolean).slice(0, 2).join(' ');
-      if (matStr) parts.push(matStr);
+      if (matStr) parts.push(matStr.toUpperCase());
 
       const typeStr = [...types, customTypeEn].filter(Boolean).slice(0, 2).join(' ');
-      if (typeStr) parts.push(typeStr);
+      if (typeStr) parts.push(typeStr.toUpperCase());
 
-      if (cats.length > 0) {
-        parts.push(cats.slice(0, 2).join(' '));
-      }
+      if (cats.length > 0) parts.push(cats.slice(0, 2).join(' ').toUpperCase());
 
-      let seoTitle = parts.join(' ').replace(/\s+/g, ' ').trim();
-      if (seoTitle.length > 80) {
-        seoTitle = seoTitle.slice(0, 80).trim();
-      }
+      let seoTitle = parts.join(' ').replace(/\s+/g, ' ').trim().toUpperCase();
+      if (seoTitle.length > 80) seoTitle = seoTitle.slice(0, 80).trim();
       document.getElementById('kimonoTitle').value = seoTitle;
       updateKimonoTitleStats();
     }
 
     function updateKimonoTitleStats() {
-      const len = document.getElementById('kimonoTitle').value.length;
+      const el = document.getElementById('kimonoTitle');
+      if (el.value !== el.value.toUpperCase()) el.value = el.value.toUpperCase();
+      const len = el.value.length;
       const badge = document.getElementById('kimonoCharCount');
       badge.textContent = `${len} / 80`;
       if (len === 0) badge.className = 'text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700';
@@ -1445,13 +1134,7 @@
       const hemY = isHaori ? 158 : 206;
       const svgH = isHaori ? 196 : 244;
       const labelTitle = isHaori ? 'HAORI MEASUREMENT GUIDE' : 'KIMONO MEASUREMENT GUIDE';
-
-      const cA = '#d97706';
-      const cB = '#2563eb';
-      const cC = '#dc2626';
-      const cD = '#059669';
-      const cE = '#7c3aed';
-      const cF = '#0891b2';
+      const cA = '#d97706', cB = '#2563eb', cC = '#dc2626', cD = '#059669', cE = '#7c3aed', cF = '#0891b2';
 
       return `
       <div style="flex: 0 0 auto; text-align: center; background: #ffffff; border: 1px solid #dcd4c6; border-radius: 6px; padding: 10px 12px;">
@@ -1462,41 +1145,21 @@
           <line x1="88" y1="46" x2="88" y2="122" stroke="#6b7280" stroke-width="1.2"/>
           <line x1="176" y1="46" x2="176" y2="122" stroke="#6b7280" stroke-width="1.2"/>
           ${!isHaori ? `<line x1="112" y1="46" x2="112" y2="${hemY}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,2"/>` : ''}
-
-          <!-- [A] Center to the end of sleeve -->
           <line x1="132" y1="22" x2="218" y2="22" stroke="${cA}" stroke-width="2.2"/>
-          <line x1="132" y1="18" x2="132" y2="32" stroke="${cA}" stroke-width="1" stroke-dasharray="2,2"/>
-          <line x1="218" y1="18" x2="218" y2="44" stroke="${cA}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="175" cy="11" r="8.5" fill="${cA}"/>
           <text x="175" y="14.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">A</text>
-
-          <!-- [B] Sleeve Width -->
           <line x1="46" y1="32" x2="88" y2="32" stroke="${cB}" stroke-width="2.2"/>
-          <line x1="46" y1="28" x2="46" y2="44" stroke="${cB}" stroke-width="1" stroke-dasharray="2,2"/>
-          <line x1="88" y1="28" x2="88" y2="44" stroke="${cB}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="67" cy="18" r="8.5" fill="${cB}"/>
           <text x="67" y="21.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">B</text>
-
-          <!-- [C] Dress / Haori Length -->
           <line x1="28" y1="46" x2="28" y2="${hemY}" stroke="${cC}" stroke-width="2.2"/>
-          <line x1="24" y1="46" x2="44" y2="46" stroke="${cC}" stroke-width="1" stroke-dasharray="2,2"/>
-          <line x1="24" y1="${hemY}" x2="86" y2="${hemY}" stroke="${cC}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="14" cy="${Math.round((46 + hemY) / 2)}" r="8.5" fill="${cC}"/>
           <text x="14" y="${Math.round((46 + hemY) / 2) + 3.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">C</text>
-
-          <!-- [D] Sleeve Length -->
           <line x1="232" y1="46" x2="232" y2="122" stroke="${cD}" stroke-width="2.2"/>
-          <line x1="220" y1="46" x2="236" y2="46" stroke="${cD}" stroke-width="1" stroke-dasharray="2,2"/>
-          <line x1="220" y1="122" x2="236" y2="122" stroke="${cD}" stroke-width="1" stroke-dasharray="2,2"/>
           <circle cx="249" cy="84" r="8.5" fill="${cD}"/>
           <text x="249" y="87.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">D</text>
-
-          <!-- [E] Front Panel Width -->
           <line x1="88" y1="${hemY + 11}" x2="128" y2="${hemY + 11}" stroke="${cE}" stroke-width="2.2"/>
           <circle cx="108" cy="${hemY + 25}" r="8.5" fill="${cE}"/>
           <text x="108" y="${hemY + 28.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">E</text>
-
-          <!-- [F] Back Panel Width -->
           <line x1="136" y1="${hemY + 11}" x2="176" y2="${hemY + 11}" stroke="${cF}" stroke-width="2.2"/>
           <circle cx="156" cy="${hemY + 25}" r="8.5" fill="${cF}"/>
           <text x="156" y="${hemY + 28.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial, sans-serif">F</text>
@@ -1505,9 +1168,7 @@
     }
 
     function buildMeasurementTableHtml(items) {
-      if (!items || items.length === 0) {
-        return '<div style="font-size: 14px; color: #4b5563;">Please check photos for size details.</div>';
-      }
+      if (!items || items.length === 0) return '<div style="font-size: 14px; color: #4b5563;">Please check photos for size details.</div>';
       const t = THEMES[currentTheme];
       return `
       <table style="width: 100%; border-collapse: collapse; border: 1px solid #dcd4c6; border-radius: 6px; overflow: hidden;">
@@ -1523,7 +1184,7 @@
 
     function buildKimonoHtml() {
       const t = THEMES[currentTheme];
-
+      const genders = Array.from(document.querySelectorAll('#kimonoGenderButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
       const catBtns = Array.from(document.querySelectorAll('#kimonoCategoryButtons .chip-btn.active'));
       const cats = catBtns.map(b => b.getAttribute('data-en'));
       const catDescs = catBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
@@ -1533,102 +1194,74 @@
       const typeDescs = typeBtns.map(b => b.getAttribute('data-desc') || b.getAttribute('data-en'));
 
       const customTypeEn = translateJaToEn(document.getElementById('kimonoCustomType').value.trim());
-
       const finalCategoryDisplay = catDescs.join(' / ');
       const finalTypeDisplay = [...typeDescs, customTypeEn].filter(Boolean).join(' / ');
-      const shortTypeForTitle = [...types, customTypeEn, ...cats].filter(Boolean).join(' ') || 'Item';
+      const shortTypeForTitle = [...genders, ...types, customTypeEn, ...cats].filter(Boolean).join(' ') || 'ITEM';
 
-      const title = document.getElementById('kimonoTitle').value.trim() ||
-        `Japanese Vintage ${shortTypeForTitle}`;
+      const title = (document.getElementById('kimonoTitle').value.trim() || `JAPANESE VINTAGE ${shortTypeForTitle}`).toUpperCase();
 
       const singleNotice = document.getElementById('kimonoSingleNotice').checked;
       const singleLabel = cats.length > 0 ? cats[0].toLowerCase() : 'item';
       const singleNoticeHtml = singleNotice ? `
-        <p style="margin: ${finalCategoryDisplay || finalTypeDisplay ? '10px' : '0'} 0 0; font-size: 13px; font-style: italic; color: #4b5563;">
+        <p style="margin: ${genders.length || finalCategoryDisplay || finalTypeDisplay ? '10px' : '0'} 0 0; font-size: 13px; font-style: italic; color: #4b5563;">
           *Please note: This listing is for the ${escapeHtml(singleLabel)} only. Obis (sashes) and other accessories shown in the photos are for coordination examples and are not included.*
         </p>` : '';
 
       const categoryItemsHtml = [
+        genders.length > 0 ? `<li>For: ${escapeHtml(genders.join(' / '))}</li>` : '',
         finalCategoryDisplay ? `<li>${escapeHtml(finalCategoryDisplay)}</li>` : '',
         finalTypeDisplay ? `<li>Type: ${escapeHtml(finalTypeDisplay)}</li>` : ''
       ].filter(Boolean).join('\n        ');
 
       const categorySectionHtml = (categoryItemsHtml || singleNoticeHtml) ? `
-    <!-- [Category] -->
     <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">
-        [Category]
-      </div>
-      ${categoryItemsHtml ? `<ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #222222;">
-        ${categoryItemsHtml}
-      </ul>` : ''}${singleNoticeHtml}
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">[Category]</div>
+      ${categoryItemsHtml ? `<ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #222222;">${categoryItemsHtml}</ul>` : ''}${singleNoticeHtml}
     </div>` : '';
 
-      const mats = Array.from(document.querySelectorAll('#kimonoMaterialButtons .chip-btn.active'))
-        .map(b => b.getAttribute('data-en'));
+      const mats = Array.from(document.querySelectorAll('#kimonoMaterialButtons .chip-btn.active')).map(b => b.getAttribute('data-en'));
       const customMatEn = translateJaToEn(document.getElementById('kimonoCustomMaterial').value.trim());
       const finalMaterial = [...mats, customMatEn].filter(Boolean).join(' / ');
 
       const conditionVal = document.getElementById('kimonoCondition').value;
 
-      const selectedLocations = Array.from(document.querySelectorAll('#stainLocationButtons .chip-btn.active-danger'))
-        .map(b => b.getAttribute('data-en'));
+      const selectedLocations = Array.from(document.querySelectorAll('#stainLocationButtons .chip-btn.active-danger')).map(b => b.getAttribute('data-en'));
       const stainDegree = document.getElementById('stainDegree').value;
       const stainPhotoRef = document.getElementById('stainPhotoRef').value.trim();
-      const stainCustomEn = document.getElementById('kimonoStainCustomEn').value.trim();
+      const stainCustomRaw = document.getElementById('kimonoStainCustomEn').value.trim();
+      const stainCustomEn = translateJaToEn(stainCustomRaw);
 
       let stainBulletsHtml = '';
       if (selectedLocations.length > 0 || stainCustomEn || stainPhotoRef) {
         const locPart = selectedLocations.length > 0
           ? `${escapeHtml(stainDegree)} on: <strong>${escapeHtml(selectedLocations.join(', '))}</strong>`
-          : escapeHtml(stainDegree);
+          : (stainCustomEn ? '' : escapeHtml(stainDegree));
+        const customPart = stainCustomEn
+          ? (locPart ? ` — ${escapeHtml(stainCustomEn)}` : escapeHtml(stainCustomEn))
+          : '';
         const photoPart = stainPhotoRef
           ? ` <span style="background-color: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: bold;">See Photo ${escapeHtml(stainPhotoRef)}</span>`
           : '';
-        const customPart = stainCustomEn ? ` — ${escapeHtml(stainCustomEn)}` : '';
         stainBulletsHtml = `<li>${locPart}${customPart}${photoPart}</li>`;
       }
 
-      const sellerCommentEn = document.getElementById('kimonoSellerCommentEn').value.trim();
+      const sellerCommentRaw = document.getElementById('kimonoSellerCommentEn').value.trim();
+      const sellerCommentEn = translateJaToEn(sellerCommentRaw);
 
-      // Measurement HTML by activeMeasureType
       let measurementHtml = '';
       if (activeMeasureType === 'cord') {
         const lenVal = document.getElementById('cord_length').value.trim();
         const noteVal = document.getElementById('cord_note').value;
-        const rows = [];
-        if (lenVal) {
-          rows.push({
-            labelHtml: escapeHtml('Length'),
-            valueHtml: `${escapeHtml(lenVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenVal)} in)</span>`
-          });
-        }
-        measurementHtml = `
-        ${buildMeasurementTableHtml(rows)}
-        ${noteVal ? `<p style="margin: 8px 0 0; font-size: 12px; color: #4b5563;">* ${escapeHtml(noteVal)}</p>` : ''}`;
+        const rows = lenVal ? [{ labelHtml: escapeHtml('Length'), valueHtml: `${escapeHtml(lenVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenVal)} in)</span>` }] : [];
+        measurementHtml = `${buildMeasurementTableHtml(rows)}${noteVal ? `<p style="margin: 8px 0 0; font-size: 12px; color: #4b5563;">* ${escapeHtml(noteVal)}</p>` : ''}`;
       } else if (activeMeasureType === 'obi') {
         const lenCm = document.getElementById('obi_length').value.trim();
         const widCm = document.getElementById('obi_width').value.trim();
-        const otherTxt = document.getElementById('obi_other').value.trim();
+        const otherTxt = translateJaToEn(document.getElementById('obi_other').value.trim());
         const rows = [];
-        if (lenCm) {
-          rows.push({
-            labelHtml: escapeHtml('Length'),
-            valueHtml: `${escapeHtml(lenCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenCm)} in)</span>`
-          });
-        }
-        if (widCm) {
-          rows.push({
-            labelHtml: escapeHtml('Width'),
-            valueHtml: `${escapeHtml(widCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(widCm)} in)</span>`
-          });
-        }
-        if (otherTxt) {
-          rows.push({
-            labelHtml: escapeHtml('Note'),
-            valueHtml: escapeHtml(otherTxt)
-          });
-        }
+        if (lenCm) rows.push({ labelHtml: escapeHtml('Length'), valueHtml: `${escapeHtml(lenCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(lenCm)} in)</span>` });
+        if (widCm) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(widCm)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(widCm)} in)</span>` });
+        if (otherTxt) rows.push({ labelHtml: escapeHtml('Note'), valueHtml: escapeHtml(otherTxt) });
         measurementHtml = buildMeasurementTableHtml(rows);
       } else if (activeMeasureType === 'footwear') {
         const fwLen = document.getElementById('fw_length').value.trim();
@@ -1637,65 +1270,24 @@
         const fwToe = document.getElementById('fw_toe').value.trim();
         const fwWid = document.getElementById('fw_width').value.trim();
         const rows = [];
-        if (fwLen) {
-          rows.push({
-            labelHtml: escapeHtml('Total Length'),
-            valueHtml: `${escapeHtml(fwLen)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwLen)} in)</span>`
-          });
-        }
-        if (fwSize) {
-          rows.push({
-            labelHtml: escapeHtml('Approx. Size'),
-            valueHtml: escapeHtml(fwSize)
-          });
-        }
-        if (fwHeel) {
-          rows.push({
-            labelHtml: escapeHtml('Heel Height'),
-            valueHtml: `${escapeHtml(fwHeel)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwHeel)} in)</span>`
-          });
-        }
-        if (fwToe) {
-          rows.push({
-            labelHtml: escapeHtml('Toe Height'),
-            valueHtml: `${escapeHtml(fwToe)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwToe)} in)</span>`
-          });
-        }
-        if (fwWid) {
-          rows.push({
-            labelHtml: escapeHtml('Width'),
-            valueHtml: `${escapeHtml(fwWid)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwWid)} in)</span>`
-          });
-        }
+        if (fwLen) rows.push({ labelHtml: escapeHtml('Total Length'), valueHtml: `${escapeHtml(fwLen)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwLen)} in)</span>` });
+        if (fwSize) rows.push({ labelHtml: escapeHtml('Approx. Size'), valueHtml: escapeHtml(fwSize) });
+        if (fwHeel) rows.push({ labelHtml: escapeHtml('Heel Height'), valueHtml: `${escapeHtml(fwHeel)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwHeel)} in)</span>` });
+        if (fwToe) rows.push({ labelHtml: escapeHtml('Toe Height'), valueHtml: `${escapeHtml(fwToe)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwToe)} in)</span>` });
+        if (fwWid) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(fwWid)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(fwWid)} in)</span>` });
         measurementHtml = buildMeasurementTableHtml(rows);
       } else if (activeMeasureType === 'bag') {
         const hVal = document.getElementById('bag_h').value.trim();
         const wVal = document.getElementById('bag_w').value.trim();
         const dVal = document.getElementById('bag_d').value.trim();
         const rows = [];
-        if (hVal) {
-          rows.push({
-            labelHtml: escapeHtml('Height'),
-            valueHtml: `${escapeHtml(hVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(hVal)} in)</span>`
-          });
-        }
-        if (wVal) {
-          rows.push({
-            labelHtml: escapeHtml('Width'),
-            valueHtml: `${escapeHtml(wVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(wVal)} in)</span>`
-          });
-        }
-        if (dVal) {
-          rows.push({
-            labelHtml: escapeHtml('Depth'),
-            valueHtml: `${escapeHtml(dVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(dVal)} in)</span>`
-          });
-        }
+        if (hVal) rows.push({ labelHtml: escapeHtml('Height'), valueHtml: `${escapeHtml(hVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(hVal)} in)</span>` });
+        if (wVal) rows.push({ labelHtml: escapeHtml('Width'), valueHtml: `${escapeHtml(wVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(wVal)} in)</span>` });
+        if (dVal) rows.push({ labelHtml: escapeHtml('Depth'), valueHtml: `${escapeHtml(dVal)} cm <span style="font-weight: normal; font-size: 12px; color: #6b7280;">(${cmToInch(dVal)} in)</span>` });
         measurementHtml = buildMeasurementTableHtml(rows);
       } else {
         const showDiagram = document.getElementById('showKimonoDiagram').checked;
         const isHaori = cats.includes('Haori') && !cats.includes('Kimono');
-
         const rowsData = [
           { code: 'A', color: '#d97706', label: 'Center to the end of sleeve', val: document.getElementById('m_yuki').value.trim() },
           { code: 'B', color: '#2563eb', label: 'Sleeve Width', val: document.getElementById('m_sodehaba').value.trim() },
@@ -1713,96 +1305,57 @@
         measurementHtml = `
         <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center;">
           ${showDiagram ? getClearLabeledDiagram(isHaori) : ''}
-          <div style="flex: 1 1 320px; min-width: 260px;">
-            ${buildMeasurementTableHtml(tableItems)}
-          </div>
+          <div style="flex: 1 1 320px; min-width: 260px;">${buildMeasurementTableHtml(tableItems)}</div>
         </div>`;
       }
 
       const sellerCommentHtml = sellerCommentEn ? `
     <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">
-        [Seller's Comment]
-      </div>
-      <p style="margin: 0; font-size: 14px; color: #222222; line-height: 1.75;">
-        ${escapeHtml(sellerCommentEn)}
-      </p>
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">[Seller's Comment]</div>
+      <p style="margin: 0; font-size: 14px; color: #222222; line-height: 1.75;">${escapeHtml(sellerCommentEn)}</p>
     </div>` : '';
 
       return `<div style="max-width: 820px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif; color: #2b2623; background-color: ${t.cardBg}; border: 2px solid ${t.cardBorder}; border-radius: 6px; overflow: hidden;">
   <div style="background-color: ${t.headerBg}; color: #fdfbf7; padding: 20px 24px; border-bottom: 4px solid ${t.accent};">
-    <div style="font-size: 11px; letter-spacing: 0.18em; color: ${t.headerSub}; font-weight: bold; margin-bottom: 4px;">
-      AUTHENTIC JAPANESE KIMONO &amp; TRADITIONAL WEAR
-    </div>
-    <div style="font-size: 20px; font-weight: bold; line-height: 1.35; color: #ffffff;">
-      ${escapeHtml(title)}
-    </div>
+    <div style="font-size: 11px; letter-spacing: 0.18em; color: ${t.headerSub}; font-weight: bold; margin-bottom: 4px;">AUTHENTIC JAPANESE KIMONO &amp; TRADITIONAL WEAR</div>
+    <div style="font-size: 20px; font-weight: bold; line-height: 1.35; color: #ffffff;">${escapeHtml(title)}</div>
   </div>
-
   <div style="padding: 22px 24px; font-size: 14px; line-height: 1.75;">
     ${categorySectionHtml}
-
-    <!-- [Condition] -->
     <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">
-        [Condition]
-      </div>
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">[Condition]</div>
       <ul style="margin: 0 0 10px; padding-left: 22px; list-style-type: disc; color: #222222;">
         <li>${escapeHtml(conditionVal)}</li>
         ${stainBulletsHtml}
       </ul>
-      <p style="margin: 0; font-size: 13px; font-style: italic; color: #4b5563;">
-        *(Note: Most of our items are pre-owned. Please allow for minor wrinkles, signs of wear, or slight storage odors that may not be fully captured in photos. We strive to show all conditions honestly through our photos, so please inspect them carefully to make your own assessment.)*
-      </p>
+      <p style="margin: 0; font-size: 13px; font-style: italic; color: #4b5563;">*(Note: Most of our items are pre-owned. Please allow for minor wrinkles, signs of wear, or slight storage odors that may not be fully captured in photos. We strive to show all conditions honestly through our photos, so please inspect them carefully to make your own assessment.)*</p>
     </div>
-
-    <!-- [Measurement] -->
     <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 12px;">
-        [Measurement]
-      </div>
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 12px;">[Measurement]</div>
       ${measurementHtml}
-      <p style="margin: 10px 0 0; font-size: 13px; font-style: italic; color: #4b5563;">
-        *(Please note: All measurements are taken by hand, so slight variations of a few centimeters may occur.)*
-      </p>
+      <p style="margin: 10px 0 0; font-size: 13px; font-style: italic; color: #4b5563;">*(Please note: All measurements are taken by hand, so slight variations of a few centimeters may occur.)*</p>
     </div>
-
-    <!-- [Material] -->
     <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #d6cbb8;">
-      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">
-        [Material]
-      </div>
+      <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 7px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.06em; border-left: 5px solid ${t.accent}; margin-bottom: 10px;">[Material]</div>
       <ul style="margin: 0; padding-left: 22px; list-style-type: disc; color: #222222;">
         <li>${escapeHtml(finalMaterial || 'Please check photos / details')}</li>
       </ul>
     </div>
-
     ${sellerCommentHtml}
-
-    <!-- [ Important Notes Before Purchase ] -->
     <div style="background-color: ${t.boxBg}; border: 1px solid ${t.boxBorder}; border-left: 5px solid ${t.accent}; border-radius: 4px; padding: 16px 18px; margin-bottom: 18px;">
-      <div style="font-size: 15px; font-weight: bold; color: ${t.headingText}; margin-bottom: 10px;">
-        [ Important Notes Before Purchase ]
-      </div>
+      <div style="font-size: 15px; font-weight: bold; color: ${t.headingText}; margin-bottom: 10px;">[ Important Notes Before Purchase ]</div>
       <ul style="margin: 0 0 12px; padding-left: 20px; list-style-type: disc; font-size: 13px; line-height: 1.7; color: #2b2623;">
         <li style="margin-bottom: 6px;"><strong>About the Product:</strong> Our items are primarily pre-owned. There is a possibility of minor unmentioned stains or faint marks. We appreciate your understanding of the characteristics of vintage/used items.</li>
         <li style="margin-bottom: 6px;"><strong>About Sizing:</strong> Measurements are taken manually, so a tolerance of a few centimeters may occur.</li>
         <li><strong>About Color Accuracy:</strong> Photos are taken with an iPhone. Colors may appear slightly different depending on your screen settings or lighting environment. Since it is difficult to reproduce 100% exact real-life colors, please feel free to contact us before purchasing if you have any concerns.</li>
       </ul>
-      <p style="margin: 0 0 8px; font-size: 13px; color: #2b2623;">
-        This is a used item and may have scratches or stains. Please refrain from purchasing if you are sensitive to such things. Please check with the photographs.
-      </p>
-      <p style="margin: 0; font-size: 13px; font-weight: bold; color: ${t.headingText};">
-        If there is anything specific you would like to know about this item, please contact us!
-      </p>
+      <p style="margin: 0 0 8px; font-size: 13px; color: #2b2623;">This is a used item and may have scratches or stains. Please refrain from purchasing if you are sensitive to such things. Please check with the photographs.</p>
+      <p style="margin: 0; font-size: 13px; font-weight: bold; color: ${t.headingText};">If there is anything specific you would like to know about this item, please contact us!</p>
     </div>
-
-    <!-- Shipping -->
     <div style="background-color: ${t.footerBg}; border: 1px solid #dcd4c6; border-radius: 4px; padding: 12px 16px; font-size: 13px; line-height: 1.6; color: #3d3630;">
       <strong style="color: #1f2937;">SHIPPING FROM JAPAN</strong><br>
       Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.
     </div>
-
   </div>
 </div>`;
     }
@@ -1814,14 +1367,9 @@
     }
 
     function copyString(text, label) {
-      if (!text) {
-        showToast('⚠️ コピーする内容が空です');
-        return;
-      }
+      if (!text) { showToast('⚠️ コピーする内容が空です'); return; }
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`✅ ${label}をコピーしました！`);
-        }).catch(() => fallbackCopy(text, label));
+        navigator.clipboard.writeText(text).then(() => showToast(`✅ ${label}をコピーしました！`)).catch(() => fallbackCopy(text, label));
       } else {
         fallbackCopy(text, label);
       }
@@ -1845,8 +1393,7 @@
     }
 
     function copyById(elementId, label) {
-      const el = document.getElementById(elementId);
-      copyString(el.value, label);
+      copyString(document.getElementById(elementId).value, label);
     }
 
     function showToast(msg) {
@@ -1854,9 +1401,7 @@
       toast.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
     function resetCurrentTab() {
@@ -1870,7 +1415,6 @@
         document.getElementById('includeGradeGuide').checked = true;
         document.getElementById('customAppearance').value = '';
         document.getElementById('customIncluded').value = '';
-
         document.querySelectorAll('#panelRetro .chip-btn').forEach(btn => btn.classList.remove('active', 'active-danger'));
         document.querySelectorAll('#appearanceButtons .chip-btn')[0].classList.add('active');
         document.querySelectorAll('#appearanceButtons .chip-btn')[1].classList.add('active');
@@ -1909,7 +1453,6 @@
         document.getElementById('bag_w').value = '';
         document.getElementById('bag_d').value = '';
         document.getElementById('showKimonoDiagram').checked = true;
-
         document.querySelectorAll('#panelKimono .chip-btn').forEach(btn => btn.classList.remove('active', 'active-danger'));
         syncMeasurementMode();
         autoBuildKimonoTitle();
