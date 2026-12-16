@@ -12,6 +12,7 @@
     .chip-btn { transition: all 0.15s ease; user-select: none; }
     .chip-btn.active { background-color: #d97706; color: #ffffff; border-color: #b45309; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
     .chip-btn.active-danger { background-color: #dc2626; color: #ffffff; border-color: #991b1b; font-weight: 700; }
+    .ship-btn.active { background-color: #059669; color: #ffffff; border-color: #047857; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
     .tab-btn.active { background-color: #ffffff; color: #1f2937; border-bottom: 4px solid #d97706; font-weight: 700; }
     .theme-dot { transition: transform 0.15s ease; }
     .theme-dot.selected { transform: scale(1.2); box-shadow: 0 0 0 2px #1f2937, 0 0 0 4px #ffffff; }
@@ -58,6 +59,32 @@
       </button>
     </div>
   </header>
+
+  <!-- Global Shipping & Tracking Bar -->
+  <div class="bg-[#ece6da] border-b border-[#dcd4c6]">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-gray-800 mr-1">✈️ 追跡番号（Tracking）:</span>
+        <button type="button" id="shipNoTrack" onclick="setShippingMode('no_track')"
+          class="ship-btn active text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-white text-gray-700 transition">
+          📦 追跡番号なし（エコノミー）
+        </button>
+        <button type="button" id="shipWithTrack" onclick="setShippingMode('with_track')"
+          class="ship-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-white text-gray-700 transition">
+          ✅ 追跡番号あり（Standard / ePacket）
+        </button>
+        <button type="button" id="shipExpressTrack" onclick="setShippingMode('express_track')"
+          class="ship-btn text-xs px-3 py-1.5 rounded-full border border-gray-300 bg-white text-gray-700 transition">
+          🚀 追跡番号あり＋速達（Express）
+        </button>
+      </div>
+      <div class="flex items-center gap-2 flex-1 min-w-[240px] max-w-md">
+        <input type="text" id="shippingCustomNote" oninput="updatePreview()"
+          placeholder="発送補足（任意・日本語OK：例 プチプチで丁寧に梱包して発送します）"
+          class="w-full px-2.5 py-1 bg-white border border-gray-300 rounded text-xs">
+      </div>
+    </div>
+  </div>
 
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -678,6 +705,7 @@
     let currentMode = 'retro';
     let currentTheme = 'amber';
     let activeMeasureType = 'robe';
+    let shippingMode = 'no_track';
 
     const THEMES = {
       amber: { headerBg: '#1f2937', headerSub: '#fbbf24', accent: '#d97706', sectionBg: '#2b3a4a', cardBg: '#fdfbf7', cardBorder: '#2b3a4a', boxBg: '#fffbeb', boxBorder: '#f59e0b', headingText: '#92400e', zebraBg: '#faf7f2', footerBg: '#f4f1ea' },
@@ -695,6 +723,31 @@
       { grade: 'Excellent / Very Good', desc: 'Clear signs of age/use such as scratches, wear, or discoloration. Please check photos.' },
       { grade: 'AS IS / For parts / Junk', desc: 'Untested, defective, or sold for parts/repair. Please check details before buying.' }
     ];
+
+    function setShippingMode(mode) {
+      shippingMode = mode;
+      document.querySelectorAll('.ship-btn').forEach(b => b.classList.remove('active'));
+      if (mode === 'no_track') document.getElementById('shipNoTrack').classList.add('active');
+      else if (mode === 'with_track') document.getElementById('shipWithTrack').classList.add('active');
+      else if (mode === 'express_track') document.getElementById('shipExpressTrack').classList.add('active');
+      updatePreview();
+    }
+
+    function getShippingBlockHtml(t) {
+      let mainLine = 'Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.';
+      if (shippingMode === 'with_track') {
+        mainLine = 'Shipped from Japan with a tracking number. It usually takes 3-4 business days to prepare for shipment.';
+      } else if (shippingMode === 'express_track') {
+        mainLine = 'Shipped from Japan via expedited shipping with a tracking number. It usually takes 3-4 business days to prepare for shipment.';
+      }
+      const customNote = translateJaToEn(document.getElementById('shippingCustomNote').value.trim());
+      const extraLine = customNote ? `<br>${escapeHtml(customNote)}` : '';
+
+      return `<div style="background-color: ${t.footerBg}; border: 1px solid #dcd4c6; border-radius: 4px; padding: 12px 16px; font-size: 13px; line-height: 1.65; color: #3d3630;">
+      <strong style="color: #1f2937; letter-spacing: 0.04em;">SHIPPING FROM JAPAN</strong><br>
+      ${mainLine}${extraLine}
+    </div>`;
+    }
 
     function setTheme(themeKey, dotEl) {
       currentTheme = themeKey;
@@ -928,6 +981,7 @@
     function translateJaToEn(text) {
       if (!text) return '';
       const phraseDict = [
+        [/プチプチで丁寧に梱包して発送します|丁寧に梱包して発送します/g, 'Carefully packed with bubble wrap for safe delivery.'],
         [/中古にしては状態が良いです|中古にしては状態がいいです|中古にしては美品です/g, 'In great condition for a pre-owned item.'],
         [/状態が良いです|状態がいいです/g, 'In great condition.'],
         [/目立つ汚れはありません|目立つシミはありません/g, 'No noticeable stains or damage.'],
@@ -1131,7 +1185,6 @@
       const overview = translateJaToEn(document.getElementById('retroOverview').value.trim()) || document.getElementById('retroOverview').value.trim();
       const showGuide = document.getElementById('includeGradeGuide').checked;
 
-      // Only non-empty fields are added (no duplicate full title row!)
       const specs = [];
       if (brandEn) specs.push({ label: 'Brand / Manufacturer', value: brandEn });
       if (prodEn) specs.push({ label: 'Product / Name', value: prodEn });
@@ -1203,10 +1256,7 @@
       <div style="background-color: ${t.sectionBg}; color: #ffffff; padding: 8px 14px; font-size: 14px; font-weight: bold; letter-spacing: 0.08em; border-left: 5px solid ${t.accent}; margin-bottom: 14px;">DESCRIPTION</div>
       <div style="padding: 0 6px;">${overviewHtml}${makeBulletBlock('APPEARANCE', appList)}${makeBulletBlock('FUNCTIONAL', funcList)}${makeBulletBlock('INCLUDED ITEMS', incList)}</div>
     </div>${gradeGuideHtml}
-    <div style="background-color: ${t.footerBg}; border: 1px solid #dcd4c6; border-radius: 4px; padding: 14px 18px; font-size: 13px; line-height: 1.65; color: #3d3630;">
-      <strong style="color: #1f2937; font-size: 13px; letter-spacing: 0.04em;">SHIPPING FROM JAPAN</strong><br>
-      Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.
-    </div>
+    ${getShippingBlockHtml(t)}
   </div>
 </div>`;
     }
@@ -1485,10 +1535,7 @@
       <p style="margin: 0 0 8px; font-size: 13px; color: #2b2623;">This is a used item and may have scratches or stains. Please refrain from purchasing if you are sensitive to such things. Please check with the photographs.</p>
       <p style="margin: 0; font-size: 13px; font-weight: bold; color: ${t.headingText};">If there is anything specific you would like to know about this item, please contact us!</p>
     </div>
-    <div style="background-color: ${t.footerBg}; border: 1px solid #dcd4c6; border-radius: 4px; padding: 12px 16px; font-size: 13px; line-height: 1.6; color: #3d3630;">
-      <strong style="color: #1f2937;">SHIPPING FROM JAPAN</strong><br>
-      Shipped from Japan without a tracking number. It usually takes 3-4 business days to prepare for shipment.
-    </div>
+    ${getShippingBlockHtml(t)}
   </div>
 </div>`;
     }
